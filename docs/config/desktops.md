@@ -56,6 +56,7 @@ Armbian maintains and tests the **Supported** desktops. Community members mainta
 | Cinnamon | Supported | Users familiar with Windows layout | ~500 MB |
 | KDE Plasma | Supported | Power users, heavy customization | ~600 MB |
 | Hyprland | Supported | Keyboard-driven Wayland tiling, modern look | ~200 MB |
+| COSMIC | Supported | Modern Wayland desktop with tiling, from System76 | ~1.4 GB |
 | MATE | Community | Classic GNOME 2 fans, low-resource systems | ~350 MB |
 | i3-wm | Community | Developers, keyboard-driven workflows | ~150 MB |
 | Enlightenment | Community | EFL-based, lightweight and stylish | ~250 MB |
@@ -466,6 +467,119 @@ armbian-config --cmd HYPR08
 
 ~~~ bash title="Change Hyprland to full"
 armbian-config --cmd HYPR09
+~~~
+
+
+
+
+
+
+
+
+
+
+### COSMIC
+
+
+Install COSMIC
+
+
+<!--- album START from tools/include/images/COSM01/ --->
+<div class="gallery-row" markdown>
+![COSMIC login screen](/images/COSM01/00-greeter.webp){ data-gallery="COSM01" loading=lazy }
+![Desktop with the panel and the dock](/images/COSM01/01-desktop.webp){ data-gallery="COSM01" loading=lazy }
+![App library](/images/COSM01/02-app-library.webp){ data-gallery="COSM01" loading=lazy }
+![Launcher](/images/COSM01/03-launcher.webp){ data-gallery="COSM01" loading=lazy }
+![Calendar popup](/images/COSM01/04-calendar.webp){ data-gallery="COSM01" loading=lazy }
+![Settings with the Armbian accent color](/images/COSM01/05-settings.webp){ data-gallery="COSM01" loading=lazy }
+![COSMIC Store with Flathub and apt apps](/images/COSM01/06-store.webp){ data-gallery="COSM01" loading=lazy }
+![COSMIC Files](/images/COSM01/07-files.webp){ data-gallery="COSM01" loading=lazy }
+![Window tiling](/images/COSM01/08-tiling.webp){ data-gallery="COSM01" loading=lazy }
+![armbian-config in COSMIC Terminal](/images/COSM01/09-armbian-config.webp){ data-gallery="COSM01" loading=lazy }
+</div>
+<!--- album STOP from tools/include/images/COSM01/ --->
+
+
+<!--- header START from tools/include/markdown/COSM01-header.md --->
+COSMIC is a modern Wayland desktop from System76, written in Rust. It has a panel, a dock, an app library and optional window tiling. Armbian installs it with the Armbian accent color and wallpaper. Ubuntu noble and resolute only.
+
+!!! info "Keyboard shortcuts"
+
+    The modifier key is **Super** (Windows key). Press **Super** for the launcher, **Super+T** for a terminal, **Super+B** for the browser, **Super+A** for the app library, **Super+W** for workspaces and **Super+Y** to turn window tiling on or off.
+
+<!--- header STOP from tools/include/markdown/COSM01-header.md --->
+
+
+~~~ bash title="COSMIC"
+armbian-config --cmd COSM01
+~~~
+
+
+<!--- footer START from tools/include/markdown/COSM01-footer.md --->
+=== "Display Manager"
+
+    COSMIC uses **cosmic-greeter** on greetd as its display manager.
+
+=== "Session files"
+
+    - `/usr/share/wayland-sessions/cosmic.desktop`
+
+=== "Configuration"
+
+    - `/usr/share/cosmic/`: COSMIC defaults, replaced on update
+    - `~/.config/cosmic/`: your settings
+
+=== "App store"
+
+    COSMIC Store installs apps from Flathub and from the apt repositories.
+
+=== "Autologin"
+
+    Autologin configuration is stored in:
+
+    - `/etc/greetd/armbian-autologin.toml`
+    - `/etc/systemd/system/cosmic-greeter.service.d/armbian-autologin.conf`
+
+<!--- footer STOP from tools/include/markdown/COSM01-footer.md --->
+
+
+~~~ bash title="COSMIC mid"
+armbian-config --cmd COSM05
+~~~
+
+
+~~~ bash title="COSMIC full"
+armbian-config --cmd COSM06
+~~~
+
+
+~~~ bash title="Uninstall COSMIC"
+armbian-config --cmd COSM02
+~~~
+
+
+~~~ bash title="Enable autologin (COSMIC)"
+armbian-config --cmd COSM03
+~~~
+
+
+~~~ bash title="Disable autologin (COSMIC)"
+armbian-config --cmd COSM04
+~~~
+
+
+~~~ bash title="Change COSMIC to minimal"
+armbian-config --cmd COSM07
+~~~
+
+
+~~~ bash title="Change COSMIC to mid"
+armbian-config --cmd COSM08
+~~~
+
+
+~~~ bash title="Change COSMIC to full"
+armbian-config --cmd COSM09
 ~~~
 
 
