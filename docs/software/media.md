@@ -1,7 +1,7 @@
 ---
 title: "Media"
 seo_title: "Media apps for Armbian"
-description: "Media servers, organizers and editors for Armbian on ARM64 and x86 single-board computers: Emby, Filebrowser, Hastebin, Immich, Jellyfin, Navidrome, Nextcloud, OMV, Owncloud, Synct"
+description: "Media servers, organizers and editors for Armbian on ARM64 and x86 single-board computers: Emby, Filebrowser, Hastebin, Immich, Jellyfin, Navidrome, Nextcloud, OBS Studio, OMV, Own"
 hub: true
 comments: true
 ---
@@ -17,6 +17,7 @@ Install and configure these applications through [`armbian-config`](/config/) or
 - [Jellyfin](/software/jellyfin/) — Jellyfin Media System
 - [Navidrome](/software/navidrome/) — Navidrome music server and streamer compatible with Subsonic/Airsonic
 - [Nextcloud](/software/nextcloud/) — Nextcloud content collaboration platform
+- [OBS Studio](/software/obs-studio/) — OBS Studio with hardware acceleration
 - [OMV](/software/omv/) — Deploy NAS using OpenMediaVault
 - [Owncloud](/software/owncloud/) — Owncloud share files and folders, easy and secure
 - [Syncthing](/software/syncthing/) — Syncthing continuous file synchronization

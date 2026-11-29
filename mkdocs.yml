@@ -329,6 +329,7 @@ nav:
             - 'Jellyfin': 'software/jellyfin.md'
             - 'Navidrome': 'software/navidrome.md'
             - 'Nextcloud': 'software/nextcloud.md'
+            - 'OBS Studio': 'software/obs-studio.md'
             - 'OMV': 'software/omv.md'
             - 'Owncloud': 'software/owncloud.md'
             - 'Stirling': 'software/stirling.md'
