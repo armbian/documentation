@@ -16,7 +16,7 @@ video.
 
 ## Download images report
 
-_Source: `https://github.armbian.com/armbian-images.json` — 2649 image assets across 437 boards, generated 2026-11-27 11:40 UTC._
+_Source: `https://github.armbian.com/armbian-images.json` — 2657 image assets across 437 boards, generated 2026-11-30 20:14 UTC._
 
 ## Overview
 
@@ -24,7 +24,7 @@ _Source: `https://github.armbian.com/armbian-images.json` — 2649 image assets 
 | --- | --- | --- | --- |
 | Download (dl.armbian.com, per-board releases) | 967 | 184 | 26.8.1, 26.8.2, 26.11.3 |
 | Community nightly | 952 | 254 | 26.11.0-trunk.137, 26.11.0-trunk.138 |
-| CI nightly | 403 | 182 | 26.11.0-trunk.140 |
+| CI nightly | 411 | 182 | 26.11.0-trunk.151 |
 | Appliance images (kali/omv/homeassistant) | 319 | 120 | 26.11.2 |
 | (orphaned — no repo) | 8 | 2 | 26.8.14 |
 
