@@ -30,15 +30,12 @@ docs/                  Markdown sources (organised by topic)
   status/              Auto-generated status pages (mirrors, apt repo, etc.)
   releases/            Release notes and release model
   getting-started/     Getting-started guides
-  user-guide/          End-user guides
   community/           Community entry points (forums, chat, GitHub)
   contribute/          Contributor guides
   css/                 Site CSS assets
-overrides/             MkDocs Material theme overrides (main.html)
+overrides/             MkDocs Material theme overrides
 tools/                 Python helpers (see tools/README.md)
 .github/workflows/     CI/automation
-mkdocs.yml             Site configuration
-requirements.txt       Python dependencies for building the site
 serve-docs-local.sh    Local preview wrapper (Bash)
 ```
 
@@ -115,7 +112,6 @@ Additional helpers in `tools/` (see [`tools/README.md`](tools/README.md)):
 
 - `build-software-nav.py` — regenerates the software section of the `mkdocs.yml` nav.
 - `generate-release-index.py` — regenerates `docs/releases/index.md` from the release pages beside it.
-- `apt-repo-status.py`, `build-machinery-status.py`, `download-images-report.py` — generate the auto-updated status pages under `docs/status/`.
 
 ## Continuous integration
 
