@@ -23,7 +23,9 @@ The setup asks for:
 1. **Network.** Without a wired connection, the wizard offers the Wi-Fi networks it finds. You can also skip this step.
 2. **Username.** Type a new username, for example `jane`, for a local account. Or type `@` and your GitHub username, for example `@jane-doe`: the wizard looks up the account and uses its full name, its username and its public SSH keys.
 3. **Password.** One password for the new user and for `root`. The new user can use `sudo`.
-4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username. With a GitHub account also: import its SSH keys, apply its [armbian-dotfiles](../user-guide/autoconfig.md), disable root password login over SSH, and push from this device.
+4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user), and push from this device.
+
+**Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. To keep password login for `root`, clear the option in Customize.
 
 The language, time zone and keyboard come from the location of the board. Press **F2** to switch the wizard to English and back.
 
@@ -31,7 +33,7 @@ The language, time zone and keyboard come from the location of the board. Press 
 
 With a GitHub account, the wizard offers **Sign in**. It shows a code and a QR code. Open [github.com/login/device](https://github.com/login/device) on a phone or a computer and enter the code. After the sign-in, the setup makes an SSH key for the device and adds it to your GitHub account as a signing key: your commits from the device show as verified.
 
-By default the device can only sign commits. **Push from this device** (in Customize) also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account.
+By default the device can only sign commits. **Push from this device** (in Customize) also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Images with `armbian-firstrun-gui` 0.1.16 add the key for login without this option.
 
 Without a sign-in, a found account still sets the `git` name and email of the new user. The SSH keys of the account open the new user and `root`.
 
