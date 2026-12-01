@@ -56,11 +56,13 @@ PRESET_CONFIGURATION="http://path/to/config/file"
 | `PRESET_TIMEZONE` | `timezone` | Timezone e.g. `Etc/UTC`<br>Unattended runs without it use the detected timezone, or keep the image's if none was detected |
 | `PRESET_ROOT_PASSWORD` | `[1234]` \| `password` | Preset `root` password<br>**Stored in plaintext**, *SSH keys are safer!* |
 | `PRESET_ROOT_KEY` | `https://path/to/key.file` | Fetches public key from specified URL for `root` user |
+| `PRESET_DISABLE_ROOT_SSH_PASSWORD` | `yes` \| `[no]` | `yes`: `root` logs in over SSH with a key only. The keys of `PRESET_USER_KEY` work for `root` too<br>The graphical and text first-run setup sets it by default |
 | `PRESET_USER_NAME` | `username` | Username to create |
 | `PRESET_USER_PASSWORD` | `password` | Preset created user password<br>**Stored in plaintext**, *SSH keys are safer!* |
 | `PRESET_USER_KEY` | `https://path/to/key.file` | Fetches public key from specified URL for created user<br>A download error prints a warning. The user is created without the key |
 | `PRESET_DOTFILES_URL` | `https://host/user/armbian-dotfiles.git` | Public git repository with dotfiles. `armbian-dotfiles init` clones it to `~/.armbian-dotfiles` and copies its files into the home directory of the created user. Needs `git` |
 | `PRESET_GIT_ACCOUNT` | `host/user` | Git account that the graphical first-run setup used. Information only |
+| `PRESET_GIT_HOME` | | Set by the graphical first-run setup after a GitHub sign-in: the SSH key of the device and the GitHub login for the created user. Do not set it |
 | `PRESET_DEFAULT_REALNAME` | `Real Name` | RealName to use for created user |
 | `PRESET_USER_SHELL` | `shell` | Currently only `bash` (default) or `zsh` (`armbian-zsh`) supported; unattended runs default to `bash` |
 
@@ -95,6 +97,7 @@ PRESET_TIMEZONE="Etc/UTC"
 # Root
 PRESET_ROOT_PASSWORD="RootPassword"
 PRESET_ROOT_KEY=""
+PRESET_DISABLE_ROOT_SSH_PASSWORD="yes"
 
 # User
 PRESET_USER_NAME="armbian"
