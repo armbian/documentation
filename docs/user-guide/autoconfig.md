@@ -54,9 +54,11 @@ PRESET_CONFIGURATION="http://path/to/config/file"
 | `SET_LANG_BASED_ON_LOCATION` | `Y` \| `n` | "Set user language based on your location?"; unattended runs default to `Y` |
 | `PRESET_LOCALE` | `locale` | Locale e.g. `en_GB.UTF-8`, `de_DE.UTF-8`, `zh_TW.UTF-8`<br>Unattended runs without it take the first locale for the detected location |
 | `PRESET_TIMEZONE` | `timezone` | Timezone e.g. `Etc/UTC`<br>Unattended runs without it use the detected timezone, or keep the image's if none was detected |
+| `PRESET_KEYBOARD_LAYOUT` | `layout` | Keyboard layout, an xkb name e.g. `us`, `de`, `gb`. Written to `/etc/default/keyboard` for the console and X11<br>Without it, first login asks on a local console only. Unattended runs keep the image's layout |
+| `PRESET_KEYBOARD_VARIANT` | `variant` | Keyboard variant, an xkb name e.g. `nodeadkeys`. Used only with `PRESET_KEYBOARD_LAYOUT` |
 | `PRESET_ROOT_PASSWORD` | `[1234]` \| `password` | Preset `root` password<br>**Stored in plaintext**, *SSH keys are safer!* |
-| `PRESET_ROOT_KEY` | `https://path/to/key.file` | Fetches public key from specified URL for `root` user |
-| `PRESET_DISABLE_ROOT_SSH_PASSWORD` | `yes` \| `[no]` | `yes`: `root` logs in over SSH with a key only. It needs a key for `root` (`PRESET_ROOT_KEY`, `PRESET_USER_KEY` or an earlier key): without one, `root` keeps password login and a warning shows<br>The graphical and text first-run setup sets it by default |
+| `PRESET_ROOT_KEY` | `https://path/to/key.file` | Fetches public keys from the URL for the `root` user<br>The answer must contain a key. A download error prints a warning. First login continues |
+| `PRESET_DISABLE_ROOT_SSH_PASSWORD` | `yes` \| `[no]` | `yes`: `root` logs in over SSH with a key only. It needs a key for `root` (`PRESET_ROOT_KEY`, `PRESET_USER_KEY` or an earlier key): without one, `root` keeps password login and a warning shows. Only valid keys without options (`from=`, `command=`) count<br>Without it, nothing changes: `root` keeps password login over SSH<br>The graphical and text first-run setup sets it by default |
 | `PRESET_USER_NAME` | `username` | Username to create |
 | `PRESET_USER_PASSWORD` | `password` | Preset created user password<br>**Stored in plaintext**, *SSH keys are safer!* |
 | `PRESET_USER_KEY` | `https://path/to/key.file` | Fetches public keys from the URL for the created user. They open `root` too<br>`file://` URLs work: the first-run setup passes the keys of the looked-up account this way<br>The answer must contain a key. A download error prints a warning. The user is created without the key |
