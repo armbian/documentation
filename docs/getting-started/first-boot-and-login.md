@@ -23,9 +23,9 @@ The setup asks for:
 1. **Network.** Without a wired connection, the wizard offers the Wi-Fi networks it finds. You can also skip this step.
 2. **Username.** Type a new username, for example `jane`, for a local account. Or type `@` and your GitHub username, for example `@jane-doe`: the wizard looks up the account and uses its full name, its username and its public SSH keys.
 3. **Password.** One password for the new user and for `root`. The new user can use `sudo`.
-4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user), and push from this device.
+4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login), and push from this device.
 
-**Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. To keep password login for `root`, clear the option in Customize.
+**Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with `sshd -T | grep permitrootlogin`. To keep password login for `root`, clear the option in Customize.
 
 The language, time zone and keyboard come from the location of the board. Press **F2** to switch the wizard to English and back.
 
