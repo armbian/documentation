@@ -6980,6 +6980,16 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 <td style="text-align: left;">Timezone e.g. <code>Etc/UTC</code><br>Unattended runs without it use the detected timezone, or keep the image’s if none was detected</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>PRESET_KEYBOARD_LAYOUT</code></td>
+<td style="text-align: left;"><code>layout</code></td>
+<td style="text-align: left;">Keyboard layout, an xkb name e.g. <code>us</code>, <code>de</code>, <code>gb</code>. Written to <code>/etc/default/keyboard</code> for the console and X11<br>Without it, first login asks on a local console only. Unattended runs keep the image’s layout</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PRESET_KEYBOARD_VARIANT</code></td>
+<td style="text-align: left;"><code>variant</code></td>
+<td style="text-align: left;">Keyboard variant, an xkb name e.g. <code>nodeadkeys</code>. Used only with <code>PRESET_KEYBOARD_LAYOUT</code></td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>PRESET_ROOT_PASSWORD</code></td>
 <td style="text-align: left;"><code>[1234]</code> | <code>password</code></td>
 <td style="text-align: left;">Preset <code>root</code> password<br><strong>Stored in plaintext</strong>, <em>SSH keys are safer!</em></td>
@@ -6987,12 +6997,12 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 <tr>
 <td style="text-align: left;"><code>PRESET_ROOT_KEY</code></td>
 <td style="text-align: left;"><code>https://path/to/key.file</code></td>
-<td style="text-align: left;">Fetches public key from specified URL for <code>root</code> user</td>
+<td style="text-align: left;">Fetches public keys from the URL for the <code>root</code> user<br>The answer must contain a key. A download error prints a warning. First login continues</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PRESET_DISABLE_ROOT_SSH_PASSWORD</code></td>
 <td style="text-align: left;"><code>yes</code> | <code>[no]</code></td>
-<td style="text-align: left;"><code>yes</code>: <code>root</code> logs in over SSH with a key only. It needs a key for <code>root</code> (<code>PRESET_ROOT_KEY</code>, <code>PRESET_USER_KEY</code> or an earlier key): without one, <code>root</code> keeps password login and a warning shows<br>The graphical and text first-run setup sets it by default</td>
+<td style="text-align: left;"><code>yes</code>: <code>root</code> logs in over SSH with a key only. It needs a key for <code>root</code> (<code>PRESET_ROOT_KEY</code>, <code>PRESET_USER_KEY</code> or an earlier key): without one, <code>root</code> keeps password login and a warning shows. Only valid keys without options (<code>from=</code>, <code>command=</code>) count<br>Without it, nothing changes: <code>root</code> keeps password login over SSH<br>The graphical and text first-run setup sets it by default</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PRESET_USER_NAME</code></td>
