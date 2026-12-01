@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
   
@@ -6990,6 +6990,11 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 <td style="text-align: left;">Fetches public key from specified URL for <code>root</code> user</td>
 </tr>
 <tr>
+<td style="text-align: left;"><code>PRESET_DISABLE_ROOT_SSH_PASSWORD</code></td>
+<td style="text-align: left;"><code>yes</code> | <code>[no]</code></td>
+<td style="text-align: left;"><code>yes</code>: <code>root</code> logs in over SSH with a key only. The keys of <code>PRESET_USER_KEY</code> work for <code>root</code> too<br>The graphical and text first-run setup sets it by default</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>PRESET_USER_NAME</code></td>
 <td style="text-align: left;"><code>username</code></td>
 <td style="text-align: left;">Username to create</td>
@@ -7013,6 +7018,11 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 <td style="text-align: left;"><code>PRESET_GIT_ACCOUNT</code></td>
 <td style="text-align: left;"><code>host/user</code></td>
 <td style="text-align: left;">Git account that the graphical first-run setup used. Information only</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PRESET_GIT_HOME</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Set by the graphical first-run setup after a GitHub sign-in: the SSH key of the device and the GitHub login for the created user. Do not set it</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PRESET_DEFAULT_REALNAME</code></td>
@@ -7061,7 +7071,8 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 <span class="normal"><a href="#__codelineno-1-31">31</a></span>
 <span class="normal"><a href="#__codelineno-1-32">32</a></span>
 <span class="normal"><a href="#__codelineno-1-33">33</a></span>
-<span class="normal"><a href="#__codelineno-1-34">34</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1">#/root/.not_logged_in_yet</span>
+<span class="normal"><a href="#__codelineno-1-34">34</a></span>
+<span class="normal"><a href="#__codelineno-1-35">35</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1">#/root/.not_logged_in_yet</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="c1"># Network Settings</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="nv">PRESET_NET_CHANGE_DEFAULTS</span><span class="o">=</span><span class="s2">"1"</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="c1">## Ethernet</span>
@@ -7087,14 +7098,15 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 </span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24"></a><span class="c1"># Root</span>
 </span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="nv">PRESET_ROOT_PASSWORD</span><span class="o">=</span><span class="s2">"RootPassword"</span>
 </span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="nv">PRESET_ROOT_KEY</span><span class="o">=</span><span class="s2">""</span>
-</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27"></a>
-</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28"></a><span class="c1"># User</span>
-</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29"></a><span class="nv">PRESET_USER_NAME</span><span class="o">=</span><span class="s2">"armbian"</span>
-</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="nv">PRESET_USER_PASSWORD</span><span class="o">=</span><span class="s2">"UserPassword"</span>
-</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31"></a><span class="nv">PRESET_USER_KEY</span><span class="o">=</span><span class="s2">""</span>
-</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32"></a><span class="nv">PRESET_DOTFILES_URL</span><span class="o">=</span><span class="s2">""</span>
-</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33"></a><span class="nv">PRESET_DEFAULT_REALNAME</span><span class="o">=</span><span class="s2">"Armbian user"</span>
-</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34"></a><span class="nv">PRESET_USER_SHELL</span><span class="o">=</span><span class="s2">"bash"</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27"></a><span class="nv">PRESET_DISABLE_ROOT_SSH_PASSWORD</span><span class="o">=</span><span class="s2">"yes"</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28"></a>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29"></a><span class="c1"># User</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="nv">PRESET_USER_NAME</span><span class="o">=</span><span class="s2">"armbian"</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31"></a><span class="nv">PRESET_USER_PASSWORD</span><span class="o">=</span><span class="s2">"UserPassword"</span>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32"></a><span class="nv">PRESET_USER_KEY</span><span class="o">=</span><span class="s2">""</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33"></a><span class="nv">PRESET_DOTFILES_URL</span><span class="o">=</span><span class="s2">""</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34"></a><span class="nv">PRESET_DEFAULT_REALNAME</span><span class="o">=</span><span class="s2">"Armbian user"</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35"></a><span class="nv">PRESET_USER_SHELL</span><span class="o">=</span><span class="s2">"bash"</span>
 </span></code></pre></div></td></tr></tbody></table></div>
 <details class="tip" open="open">
 <summary>Tip</summary>
