@@ -6992,7 +6992,7 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 <tr>
 <td style="text-align: left;"><code>PRESET_DISABLE_ROOT_SSH_PASSWORD</code></td>
 <td style="text-align: left;"><code>yes</code> | <code>[no]</code></td>
-<td style="text-align: left;"><code>yes</code>: <code>root</code> logs in over SSH with a key only. The keys of <code>PRESET_USER_KEY</code> work for <code>root</code> too<br>The graphical and text first-run setup sets it by default</td>
+<td style="text-align: left;"><code>yes</code>: <code>root</code> logs in over SSH with a key only. It needs a key for <code>root</code> (<code>PRESET_ROOT_KEY</code>, <code>PRESET_USER_KEY</code> or an earlier key): without one, <code>root</code> keeps password login and a warning shows<br>The graphical and text first-run setup sets it by default</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PRESET_USER_NAME</code></td>
@@ -7007,7 +7007,7 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 <tr>
 <td style="text-align: left;"><code>PRESET_USER_KEY</code></td>
 <td style="text-align: left;"><code>https://path/to/key.file</code></td>
-<td style="text-align: left;">Fetches public key from specified URL for created user<br>A download error prints a warning. The user is created without the key</td>
+<td style="text-align: left;">Fetches public keys from the URL for the created user. They open <code>root</code> too<br><code>file://</code> URLs work: the first-run setup passes the keys of the looked-up account this way<br>The answer must contain a key. A download error prints a warning. The user is created without the key</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PRESET_DOTFILES_URL</code></td>
@@ -7017,12 +7017,17 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 <tr>
 <td style="text-align: left;"><code>PRESET_GIT_ACCOUNT</code></td>
 <td style="text-align: left;"><code>host/user</code></td>
-<td style="text-align: left;">Git account that the graphical first-run setup used. Information only</td>
+<td style="text-align: left;">Git account that the first-run setup used. Information only</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PRESET_GIT_EMAIL</code></td>
+<td style="text-align: left;"><code>email</code></td>
+<td style="text-align: left;">Without a GitHub sign-in: <code>git</code> <code>user.email</code> of the created user, and <code>user.name</code> from the full name. Settings from dotfiles stay<br>The first-run setup sets it for a looked-up account: its public email, or the GitHub noreply address</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PRESET_GIT_HOME</code></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Set by the graphical first-run setup after a GitHub sign-in: the SSH key of the device and the GitHub login for the created user. Do not set it</td>
+<td style="text-align: left;">Set by the first-run setup after a GitHub sign-in: the SSH key of the device for signed commits. With “Push from this device” also for push, and the GitHub CLI login. Do not set it</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PRESET_DEFAULT_REALNAME</code></td>
@@ -7099,7 +7104,7 @@ Netplan config is stored in <code>/etc/netplan/</code>.  </p>
 </span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24"></a><span class="c1"># Root</span>
 </span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="nv">PRESET_ROOT_PASSWORD</span><span class="o">=</span><span class="s2">"RootPassword"</span>
 </span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="nv">PRESET_ROOT_KEY</span><span class="o">=</span><span class="s2">""</span>
-</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27"></a><span class="c1"># "yes" needs a key in PRESET_ROOT_KEY or PRESET_USER_KEY: else root has no SSH login</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27"></a><span class="c1"># "yes" needs a key in PRESET_ROOT_KEY or PRESET_USER_KEY: else root keeps password login</span>
 </span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28"></a><span class="nv">PRESET_DISABLE_ROOT_SSH_PASSWORD</span><span class="o">=</span><span class="s2">"no"</span>
 </span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29"></a>
 </span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="c1"># User</span>
