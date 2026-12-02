@@ -25,7 +25,7 @@ The setup asks for:
 3. **Password.** One password for the new user and for `root`. The new user can use `sudo`.
 4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login), and push from this device.
 
-**Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with `sshd -T | grep permitrootlogin`. To keep password login for `root`, clear the option in Customize.
+**Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with `sudo sshd -T -C user=root,host=localhost,addr=127.0.0.1 | grep permitrootlogin` (`-C` applies the `Match` blocks for `root`). To keep password login for `root`, clear the option in Customize.
 
 The language, time zone and keyboard come from the location of the board. Press **F2** to switch the wizard to English and back.
 
