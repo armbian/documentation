@@ -33,7 +33,7 @@ The language, time zone and keyboard come from the location of the board. Press 
 
 With a GitHub account, the wizard offers **Sign in**. It shows a code and a QR code. Open [github.com/login/device](https://github.com/login/device) on a phone or a computer and enter the code. After the sign-in, the setup makes an SSH key for the device and adds it to your GitHub account as a signing key: your commits from the device show as verified.
 
-By default the device can only sign commits. **Push from this device** (in Customize) also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Images with `armbian-firstrun-gui` 0.1.16 add the key for login without this option.
+By default the device can only sign commits. **Push from this device** (in Customize) also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Images with `armbian-firstrun-gui` 0.1.16 add the key for login without this option. Set **Push from this device** before you sign in: the sign-in asks GitHub for the permissions of this choice. From `armbian-firstrun-gui` 0.1.18, a change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled. Before 0.1.18, a change after the sign-in ends it, and the setup continues without GitHub.
 
 Without a sign-in, a found account still sets the `git` name and email of the new user. The SSH keys of the account open the new user and `root`.
 
