@@ -1,25 +1,95 @@
 ---
 title: First boot and login
 seo_title: "First boot & login on Armbian"
-description: "Power the board up for the first time, log in as root, set a password, create your everyday user account and connect to a wireless network."
+description: "Power the board up for the first time and finish the first-run setup: user account, password, network, language and optional GitHub keys, in the graphical or the text wizard."
 ---
 # First boot and login
 
 ## First boot
 
-If you used an SD card insert it into a slot and power on the board. With the cheapest board, the first boot (with DHCP) can take up to two minutes with a class 10 SD card.
+If you used an SD card, insert it into the slot and power on the board. On a slow board with a class 10 SD card, the first boot (with DHCP) can take up to two minutes.
 
-## First login
+## First-run setup
 
-The first boot will log you in automatically if you have connected a display via HDMI or if you are connected to the serial console. For SSH, you need to login as **root** and use the password **1234**. If you need to find your board's IP address, you can use [this tool](https://angryip.org/).
+At the first boot, a setup wizard asks a few questions and creates your user account. It has the same steps in two forms:
 
-After logging in, you will be prompted to change the default password. You will then be asked to create a normal user account that will have sudo permissions. Beware, at this stage, the keyboard is using the QWERTY layout. In case you have no wired network connection and there is a wireless adaptor detected, the system will prompt you to connect.
+- **Graphical wizard**: desktop images, and boards with a touchscreen and no keyboard. It shows on the screen.
+- **Text wizard**: CLI images on the screen, a serial console and SSH.
 
+To reach the board over SSH, log in as **root** with the password **1234**. To find the IP address of the board, you can use [this tool](https://angryip.org/).
+
+The setup asks for:
+
+1. **Network.** Without a wired connection, the wizard offers the Wi-Fi networks it finds. You can also skip this step.
+2. **Username.** Type a new username, for example `jane`, for a local account. Or type `@` and your GitHub username, for example `@jane-doe`: the wizard looks up the account and uses its full name, its username and its public SSH keys.
+3. **Password.** One password for the new user and for `root`. The new user can use `sudo`.
+4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login), and push from this device.
+
+**Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with `sudo sshd -T -C user=root,host=localhost,addr=127.0.0.1 | grep permitrootlogin` (`-C` applies the `Match` blocks for `root`). To keep password login for `root`, clear the option in Customize.
+
+The language, time zone and keyboard come from the location of the board. Press **F2** to switch the wizard to English and back.
+
+### GitHub sign-in
+
+With a GitHub account, the wizard offers **Sign in**. It shows a code and a QR code. Open [github.com/login/device](https://github.com/login/device) on a phone or a computer and enter the code. After the sign-in, the setup makes an SSH key for the device and adds it to your GitHub account as a signing key: your commits from the device show as verified.
+
+By default the device can only sign commits. **Push from this device** (in Customize) also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Images with `armbian-firstrun-gui` 0.1.16 add the key for login without this option. Set **Push from this device** before you sign in: the sign-in asks GitHub for the permissions of this choice. From `armbian-firstrun-gui` 0.1.18, a change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled. Before 0.1.18, a change after the sign-in ends it, and the setup continues without GitHub.
+
+Without a sign-in, a found account still sets the `git` name and email of the new user. The SSH keys of the account open the new user and `root`.
+
+### Graphical wizard
+
+![Graphical wizard: account](../images/firstrun-gui-account.png)
+
+The GitHub account was found. **Sign in** is optional:
+
+![Graphical wizard: GitHub account found](../images/firstrun-gui-github.png)
+
+The sign-in shows the code and a QR code of the page:
+
+![Graphical wizard: GitHub sign-in](../images/firstrun-gui-signin.png)
+
+**Customize** opens the other settings:
+
+![Graphical wizard: customize](../images/firstrun-gui-customize.png)
+
+Without a wired connection, the wizard starts with the Wi-Fi networks:
+
+![Graphical wizard: Wi-Fi](../images/firstrun-gui-wifi.png)
+
+### Text wizard
+
+The text wizard shows the same steps, one question per screen. The keys are at the bottom of each screen: **Enter** goes on, **Tab** opens Customize, **F3** starts the GitHub sign-in.
+
+![Text wizard: username](../images/firstrun-text-username.png)
+
+![Text wizard: GitHub account found](../images/firstrun-text-account.png)
+
+The QR code shows where the terminal is large enough (80x24 or more) and the font has the half blocks. Else the page and the code show as text:
+
+![Text wizard: GitHub sign-in](../images/firstrun-text-signin.png)
+
+![Text wizard: Wi-Fi](../images/firstrun-text-wifi.png)
+
+![Text wizard: customize](../images/firstrun-text-customize.png)
+
+At the end, the wizard shows the new account. On the screen, the login prompt follows:
+
+![Text wizard: done](../images/firstrun-text-done.png)
+
+Press **Ctrl-C** in the text wizard to answer the plain text prompts instead.
+
+??? note "Text prompts (fallback)"
+    The plain text prompts show when the wizard is not installed (older images, `armhf`), after **Ctrl-C** in the text wizard, and on a terminal without a type (`TERM=dumb`, for example automation over SSH).
+
+    On the local console, the prompts also ask for the keyboard layout first. Over SSH and on a serial console, the layout of your computer applies.
+
+    ```text
     Welcome to Armbian!
 
-    Documentation: https://docs.armbian.com/ | Community support: https://forum.armbian.com/
+    Documentation: https://docs.armbian.com | Community support: https://forum.armbian.com
 
-    IP address:  Network connection timeout!
+    IP address: 192.168.1.42
 
     Create root password: ********
     Repeat root password: ********
@@ -29,8 +99,8 @@ After logging in, you will be prompted to change the default password. You will 
     Creating a new user account. Press <Ctrl-C> to abort
 
     Please provide a username (eg. your first name): jane
-    Create user (Jane) password: ********
-    Repeat user (Jane) password: ********
+    Create user (jane) password: ********
+    Repeat user (jane) password: ********
 
     Please provide your real name: Jane
 
@@ -41,24 +111,14 @@ After logging in, you will be prompted to change the default password. You will 
 
     Connect via wireless? [Y/n] y
 
-    Multiple wireless adaptors detected. Choose primary:
-
-    1        wlx00e032cxxx94
-    2        wlx60fb00yyyc4a
-
-    Enter a number of wireles adaptor: 1
-
     Detected wireless networks:
 
     1        NETWORK
     2        MY-WIFI
-    3        Caatsanddogs
 
-    Enter a number of SSID: 3
+    Enter a number of SSID: 2
 
-    Enter a password for MY-WIFI: password
-
-    Probing internet connection (9)
+    Enter a password for MY-WIFI: ********
 
     Detected timezone: Europe/Ljubljana
 
@@ -66,11 +126,10 @@ After logging in, you will be prompted to change the default password. You will 
 
     Generating locales: sl_SI.UTF-8
     root@bananapim2pro:~#
+    ```
 
 ???+ tip "Automated config"
-    These settings can be pre-loaded, see [Autoconfig](../user-guide/autoconfig.md)
-
-<!-- TODO: it must be made clear that this just preps the SD card -->
+    All answers can be preset, so that the first boot needs no questions. See [Autoconfig](../user-guide/autoconfig.md).
 
 ---
 
