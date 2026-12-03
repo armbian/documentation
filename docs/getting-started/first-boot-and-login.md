@@ -36,10 +36,8 @@ With a GitHub account, the wizard offers **Sign in**. It shows a code and a QR c
 
 By default the device can only sign commits. **Push from this device** also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Select it before you sign in: the sign-in asks GitHub for the permissions of this choice.
 
-* Graphical wizard: the option is in the GitHub card, next to **Sign in**. It shows only before the sign-in (`armbian-firstrun-gui` 0.1.24 and newer).
+* Graphical wizard: the option is in the GitHub card, next to **Sign in**. It shows only before the sign-in.
 * Text wizard: the option is in Customize. A change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled.
-
-Older versions: from 0.1.18 to 0.1.23, the option is in Customize in both wizards. Before 0.1.18, a change after the sign-in ends the sign-in, and the setup continues without GitHub. Version 0.1.16 adds the key for login without this option.
 
 Without a sign-in, a found account still sets the `git` name and email of the new user. The SSH keys of the account open the new user and `root`.
 
@@ -88,7 +86,7 @@ After the setup, the login prompt follows. On a desktop image, the desktop start
 Press **Ctrl-C** in the text wizard to answer the plain text prompts instead.
 
 ??? note "Text prompts (fallback)"
-    The plain text prompts show when the wizard is not installed (older images, `armhf`), after **Ctrl-C** in the text wizard, and on a terminal without a type (`TERM=dumb`, for example automation over SSH).
+    The plain text prompts show when the wizard is not installed (for example on `armhf` images), after **Ctrl-C** in the text wizard, and on a terminal without a type (`TERM=dumb`, for example automation over SSH).
 
     On the local console, the prompts also ask for the keyboard layout first. Over SSH and on a serial console, the layout of your computer applies.
 
