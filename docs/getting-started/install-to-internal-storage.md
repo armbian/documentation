@@ -48,10 +48,7 @@ Reboot. Remove the boot media, except in the `sd` and `standalone` modes.
 
 ## Copy from the first-run wizard
 
-On UEFI systems, the first-run wizard offers a copy of the system to an internal drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows the offer when:
-
-* the system has an internal drive (NVMe, SATA, eMMC or UFS) that is large enough for the copy. USB drives do not show.
-* the image has `armbian-firstrun-gui` 0.1.21 or newer. These images wait with the resize of the root file system until the end of the setup, so that the copy stays small.
+On UEFI systems, the first-run wizard offers a copy of the system to an internal drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows the offer when the system has an internal drive (NVMe, SATA, eMMC or UFS) that is large enough for the copy. USB drives do not show. The image resizes its root file system only after the setup, so that the copy stays small.
 
 1. **Select where the system runs.** Keep running from the boot media, or copy the system to an internal drive. When you keep the boot media, its root file system grows to the full size of the media.
 
