@@ -1,7 +1,0 @@
-00-greeter.webp: Cutefish login screen
-01-desktop.webp: Desktop with the menu bar and the dock
-02-launcher.webp: Launcher
-03-files.webp: Files
-04-settings.webp: Settings
-05-armbian-config.webp: armbian-config in Cutefish Terminal
-06-system-monitor.webp: System Monitor
