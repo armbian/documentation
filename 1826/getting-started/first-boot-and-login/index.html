@@ -6983,10 +6983,9 @@
 <p>With a GitHub account, the wizard offers <strong>Sign in</strong>. It shows a code and a QR code. Open <a href="https://github.com/login/device">github.com/login/device</a> on a phone or a computer and enter the code. After the sign-in, the setup makes an SSH key for the device and adds it to your GitHub account as a signing key: your commits from the device show as verified.</p>
 <p>By default the device can only sign commits. <strong>Push from this device</strong> also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Select it before you sign in: the sign-in asks GitHub for the permissions of this choice.</p>
 <ul>
-<li>Graphical wizard: the option is in the GitHub card, next to <strong>Sign in</strong>. It shows only before the sign-in (<code>armbian-firstrun-gui</code> 0.1.24 and newer).</li>
+<li>Graphical wizard: the option is in the GitHub card, next to <strong>Sign in</strong>. It shows only before the sign-in.</li>
 <li>Text wizard: the option is in Customize. A change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled.</li>
 </ul>
-<p>Older versions: from 0.1.18 to 0.1.23, the option is in Customize in both wizards. Before 0.1.18, a change after the sign-in ends the sign-in, and the setup continues without GitHub. Version 0.1.16 adds the key for login without this option.</p>
 <p>Without a sign-in, a found account still sets the <code>git</code> name and email of the new user. The SSH keys of the account open the new user and <code>root</code>.</p>
 <h3 id="graphical-wizard">Graphical wizard<a class="headerlink" href="#graphical-wizard" title="Permanent link">¶</a></h3>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-account.png" data-desc-position="bottom"><img alt="Graphical wizard: account" src="../../images/firstrun-gui-account.png"></a></p>
@@ -7012,7 +7011,7 @@
 <p>Press <strong>Ctrl-C</strong> in the text wizard to answer the plain text prompts instead.</p>
 <details class="note">
 <summary>Text prompts (fallback)</summary>
-<p>The plain text prompts show when the wizard is not installed (older images, <code>armhf</code>), after <strong>Ctrl-C</strong> in the text wizard, and on a terminal without a type (<code>TERM=dumb</code>, for example automation over SSH).</p>
+<p>The plain text prompts show when the wizard is not installed (for example on <code>armhf</code> images), after <strong>Ctrl-C</strong> in the text wizard, and on a terminal without a type (<code>TERM=dumb</code>, for example automation over SSH).</p>
 <p>On the local console, the prompts also ask for the keyboard layout first. Over SSH and on a serial console, the layout of your computer applies.</p>
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
 <span class="normal"><a href="#__codelineno-0-2"> 2</a></span>

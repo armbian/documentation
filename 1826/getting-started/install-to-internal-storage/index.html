@@ -7053,11 +7053,7 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 </ol>
 <p>Reboot. Remove the boot media, except in the <code>sd</code> and <code>standalone</code> modes.</p>
 <h2 id="copy-from-the-first-run-wizard">Copy from the first-run wizard<a class="headerlink" href="#copy-from-the-first-run-wizard" title="Permanent link">¶</a></h2>
-<p>On UEFI systems, the first-run wizard offers a copy of the system to an internal drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows the offer when:</p>
-<ul>
-<li>the system has an internal drive (NVMe, SATA, eMMC or UFS) that is large enough for the copy. USB drives do not show.</li>
-<li>the image has <code>armbian-firstrun-gui</code> 0.1.21 or newer. These images wait with the resize of the root file system until the end of the setup, so that the copy stays small.</li>
-</ul>
+<p>On UEFI systems, the first-run wizard offers a copy of the system to an internal drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows the offer when the system has an internal drive (NVMe, SATA, eMMC or UFS) that is large enough for the copy. USB drives do not show. The image resizes its root file system only after the setup, so that the copy stays small.</p>
 <ol>
 <li>
 <p><strong>Select where the system runs.</strong> Keep running from the boot media, or copy the system to an internal drive. When you keep the boot media, its root file system grows to the full size of the media.</p>
