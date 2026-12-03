@@ -23,7 +23,8 @@ The setup asks for:
 1. **Network.** Without a wired connection, the wizard offers the Wi-Fi networks it finds. You can also skip this step.
 2. **Username.** Type a new username, for example `jane`, for a local account. Or type `@` and your GitHub username, for example `@jane-doe`: the wizard looks up the account and uses its full name, its username and its public SSH keys.
 3. **Password.** One password for the new user and for `root`. The new user can use `sudo`.
-4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login), and push from this device.
+4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, and apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login).
+5. **Install** (UEFI only). With an internal drive, the wizard then offers to copy the system to it. See [Installing to internal storage](install-to-internal-storage.md#copy-from-the-first-run-wizard).
 
 **Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with `sudo sshd -T -C user=root,host=localhost,addr=127.0.0.1 | grep permitrootlogin` (`-C` applies the `Match` blocks for `root`). To keep password login for `root`, clear the option in Customize.
 
@@ -33,7 +34,12 @@ The language, time zone and keyboard come from the location of the board. Press 
 
 With a GitHub account, the wizard offers **Sign in**. It shows a code and a QR code. Open [github.com/login/device](https://github.com/login/device) on a phone or a computer and enter the code. After the sign-in, the setup makes an SSH key for the device and adds it to your GitHub account as a signing key: your commits from the device show as verified.
 
-By default the device can only sign commits. **Push from this device** (in Customize) also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Images with `armbian-firstrun-gui` 0.1.16 add the key for login without this option. Set **Push from this device** before you sign in: the sign-in asks GitHub for the permissions of this choice. From `armbian-firstrun-gui` 0.1.18, a change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled. Before 0.1.18, a change after the sign-in ends it, and the setup continues without GitHub.
+By default the device can only sign commits. **Push from this device** also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Select it before you sign in: the sign-in asks GitHub for the permissions of this choice.
+
+* Graphical wizard: the option is in the GitHub card, next to **Sign in**. It shows only before the sign-in (`armbian-firstrun-gui` 0.1.24 and newer).
+* Text wizard: the option is in Customize. A change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled.
+
+Older versions: from 0.1.18 to 0.1.23, the option is in Customize in both wizards. Before 0.1.18, a change after the sign-in ends the sign-in, and the setup continues without GitHub. Version 0.1.16 adds the key for login without this option.
 
 Without a sign-in, a found account still sets the `git` name and email of the new user. The SSH keys of the account open the new user and `root`.
 
@@ -52,6 +58,10 @@ The sign-in shows the code and a QR code of the page:
 **Customize** opens the other settings:
 
 ![Graphical wizard: customize](../images/firstrun-gui-customize.png)
+
+**Time zone**, **Language** and **Keyboard** open a list with a search field:
+
+![Graphical wizard: region and keyboard](../images/firstrun-gui-region.png)
 
 Without a wired connection, the wizard starts with the Wi-Fi networks:
 
@@ -73,9 +83,7 @@ The QR code shows where the terminal is large enough (80x24 or more) and the fon
 
 ![Text wizard: customize](../images/firstrun-text-customize.png)
 
-At the end, the wizard shows the new account. On the screen, the login prompt follows:
-
-![Text wizard: done](../images/firstrun-text-done.png)
+After the setup, the login prompt follows. On a desktop image, the desktop starts.
 
 Press **Ctrl-C** in the text wizard to answer the plain text prompts instead.
 
