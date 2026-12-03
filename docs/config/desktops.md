@@ -375,7 +375,7 @@ armbian-config --cmd KDEP09
 ### Hyprland
 
 
-Install Hyprland
+Install Hyprland (minimal)
 
 
 <!--- album START from tools/include/images/HYPR01/ --->
@@ -481,7 +481,7 @@ armbian-config --cmd HYPR09
 ### COSMIC
 
 
-Install COSMIC
+Install COSMIC (minimal)
 
 
 <!--- album START from tools/include/images/COSM01/ --->
@@ -954,6 +954,81 @@ armbian-config --cmd ENLT03
 
 ~~~ bash title="Disable autologin (Enlightenment)"
 armbian-config --cmd ENLT04
+~~~
+
+
+
+
+
+### Cutefish
+
+
+Install Cutefish
+
+
+<!--- album START from tools/include/images/CUTE01/ --->
+<div class="gallery-row" markdown>
+![Cutefish login screen](/images/CUTE01/00-greeter.webp){ data-gallery="CUTE01" loading=lazy }
+![Desktop with the menu bar and the dock](/images/CUTE01/01-desktop.webp){ data-gallery="CUTE01" loading=lazy }
+![Launcher](/images/CUTE01/02-launcher.webp){ data-gallery="CUTE01" loading=lazy }
+![Files](/images/CUTE01/03-files.webp){ data-gallery="CUTE01" loading=lazy }
+![Settings](/images/CUTE01/04-settings.webp){ data-gallery="CUTE01" loading=lazy }
+![armbian-config in Cutefish Terminal](/images/CUTE01/05-armbian-config.webp){ data-gallery="CUTE01" loading=lazy }
+![System Monitor](/images/CUTE01/06-system-monitor.webp){ data-gallery="CUTE01" loading=lazy }
+</div>
+<!--- album STOP from tools/include/images/CUTE01/ --->
+
+
+<!--- header START from tools/include/markdown/CUTE01-header.md --->
+Cutefish is a Qt desktop on its own Wayland compositor. It has a global menu bar at the top, a dock and a full-screen launcher. Cutefish ships its own apps: Files, Terminal, Settings, Text Editor, Calculator, Calendar, System Monitor and Video Player. Packages come from the Cutefish nightly repository, built every night from the latest code. Debian trixie only, on arm64 and amd64.
+
+!!! warning "Nightly builds"
+
+    The Cutefish repository has no stable release yet. An update can break the desktop.
+
+<!--- header STOP from tools/include/markdown/CUTE01-header.md --->
+
+
+~~~ bash title="Cutefish"
+armbian-config --cmd CUTE01
+~~~
+
+
+<!--- footer START from tools/include/markdown/CUTE01-footer.md --->
+=== "Display Manager"
+
+    Cutefish uses **cutefish-dm** as its display manager.
+
+=== "Session files"
+
+    - `/usr/share/wayland-sessions/cutefish-wayland.desktop`
+
+=== "Repository"
+
+    - `/etc/apt/sources.list.d/cutefish.list`
+    - `/usr/share/keyrings/cutefish.gpg`
+
+=== "Autologin"
+
+    Autologin configuration is stored in:
+
+    - `/etc/cutefish-dm.conf`
+
+<!--- footer STOP from tools/include/markdown/CUTE01-footer.md --->
+
+
+~~~ bash title="Uninstall Cutefish"
+armbian-config --cmd CUTE02
+~~~
+
+
+~~~ bash title="Enable autologin (Cutefish)"
+armbian-config --cmd CUTE03
+~~~
+
+
+~~~ bash title="Disable autologin (Cutefish)"
+armbian-config --cmd CUTE04
 ~~~
 
 
