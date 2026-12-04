@@ -13,17 +13,17 @@ which families have **drifted** behind the release, and where a
 <!-- apt-status:start -->
 ## Armbian apt repository status
 
-_Generated 2026-12-03 05:54 UTC from [`https://apt.armbian.com`](https://apt.armbian.com) — component `main`, architecture `arm64`._
+_Generated 2026-12-04 06:34 UTC from [`https://apt.armbian.com`](https://apt.armbian.com) — component `main`, architecture `arm64`._
 
 ### Suites
 
 | Suite | Codename | Updated | Packages | Latest Armbian version |
 |:------|:---------|:--------|--------:|----------------------:|
-| `bookworm` | bookworm | Wed, 2 Dec 2026  | 2602 | `26.11.4` |
-| `trixie` | trixie | Wed, 2 Dec 2026  | 2602 | `26.11.4` |
-| `sid` | sid | Wed, 2 Dec 2026  | 2602 | `26.11.4` |
-| `jammy` | jammy | Wed, 2 Dec 2026  | 2602 | `26.11.4` |
-| `noble` | noble | Wed, 2 Dec 2026  | 2602 | `26.11.4` |
+| `bookworm` | bookworm | Thu, 3 Dec 2026  | 2602 | `26.11.4` |
+| `trixie` | trixie | Thu, 3 Dec 2026  | 2602 | `26.11.4` |
+| `sid` | sid | Thu, 3 Dec 2026  | 2602 | `26.11.4` |
+| `jammy` | jammy | Thu, 3 Dec 2026  | 2602 | `26.11.4` |
+| `noble` | noble | Thu, 3 Dec 2026  | 2602 | `26.11.4` |
 
 ### Core package versions
 
