@@ -21,7 +21,7 @@ runner processes each server hosts (from the
 <!-- build-machinery:start -->
 ## Build servers
 
-**19** servers · **790** threads · **2435** GB RAM · **344** runners (**296** online).
+**19** servers · **790** threads · **2435** GB RAM · **340** runners (**280** online).
 
 | Server | Location | Threads | RAM | Runners | Status |
 |:-------|:---------|--------:|----:|--------:|:------:|
@@ -32,7 +32,7 @@ runner processes each server hosts (from the
 | `github` | GitHub | 40 | 137 GB | 20 | active |
 | `rack-ryzen` | Armbian Datacenter | 32 | 125 GB | 15 | active |
 | `xogium` | Armbian France | 32 | 125 GB | 12 | active |
-| `geekom` | Armbian Datacenter | 20 | 62 GB | 8 | active |
+| `geekom` | Armbian Datacenter | 20 | 62 GB | 4 | active |
 | `vps8000-1` | Netcup Germany | 18 | 62 GB | 16 | active |
 | `vps8000-2` | Netcup Germany | 18 | 62 GB | 16 | active |
 | `cats` | Auroradev Las Vegas | 16 | 32 GB | 6 | active |
