@@ -13,7 +13,7 @@ Legend: ✅ pass · ❌ fail · ⏭️ skipped · ➖ not run.
 
 <!-- FLEET-START -->
 
-**86** boards — **71** passed, **15** failed. Most recent test of every board; failures first.
+**85** boards — **70** passed, **15** failed. Most recent test of every board; failures first.
 
 ## ❌ Failed (15)
 
@@ -411,7 +411,7 @@ xychart-beta
 | kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
 | reboot | ⏭️ | — | reboot |
 
-## ✅ Passed (71)
+## ✅ Passed (70)
 
 ### ✅ A64 OLinuXino 01
 
@@ -659,21 +659,6 @@ xychart-beta
 | dvfs | ✅ | 16 s | schedutil · 800–1800 MHz (peak 1800) |
 | network-iperf | ✅ | 75 s | eth2 ↑7538/↓5285 (10GE) · lan2 ↑941/↓941 (1GE) Mbps |
 | store-versions | ✅ | 4 s | 26.11.0-trunk.110 · 6.12.108-current-filogic |
-
-### ✅ Banana Pi R4 02
-
-`bananapir4` · **inplace** · image `26.11.0-trunk.146` · 7 ✅ · 1 ❌ · 0 ⏭️
-
-| Module | Status | Time | Detail |
-|:--|:--:|--:|:--|
-| upgrade | ✅ | 57 s | nightly · 26.11.0-trunk.159 → 26.11.0-trunk.159 |
-| reboot | ✅ | 36 s | warm · up 20 s |
-| kernel-switch | ✅ | 32 s | branch=current · family=filogic · installed=26.11.0-trunk.159 · boot_image=/boot/vmlinuz-6.18.66-current-filogic · kernel_before=6.18.66-current-filogic |
-| reboot | ✅ | 67 s | warm · 2/2 boots · up 20 s |
-| hw-performance | ✅ | 27 s | AES 853 · mem 3600 · disk W 22 / R 23 MB/s · 44 °C · 1800 MHz |
-| dvfs | ❌ | 18 s | userspace · 800–1800 MHz (peak 1500) |
-| network-iperf | ✅ | 167 s | lan2 ↑941/↓941 · eth2 ↑?/↓? Mbps |
-| store-versions | ✅ | 4 s | 26.11.0-trunk.159 · 6.18.66-current-filogic |
 
 ### ✅ BananaPi BPI-M4-Zero 01
 
