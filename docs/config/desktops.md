@@ -121,6 +121,22 @@ armbian-config --cmd CINM01
     - `/usr/share/xsessions/cinnamon.desktop`
     - `/usr/share/xsessions/cinnamon2d.desktop`
 
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/cinnamon.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/cinnamon.yaml): packages by tier and release
+    - [`postinst/cinnamon.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/cinnamon.sh): setup after install
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+    - [`greeters/lightdm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/lightdm): LightDM login screen
+
 === "Autologin"
 
     Autologin configuration is stored in:
@@ -218,6 +234,22 @@ armbian-config --cmd GNME01
 
     - `/usr/share/xsessions/gnome.desktop`
 
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/gnome.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/gnome.yaml): packages by tier and release
+    - [`postinst/gnome.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/gnome.sh): setup after install
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+    - [`branding/gdm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/gdm): GDM login screen
+
 === "Autologin"
 
     Autologin configuration is stored in:
@@ -314,6 +346,22 @@ armbian-config --cmd KDEP01
 === "Session files"
 
     - `/usr/share/xsessions/plasma.desktop`
+
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/kde-plasma.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/kde-plasma.yaml): packages by tier and release
+    - [`postinst/kde-plasma.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/kde-plasma.sh): setup after install
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+    - [`greeters/sddm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/sddm): SDDM login screen theme
 
 === "Autologin"
 
@@ -420,6 +468,29 @@ armbian-config --cmd HYPR01
 
     - `/usr/share/omarchy/default/hypr/`: Omarchy defaults, replaced on update
     - `~/.config/hypr/`: your settings
+
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/hyprland.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/hyprland.yaml): packages by tier and release
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+    - [`greeters/sddm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/sddm): SDDM login screen theme
+
+    Desktop packages from [armbian/external](https://github.com/armbian/external):
+
+    - [`armbian-hyprland-shell`](https://github.com/armbian/external/blob/main/build/armbian-hyprland-shell.yaml): the desktop shell
+    - [`build/armbian-hyprland-shell/`](https://github.com/armbian/external/tree/main/build/armbian-hyprland-shell): shell packaging, Armbian changes and change rules
+    - [`aether`](https://github.com/armbian/external/blob/main/build/aether.yaml): theme generator
+    - [`hyprland-preview-share-picker`](https://github.com/armbian/external/blob/main/build/hyprland-preview-share-picker.yaml): screen share picker
+    - [`omarchy-hyprland-titlebars`](https://github.com/armbian/external/blob/main/build/omarchy-hyprland-titlebars.yaml): window title bars
 
 === "Autologin"
 
@@ -533,6 +604,45 @@ armbian-config --cmd COSM01
 
     COSMIC Store installs apps from Flathub and from the apt repositories.
 
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/cosmic.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/cosmic.yaml): packages by tier and release
+    - [`postinst/cosmic.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/cosmic.sh): setup after install
+    - [`branding/cosmic/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/cosmic): default settings
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+
+    COSMIC comes from the Pop!_OS archive. Armbian mirrors it in armbian/external: [`cosmic-noble`](https://github.com/armbian/external/blob/main/mirror/cosmic-noble.yaml) and [`cosmic-resolute`](https://github.com/armbian/external/blob/main/mirror/cosmic-resolute.yaml). The desktop packages:
+
+    - `cosmic-session`: session, pulls in the parts below
+    - `cosmic-comp`: compositor
+    - `cosmic-panel`: panel and dock
+    - `cosmic-applets`: panel applets
+    - `cosmic-app-library`: app library
+    - `cosmic-launcher`: launcher
+    - `cosmic-workspaces`: workspace overview
+    - `cosmic-bg`: wallpaper service
+    - `cosmic-notifications`: notifications
+    - `cosmic-osd`: on-screen display
+    - `cosmic-osk`: on-screen keyboard
+    - `cosmic-idle`: idle and screen lock
+    - `cosmic-settings`: settings app
+    - `cosmic-settings-daemon`: settings daemon
+    - `cosmic-randr`: display setup
+    - `cosmic-files`: file manager
+    - `cosmic-screenshot`: screenshots
+    - `cosmic-icons`: icon theme
+    - `cosmic-greeter`: login screen
+    - `xdg-desktop-portal-cosmic`: desktop portal
+
 === "Autologin"
 
     Autologin configuration is stored in:
@@ -631,6 +741,22 @@ armbian-config --cmd XFCE01
 
     - `/usr/share/xsessions/xfce.desktop`
 
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/xfce.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/xfce.yaml): packages by tier and release
+    - [`postinst/xfce.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/xfce.sh): setup after install
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+    - [`greeters/lightdm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/lightdm): LightDM login screen
+
 === "Autologin"
 
     Autologin configuration is stored in:
@@ -724,6 +850,22 @@ armbian-config --cmd MATE01
 
     - `/usr/share/xsessions/mate.desktop`
 
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/mate.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/mate.yaml): packages by tier and release
+    - [`postinst/mate.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/mate.sh): setup after install
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+    - [`greeters/lightdm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/lightdm): LightDM login screen
+
 === "Autologin"
 
     Autologin configuration is stored in:
@@ -815,6 +957,22 @@ armbian-config --cmd I3WM01
 === "Session files"
 
     - `/usr/share/xsessions/i3.desktop`
+
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/i3-wm.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/i3-wm.yaml): packages by tier and release
+    - [`postinst/i3-wm.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/i3-wm.sh): setup after install
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+    - [`greeters/lightdm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/lightdm): LightDM login screen
 
 === "Autologin"
 
@@ -1008,6 +1166,21 @@ armbian-config --cmd CUTE01
     - `/etc/apt/sources.list.d/cutefish.list`
     - `/usr/share/keyrings/cutefish.gpg`
 
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/cutefish.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/cutefish.yaml): packages by tier and release
+    - [`postinst/cutefish.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/cutefish.sh): setup after install
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+
 === "Autologin"
 
     Autologin configuration is stored in:
@@ -1070,6 +1243,22 @@ armbian-config --cmd KDEN01
 
     - `/usr/share/wayland-sessions/plasma.desktop`
     - `/usr/share/xsessions/plasmax11.desktop`
+
+=== "Development"
+
+    Start here to change this desktop.
+
+    Desktop files:
+
+    - [`yaml/kde-neon.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/kde-neon.yaml): packages by tier and release
+    - [`postinst/kde-neon.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/kde-neon.sh): setup after install
+
+    Shared files:
+
+    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
+    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
+    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
+    - [`greeters/sddm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/sddm): SDDM login screen theme
 
 === "Autologin"
 
