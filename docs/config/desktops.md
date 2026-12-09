@@ -59,7 +59,6 @@ Armbian maintains and tests the **Supported** desktops. Community members mainta
 | COSMIC | Supported | Modern Wayland desktop with tiling, from System76 | ~1.4 GB |
 | MATE | Community | Classic GNOME 2 fans, low-resource systems | ~350 MB |
 | i3-wm | Community | Developers, keyboard-driven workflows | ~150 MB |
-| Enlightenment | Community | EFL-based, lightweight and stylish | ~250 MB |
 
 Mid and full tiers add roughly 500 MB and 2 GB on top of these minimum figures, depending on which tier extras your release/architecture combination ships.
 
@@ -415,6 +414,86 @@ armbian-config --cmd KDEP09
 
 
 
+
+
+
+
+
+### Plasma Mobile
+
+
+Install Plasma Mobile
+
+
+<!--- album START from tools/include/images/PLMO01/ --->
+<div class="gallery-row" markdown>
+![Welcome screen](/images/PLMO01/00-welcome.webp){ data-gallery="PLMO01" loading=lazy }
+![Home screen with the dock](/images/PLMO01/01-home.webp){ data-gallery="PLMO01" loading=lazy }
+![App drawer](/images/PLMO01/02-app-drawer.webp){ data-gallery="PLMO01" loading=lazy }
+![Weather at the time zone city](/images/PLMO01/04-weather.webp){ data-gallery="PLMO01" loading=lazy }
+![Calendar](/images/PLMO01/05-calendar.webp){ data-gallery="PLMO01" loading=lazy }
+![Phone](/images/PLMO01/06-phone.webp){ data-gallery="PLMO01" loading=lazy }
+![Maps](/images/PLMO01/07-maps.webp){ data-gallery="PLMO01" loading=lazy }
+![Browser](/images/PLMO01/08-browser.webp){ data-gallery="PLMO01" loading=lazy }
+![Discover with Flathub](/images/PLMO01/09-discover.webp){ data-gallery="PLMO01" loading=lazy }
+![Terminal](/images/PLMO01/10-terminal.webp){ data-gallery="PLMO01" loading=lazy }
+![Lock screen](/images/PLMO01/11-lock-screen.webp){ data-gallery="PLMO01" loading=lazy }
+</div>
+<!--- album STOP from tools/include/images/PLMO01/ --->
+
+
+<!--- header START from tools/include/markdown/PLMO01-header.md --->
+Plasma Mobile is the KDE touch interface for phones and tablets. Armbian installs it with phone apps, a home screen and Armbian branding. Debian forky only.
+
+!!! info "Touch gestures"
+
+    Swipe up from the bottom for all apps. Swipe down from the top for quick settings. The welcome screen runs at the first login.
+
+<!--- header STOP from tools/include/markdown/PLMO01-header.md --->
+
+
+~~~ bash title="Plasma Mobile"
+armbian-config --cmd PLMO01
+~~~
+
+
+<!--- footer START from tools/include/markdown/PLMO01-footer.md --->
+=== "Display Manager"
+
+    Plasma Mobile uses **SDDM** as its default display manager.
+
+=== "Session files"
+
+    - `/usr/share/wayland-sessions/plasma-mobile.desktop`
+
+=== "Configuration"
+
+    - `/etc/profile.d/armbian-plasma-mobile.sh`: session settings (hidden apps, app names, 24-hour time)
+    - `/usr/share/armbian/plasma-mobile/`: welcome screen and helper scripts
+    - `~/.config/applications-blacklistrc`: apps hidden from the home screen
+
+=== "Autologin"
+
+    Autologin configuration is stored in:
+
+    - `/etc/sddm.conf.d/autologin.conf`
+
+<!--- footer STOP from tools/include/markdown/PLMO01-footer.md --->
+
+
+~~~ bash title="Uninstall Plasma Mobile"
+armbian-config --cmd PLMO02
+~~~
+
+
+~~~ bash title="Enable autologin (Plasma Mobile)"
+armbian-config --cmd PLMO03
+~~~
+
+
+~~~ bash title="Disable autologin (Plasma Mobile)"
+armbian-config --cmd PLMO04
+~~~
 
 
 
@@ -1089,35 +1168,6 @@ armbian-config --cmd DEEP04
 
 
 
-### Enlightenment
-
-
-Install Enlightenment
-
-
-~~~ bash title="Enlightenment"
-armbian-config --cmd ENLT01
-~~~
-
-
-~~~ bash title="Uninstall Enlightenment"
-armbian-config --cmd ENLT02
-~~~
-
-
-~~~ bash title="Enable autologin (Enlightenment)"
-armbian-config --cmd ENLT03
-~~~
-
-
-~~~ bash title="Disable autologin (Enlightenment)"
-armbian-config --cmd ENLT04
-~~~
-
-
-
-
-
 ### Cutefish
 
 
@@ -1212,80 +1262,6 @@ armbian-config --cmd CUTE04
 
 
 Nobody maintains these desktops. They can fail to install or to start.
-
-### KDE Neon
-
-
-Install KDE Neon
-
-
-<!--- header START from tools/include/markdown/KDEN01-header.md --->
-KDE Neon provides the latest KDE Plasma desktop built on top of Ubuntu. It uses the KDE Neon repository to deliver cutting-edge Plasma releases, offering the newest features and improvements ahead of distribution packages. Not available now: the KDE Neon repository has no base for Ubuntu Resolute.
-
-!!! note "KDE Neon vs KDE Plasma"
-
-    **KDE Neon** uses the KDE Neon repository for the latest Plasma releases (Ubuntu only). **KDE Plasma** uses distribution packages and works on both Debian and Ubuntu.
-
-<!--- header STOP from tools/include/markdown/KDEN01-header.md --->
-
-
-~~~ bash title="KDE Neon"
-armbian-config --cmd KDEN01
-~~~
-
-
-<!--- footer START from tools/include/markdown/KDEN01-footer.md --->
-=== "Display Manager"
-
-    KDE Neon uses **SDDM** as its default display manager.
-
-=== "Session files"
-
-    - `/usr/share/wayland-sessions/plasma.desktop`
-    - `/usr/share/xsessions/plasmax11.desktop`
-
-=== "Development"
-
-    Start here to change this desktop.
-
-    Desktop files:
-
-    - [`yaml/kde-neon.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/kde-neon.yaml): packages by tier and release
-    - [`postinst/kde-neon.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/kde-neon.sh): setup after install
-
-    Shared files:
-
-    - [`yaml/common.yaml`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml): packages for every desktop
-    - [`module_desktop_branding.sh`](https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh): installs wallpapers, icons and login screen themes
-    - [`branding/wallpapers/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers): wallpapers
-    - [`greeters/sddm/`](https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/sddm): SDDM login screen theme
-
-=== "Autologin"
-
-    Autologin configuration is stored in:
-
-    - `/etc/sddm.conf.d/autologin.conf`
-
-<!--- footer STOP from tools/include/markdown/KDEN01-footer.md --->
-
-
-~~~ bash title="Uninstall KDE Neon"
-armbian-config --cmd KDEN02
-~~~
-
-
-~~~ bash title="Enable autologin (KDE Neon)"
-armbian-config --cmd KDEN03
-~~~
-
-
-~~~ bash title="Disable autologin (KDE Neon)"
-armbian-config --cmd KDEN04
-~~~
-
-
-
-
 
 ### Bianbu
 
