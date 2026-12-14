@@ -54,9 +54,9 @@ On UEFI systems, the first-run wizard offers a copy of the system to another dri
 
     ![Graphical wizard: install to an internal drive](../images/firstrun-gui-install.png)
 
-    A drive with Windows shows **Install next to Windows**. Select the size for Armbian. Windows gets smaller only when the free space is not enough, and only after you confirm. If Windows cannot get smaller, the wizard tells why, for example BitLocker or Fast Startup. An earlier Linux install on the drive can be replaced. Windows does not change.
+    A drive with Windows also shows **Install next to Windows**. See [Next to Windows](#next-to-windows-from-the-first-run-wizard).
 
-2. **Confirm.** The copy erases all partitions and all data on the drive. Select **Erase all data**. The copy is this system as it is: the same partitions, file system and encryption. For your own partitions, keep running from the boot media and use `armbian-install`.
+2. **Confirm.** This step is for a copy to the whole drive. The copy erases all partitions and all data on the drive. Select **Erase all data**. The copy is this system as it is: the same partitions, file system and encryption. For your own partitions, keep running from the boot media and use `armbian-install`.
 
     ![Graphical wizard: erase the drive](../images/firstrun-gui-erase.png)
 
@@ -86,6 +86,17 @@ The text wizard has the same steps, without Advanced. To confirm, type `yes`:
 ![Text wizard: copy complete](../images/firstrun-text-copied.png)
 
 On a live ISO, the wizard installs the system instead: it makes new partitions with the default file system of `armbian-install`. **Advanced** also has the file system, encryption, and the [desktop and kernel](first-boot-and-login.md#desktop-and-kernel) of the installed system. The other choice, **Try without installing**, keeps the system in memory only: all changes are lost at power-off.
+
+### Next to Windows (from the first-run wizard)
+
+**Install next to Windows** keeps Windows and its files. Armbian gets its own partition. Nothing is erased.
+
+1. **Select the size for Armbian.** The install uses the free space first. Windows gets smaller only when the free space is not enough. Then select **Make Windows smaller** to confirm. Back up Windows first: a power cut during this step can damage Windows. If Windows cannot get smaller, the wizard tells why, for example BitLocker or Fast Startup.
+2. **Wait, then power off.** At the next start, choose Armbian or Windows in the boot menu.
+
+If the drive has an earlier Linux install, the first page also offers **Replace the Linux on** the drive. Armbian then goes in place of its partitions. Windows does not change.
+
+**Advanced** is available here too.
 
 The same copy from the command line:
 
