@@ -1,0 +1,11 @@
+00-welcome.webp: Welcome screen
+01-home.webp: Home screen with the dock
+02-app-drawer.webp: App drawer
+04-weather.webp: Weather at the time zone city
+05-calendar.webp: Calendar
+06-phone.webp: Phone
+07-maps.webp: Maps
+08-browser.webp: Browser
+09-discover.webp: Discover with Flathub
+10-terminal.webp: Terminal
+11-lock-screen.webp: Lock screen
