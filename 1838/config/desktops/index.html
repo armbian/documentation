@@ -1512,6 +1512,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#plasma-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plasma Mobile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#hyprland" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1606,17 +1617,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#enlightenment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enlightenment
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#cutefish" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1643,17 +1643,6 @@
   
     <nav class="md-nav" aria-label="Unsupported">
       <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#kde-neon" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        KDE Neon
-      
-    </span>
-  </a>
-  
-</li>
         
           <li class="md-nav__item">
   <a href="#bianbu" class="md-nav__link">
@@ -7054,6 +7043,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#plasma-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plasma Mobile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#hyprland" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7148,17 +7148,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#enlightenment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Enlightenment
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#cutefish" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7185,17 +7174,6 @@
   
     <nav class="md-nav" aria-label="Unsupported">
       <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#kde-neon" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        KDE Neon
-      
-    </span>
-  </a>
-  
-</li>
         
           <li class="md-nav__item">
   <a href="#bianbu" class="md-nav__link">
@@ -7357,12 +7335,6 @@
 <td>Developers, keyboard-driven workflows</td>
 <td>~150 MB</td>
 </tr>
-<tr>
-<td>Enlightenment</td>
-<td>Community</td>
-<td>EFL-based, lightweight and stylish</td>
-<td>~250 MB</td>
-</tr>
 </tbody>
 </table>
 <p>Mid and full tiers add roughly 500 MB and 2 GB on top of these minimum figures, depending on which tier extras your release/architecture combination ships.</p>
@@ -7401,7 +7373,7 @@
 <div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Cinnamon</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>CINM01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/CINM01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="cinnamon-display-manager" name="__tabbed_1" type="radio"><input id="cinnamon-session-files" name="__tabbed_1" type="radio"><input id="cinnamon-autologin" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="cinnamon-display-manager">Display Manager</label><label for="cinnamon-session-files">Session files</label><label for="cinnamon-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="cinnamon-display-manager" name="__tabbed_1" type="radio"><input id="cinnamon-session-files" name="__tabbed_1" type="radio"><input id="cinnamon-development" name="__tabbed_1" type="radio"><input id="cinnamon-autologin" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="cinnamon-display-manager">Display Manager</label><label for="cinnamon-session-files">Session files</label><label for="cinnamon-development">Development</label><label for="cinnamon-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Cinnamon uses <strong>LightDM</strong> as its default display manager.</p>
@@ -7410,6 +7382,21 @@
 <ul>
 <li><code>/usr/share/xsessions/cinnamon.desktop</code></li>
 <li><code>/usr/share/xsessions/cinnamon2d.desktop</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/cinnamon.yaml"><code>yaml/cinnamon.yaml</code></a>: packages by tier and release</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/cinnamon.sh"><code>postinst/cinnamon.sh</code></a>: setup after install</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/lightdm"><code>greeters/lightdm/</code></a>: LightDM login screen</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -7460,7 +7447,7 @@
 <div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">GNOME</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>GNME01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/GNME01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="gnome-display-manager" name="__tabbed_2" type="radio"><input id="gnome-session-files" name="__tabbed_2" type="radio"><input id="gnome-autologin" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="gnome-display-manager">Display Manager</label><label for="gnome-session-files">Session files</label><label for="gnome-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="gnome-display-manager" name="__tabbed_2" type="radio"><input id="gnome-session-files" name="__tabbed_2" type="radio"><input id="gnome-development" name="__tabbed_2" type="radio"><input id="gnome-autologin" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="gnome-display-manager">Display Manager</label><label for="gnome-session-files">Session files</label><label for="gnome-development">Development</label><label for="gnome-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>GNOME uses <strong>GDM3</strong> as its default display manager.</p>
@@ -7468,6 +7455,21 @@
 <div class="tabbed-block">
 <ul>
 <li><code>/usr/share/xsessions/gnome.desktop</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/gnome.yaml"><code>yaml/gnome.yaml</code></a>: packages by tier and release</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/gnome.sh"><code>postinst/gnome.sh</code></a>: setup after install</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/gdm"><code>branding/gdm/</code></a>: GDM login screen</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -7518,7 +7520,7 @@
 <div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">KDE Plasma</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>KDEP01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/KDEP01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="kde-plasma-display-manager" name="__tabbed_3" type="radio"><input id="kde-plasma-session-files" name="__tabbed_3" type="radio"><input id="kde-plasma-autologin" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="kde-plasma-display-manager">Display Manager</label><label for="kde-plasma-session-files">Session files</label><label for="kde-plasma-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked="checked" id="kde-plasma-display-manager" name="__tabbed_3" type="radio"><input id="kde-plasma-session-files" name="__tabbed_3" type="radio"><input id="kde-plasma-development" name="__tabbed_3" type="radio"><input id="kde-plasma-autologin" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="kde-plasma-display-manager">Display Manager</label><label for="kde-plasma-session-files">Session files</label><label for="kde-plasma-development">Development</label><label for="kde-plasma-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>KDE Plasma uses <strong>SDDM</strong> as its default display manager.</p>
@@ -7526,6 +7528,21 @@
 <div class="tabbed-block">
 <ul>
 <li><code>/usr/share/xsessions/plasma.desktop</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/kde-plasma.yaml"><code>yaml/kde-plasma.yaml</code></a>: packages by tier and release</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/kde-plasma.sh"><code>postinst/kde-plasma.sh</code></a>: setup after install</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/sddm"><code>greeters/sddm/</code></a>: SDDM login screen theme</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -7554,6 +7571,68 @@
 </span></code></pre></div></td></tr></tbody></table></div>
 <div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change KDE Plasma to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>KDEP09
 </span></code></pre></div></td></tr></tbody></table></div>
+<h3 id="plasma-mobile">Plasma Mobile<a class="headerlink" href="#plasma-mobile" title="Permanent link">¶</a></h3>
+<p>Install Plasma Mobile</p>
+<!--- album START from tools/include/images/PLMO01/ --->
+<div class="gallery-row">
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/00-welcome.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Welcome screen" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/00-welcome.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/01-home.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Home screen with the dock" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/01-home.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/02-app-drawer.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="App drawer" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/02-app-drawer.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/04-weather.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Weather at the time zone city" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/04-weather.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/05-calendar.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Calendar" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/05-calendar.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/06-phone.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Phone" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/06-phone.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/07-maps.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Maps" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/07-maps.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/08-browser.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Browser" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/08-browser.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/09-discover.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Discover with Flathub" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/09-discover.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/10-terminal.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Terminal" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/10-terminal.webp"></a>
+<a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="/images/PLMO01/11-lock-screen.webp" data-desc-position="bottom" data-gallery="PLMO01"><img alt="Lock screen" data-gallery="PLMO01" loading="lazy" src="/images/PLMO01/11-lock-screen.webp"></a></p>
+</div>
+<!--- album STOP from tools/include/images/PLMO01/ --->
+
+<!--- header START from tools/include/markdown/PLMO01-header.md --->
+<p>Plasma Mobile is the KDE touch interface for phones and tablets. Armbian installs it with phone apps, a home screen and Armbian branding. Debian forky only.</p>
+<div class="admonition info">
+<p class="admonition-title">Touch gestures</p>
+<p>Swipe up from the bottom for all apps. Swipe down from the top for quick settings. The welcome screen runs at the first login.</p>
+</div>
+<!--- header STOP from tools/include/markdown/PLMO01-header.md --->
+
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Plasma Mobile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>PLMO01
+</span></code></pre></div></td></tr></tbody></table></div>
+<!--- footer START from tools/include/markdown/PLMO01-footer.md --->
+<div class="tabbed-set tabbed-alternate" data-tabs="4:4"><input checked="checked" id="plasma-mobile-display-manager" name="__tabbed_4" type="radio"><input id="plasma-mobile-session-files" name="__tabbed_4" type="radio"><input id="plasma-mobile-configuration" name="__tabbed_4" type="radio"><input id="plasma-mobile-autologin" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="plasma-mobile-display-manager">Display Manager</label><label for="plasma-mobile-session-files">Session files</label><label for="plasma-mobile-configuration">Configuration</label><label for="plasma-mobile-autologin">Autologin</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Plasma Mobile uses <strong>SDDM</strong> as its default display manager.</p>
+</div>
+<div class="tabbed-block">
+<ul>
+<li><code>/usr/share/wayland-sessions/plasma-mobile.desktop</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<ul>
+<li><code>/etc/profile.d/armbian-plasma-mobile.sh</code>: session settings (hidden apps, app names, 24-hour time)</li>
+<li><code>/usr/share/armbian/plasma-mobile/</code>: welcome screen and helper scripts</li>
+<li><code>~/.config/applications-blacklistrc</code>: apps hidden from the home screen</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Autologin configuration is stored in:</p>
+<ul>
+<li><code>/etc/sddm.conf.d/autologin.conf</code></li>
+</ul>
+</div>
+</div>
+</div>
+<!--- footer STOP from tools/include/markdown/PLMO01-footer.md --->
+
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Plasma Mobile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>PLMO02
+</span></code></pre></div></td></tr></tbody></table></div>
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Plasma Mobile)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-29-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>PLMO03
+</span></code></pre></div></td></tr></tbody></table></div>
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Plasma Mobile)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>PLMO04
+</span></code></pre></div></td></tr></tbody></table></div>
 <h3 id="hyprland">Hyprland<a class="headerlink" href="#hyprland" title="Permanent link">¶</a></h3>
 <p>Install Hyprland (minimal)</p>
 <!--- album START from tools/include/images/HYPR01/ --->
@@ -7577,10 +7656,10 @@
 </div>
 <!--- header STOP from tools/include/markdown/HYPR01-header.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Hyprland</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR01
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Hyprland</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/HYPR01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="4:4"><input checked="checked" id="hyprland-display-manager" name="__tabbed_4" type="radio"><input id="hyprland-session-files" name="__tabbed_4" type="radio"><input id="hyprland-configuration" name="__tabbed_4" type="radio"><input id="hyprland-autologin" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="hyprland-display-manager">Display Manager</label><label for="hyprland-session-files">Session files</label><label for="hyprland-configuration">Configuration</label><label for="hyprland-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:5"><input checked="checked" id="hyprland-display-manager" name="__tabbed_5" type="radio"><input id="hyprland-session-files" name="__tabbed_5" type="radio"><input id="hyprland-configuration" name="__tabbed_5" type="radio"><input id="hyprland-development" name="__tabbed_5" type="radio"><input id="hyprland-autologin" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="hyprland-display-manager">Display Manager</label><label for="hyprland-session-files">Session files</label><label for="hyprland-configuration">Configuration</label><label for="hyprland-development">Development</label><label for="hyprland-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Hyprland uses <strong>SDDM</strong> as its default display manager.</p>
@@ -7597,6 +7676,28 @@
 </ul>
 </div>
 <div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/hyprland.yaml"><code>yaml/hyprland.yaml</code></a>: packages by tier and release</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/sddm"><code>greeters/sddm/</code></a>: SDDM login screen theme</li>
+</ul>
+<p>Desktop packages from <a href="https://github.com/armbian/external">armbian/external</a>:</p>
+<ul>
+<li><a href="https://github.com/armbian/external/blob/main/build/armbian-hyprland-shell.yaml"><code>armbian-hyprland-shell</code></a>: the desktop shell</li>
+<li><a href="https://github.com/armbian/external/tree/main/build/armbian-hyprland-shell"><code>build/armbian-hyprland-shell/</code></a>: shell packaging, Armbian changes and change rules</li>
+<li><a href="https://github.com/armbian/external/blob/main/build/aether.yaml"><code>aether</code></a>: theme generator</li>
+<li><a href="https://github.com/armbian/external/blob/main/build/hyprland-preview-share-picker.yaml"><code>hyprland-preview-share-picker</code></a>: screen share picker</li>
+<li><a href="https://github.com/armbian/external/blob/main/build/omarchy-hyprland-titlebars.yaml"><code>omarchy-hyprland-titlebars</code></a>: window title bars</li>
+</ul>
+</div>
+<div class="tabbed-block">
 <p>Autologin configuration is stored in:</p>
 <ul>
 <li><code>/etc/sddm.conf.d/autologin.conf</code></li>
@@ -7606,21 +7707,21 @@
 </div>
 <!--- footer STOP from tools/include/markdown/HYPR01-footer.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Hyprland mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR05
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Hyprland mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR05
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Hyprland full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-29-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR06
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Hyprland full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR06
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Hyprland</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR02
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Hyprland</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR02
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Hyprland)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR03
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Hyprland)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR03
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Hyprland)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR04
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Hyprland)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR04
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Hyprland to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR07
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Hyprland to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR07
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Hyprland to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR08
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Hyprland to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR08
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Hyprland to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR09
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Hyprland to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>HYPR09
 </span></code></pre></div></td></tr></tbody></table></div>
 <h3 id="cosmic">COSMIC<a class="headerlink" href="#cosmic" title="Permanent link">¶</a></h3>
 <p>Install COSMIC (minimal)</p>
@@ -7647,10 +7748,10 @@
 </div>
 <!--- header STOP from tools/include/markdown/COSM01-header.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">COSMIC</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM01
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">COSMIC</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-40-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/COSM01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="5:5"><input checked="checked" id="cosmic-display-manager" name="__tabbed_5" type="radio"><input id="cosmic-session-files" name="__tabbed_5" type="radio"><input id="cosmic-configuration" name="__tabbed_5" type="radio"><input id="cosmic-app-store" name="__tabbed_5" type="radio"><input id="cosmic-autologin" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="cosmic-display-manager">Display Manager</label><label for="cosmic-session-files">Session files</label><label for="cosmic-configuration">Configuration</label><label for="cosmic-app-store">App store</label><label for="cosmic-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:6"><input checked="checked" id="cosmic-display-manager" name="__tabbed_6" type="radio"><input id="cosmic-session-files" name="__tabbed_6" type="radio"><input id="cosmic-configuration" name="__tabbed_6" type="radio"><input id="cosmic-app-store" name="__tabbed_6" type="radio"><input id="cosmic-development" name="__tabbed_6" type="radio"><input id="cosmic-autologin" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="cosmic-display-manager">Display Manager</label><label for="cosmic-session-files">Session files</label><label for="cosmic-configuration">Configuration</label><label for="cosmic-app-store">App store</label><label for="cosmic-development">Development</label><label for="cosmic-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>COSMIC uses <strong>cosmic-greeter</strong> on greetd as its display manager.</p>
@@ -7670,6 +7771,44 @@
 <p>COSMIC Store installs apps from Flathub and from the apt repositories.</p>
 </div>
 <div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/cosmic.yaml"><code>yaml/cosmic.yaml</code></a>: packages by tier and release</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/cosmic.sh"><code>postinst/cosmic.sh</code></a>: setup after install</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/cosmic"><code>branding/cosmic/</code></a>: default settings</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
+</ul>
+<p>COSMIC comes from the Pop!_OS archive. Armbian mirrors it in armbian/external: <a href="https://github.com/armbian/external/blob/main/mirror/cosmic-noble.yaml"><code>cosmic-noble</code></a> and <a href="https://github.com/armbian/external/blob/main/mirror/cosmic-resolute.yaml"><code>cosmic-resolute</code></a>. The desktop packages:</p>
+<ul>
+<li><code>cosmic-session</code>: session, pulls in the parts below</li>
+<li><code>cosmic-comp</code>: compositor</li>
+<li><code>cosmic-panel</code>: panel and dock</li>
+<li><code>cosmic-applets</code>: panel applets</li>
+<li><code>cosmic-app-library</code>: app library</li>
+<li><code>cosmic-launcher</code>: launcher</li>
+<li><code>cosmic-workspaces</code>: workspace overview</li>
+<li><code>cosmic-bg</code>: wallpaper service</li>
+<li><code>cosmic-notifications</code>: notifications</li>
+<li><code>cosmic-osd</code>: on-screen display</li>
+<li><code>cosmic-osk</code>: on-screen keyboard</li>
+<li><code>cosmic-idle</code>: idle and screen lock</li>
+<li><code>cosmic-settings</code>: settings app</li>
+<li><code>cosmic-settings-daemon</code>: settings daemon</li>
+<li><code>cosmic-randr</code>: display setup</li>
+<li><code>cosmic-files</code>: file manager</li>
+<li><code>cosmic-screenshot</code>: screenshots</li>
+<li><code>cosmic-icons</code>: icon theme</li>
+<li><code>cosmic-greeter</code>: login screen</li>
+<li><code>xdg-desktop-portal-cosmic</code>: desktop portal</li>
+</ul>
+</div>
+<div class="tabbed-block">
 <p>Autologin configuration is stored in:</p>
 <ul>
 <li><code>/etc/greetd/armbian-autologin.toml</code></li>
@@ -7680,21 +7819,21 @@
 </div>
 <!--- footer STOP from tools/include/markdown/COSM01-footer.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">COSMIC mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM05
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">COSMIC mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-41-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM05
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">COSMIC full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM06
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">COSMIC full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-42-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM06
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall COSMIC</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM02
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall COSMIC</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM02
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (COSMIC)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-40-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM03
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (COSMIC)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-44-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM03
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (COSMIC)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-41-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM04
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (COSMIC)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-45-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM04
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change COSMIC to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-42-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM07
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change COSMIC to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM07
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change COSMIC to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM08
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change COSMIC to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM08
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change COSMIC to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-44-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM09
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change COSMIC to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-48-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>COSM09
 </span></code></pre></div></td></tr></tbody></table></div>
 <h3 id="xfce">XFCE<a class="headerlink" href="#xfce" title="Permanent link">¶</a></h3>
 <p>Install XFCE (minimal)</p>
@@ -7715,10 +7854,10 @@
 <p>Xfce is a lightweight, fast, and user-friendly desktop environment for Linux, offering a classic interface, essential apps, and customization. It prioritizes performance, simplicity, and efficiency, making it an excellent choice for devices with limited resources.</p>
 <!--- header STOP from tools/include/markdown/XFCE01-header.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">XFCE</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-45-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE01
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">XFCE</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-49-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/XFCE01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="xfce-display-manager" name="__tabbed_6" type="radio"><input id="xfce-session-files" name="__tabbed_6" type="radio"><input id="xfce-autologin" name="__tabbed_6" type="radio"><div class="tabbed-labels"><label for="xfce-display-manager">Display Manager</label><label for="xfce-session-files">Session files</label><label for="xfce-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:4"><input checked="checked" id="xfce-display-manager" name="__tabbed_7" type="radio"><input id="xfce-session-files" name="__tabbed_7" type="radio"><input id="xfce-development" name="__tabbed_7" type="radio"><input id="xfce-autologin" name="__tabbed_7" type="radio"><div class="tabbed-labels"><label for="xfce-display-manager">Display Manager</label><label for="xfce-session-files">Session files</label><label for="xfce-development">Development</label><label for="xfce-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Xfce uses <strong>LightDM</strong> as its default display manager.</p>
@@ -7726,6 +7865,21 @@
 <div class="tabbed-block">
 <ul>
 <li><code>/usr/share/xsessions/xfce.desktop</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/xfce.yaml"><code>yaml/xfce.yaml</code></a>: packages by tier and release</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/xfce.sh"><code>postinst/xfce.sh</code></a>: setup after install</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/lightdm"><code>greeters/lightdm/</code></a>: LightDM login screen</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -7738,21 +7892,21 @@
 </div>
 <!--- footer STOP from tools/include/markdown/XFCE01-footer.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">XFCE mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE05
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">XFCE mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-50-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE05
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">XFCE full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE06
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">XFCE full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-51-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE06
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall XFCE</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-48-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE02
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall XFCE</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-52-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE02
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (XFCE)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-49-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE03
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (XFCE)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-53-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE03
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (XFCE)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-50-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE04
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (XFCE)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-54-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE04
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change XFCE to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-51-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE07
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change XFCE to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-55-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE07
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change XFCE to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-52-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE08
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change XFCE to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-56-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE08
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change XFCE to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-53-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE09
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change XFCE to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-57-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>XFCE09
 </span></code></pre></div></td></tr></tbody></table></div>
 <h2 id="community">Community<a class="headerlink" href="#community" title="Permanent link">¶</a></h2>
 <p>Community members maintain these desktops. Armbian does not test them. They can break after an update.</p>
@@ -7766,10 +7920,10 @@
 <p>MATE is a continuation of GNOME 2, providing a traditional desktop experience with a classic two-panel layout. It is lightweight, stable, and fully customizable — a good choice for users who prefer a familiar desktop without the overhead of modern compositing effects.</p>
 <!--- header STOP from tools/include/markdown/MATE01-header.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">MATE</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-54-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE01
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">MATE</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-58-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/MATE01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="7:3"><input checked="checked" id="mate-display-manager" name="__tabbed_7" type="radio"><input id="mate-session-files" name="__tabbed_7" type="radio"><input id="mate-autologin" name="__tabbed_7" type="radio"><div class="tabbed-labels"><label for="mate-display-manager">Display Manager</label><label for="mate-session-files">Session files</label><label for="mate-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:4"><input checked="checked" id="mate-display-manager" name="__tabbed_8" type="radio"><input id="mate-session-files" name="__tabbed_8" type="radio"><input id="mate-development" name="__tabbed_8" type="radio"><input id="mate-autologin" name="__tabbed_8" type="radio"><div class="tabbed-labels"><label for="mate-display-manager">Display Manager</label><label for="mate-session-files">Session files</label><label for="mate-development">Development</label><label for="mate-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>MATE uses <strong>LightDM</strong> as its default display manager.</p>
@@ -7777,6 +7931,21 @@
 <div class="tabbed-block">
 <ul>
 <li><code>/usr/share/xsessions/mate.desktop</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/mate.yaml"><code>yaml/mate.yaml</code></a>: packages by tier and release</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/mate.sh"><code>postinst/mate.sh</code></a>: setup after install</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/lightdm"><code>greeters/lightdm/</code></a>: LightDM login screen</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -7789,21 +7958,21 @@
 </div>
 <!--- footer STOP from tools/include/markdown/MATE01-footer.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">MATE mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-55-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE05
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">MATE mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-59-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE05
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">MATE full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-56-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE06
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">MATE full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-60-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE06
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall MATE</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-57-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE02
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall MATE</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-61-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE02
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (MATE)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-58-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE03
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (MATE)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-62-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE03
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (MATE)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-59-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE04
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (MATE)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-63-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE04
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change MATE to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-60-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE07
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change MATE to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-64-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE07
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change MATE to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-61-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE08
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change MATE to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-65-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE08
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change MATE to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-62-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE09
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change MATE to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-66-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>MATE09
 </span></code></pre></div></td></tr></tbody></table></div>
 <h3 id="i3">i3<a class="headerlink" href="#i3" title="Permanent link">¶</a></h3>
 <p>Install i3 (minimal)</p>
@@ -7819,10 +7988,10 @@
 </div>
 <!--- header STOP from tools/include/markdown/I3WM01-header.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">i3</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-63-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM01
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">i3</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-67-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/I3WM01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="8:3"><input checked="checked" id="i3-display-manager" name="__tabbed_8" type="radio"><input id="i3-session-files" name="__tabbed_8" type="radio"><input id="i3-autologin" name="__tabbed_8" type="radio"><div class="tabbed-labels"><label for="i3-display-manager">Display Manager</label><label for="i3-session-files">Session files</label><label for="i3-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:4"><input checked="checked" id="i3-display-manager" name="__tabbed_9" type="radio"><input id="i3-session-files" name="__tabbed_9" type="radio"><input id="i3-development" name="__tabbed_9" type="radio"><input id="i3-autologin" name="__tabbed_9" type="radio"><div class="tabbed-labels"><label for="i3-display-manager">Display Manager</label><label for="i3-session-files">Session files</label><label for="i3-development">Development</label><label for="i3-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>i3 uses <strong>LightDM</strong> as its default display manager.</p>
@@ -7830,6 +7999,21 @@
 <div class="tabbed-block">
 <ul>
 <li><code>/usr/share/xsessions/i3.desktop</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/i3-wm.yaml"><code>yaml/i3-wm.yaml</code></a>: packages by tier and release</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/i3-wm.sh"><code>postinst/i3-wm.sh</code></a>: setup after install</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/greeters/lightdm"><code>greeters/lightdm/</code></a>: LightDM login screen</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -7842,51 +8026,41 @@
 </div>
 <!--- footer STOP from tools/include/markdown/I3WM01-footer.md --->
 
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">i3 mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-64-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM05
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">i3 mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-68-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM05
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">i3 full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-65-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM06
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">i3 full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-69-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM06
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall i3</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-66-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM02
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall i3</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-70-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM02
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (i3)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-67-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM03
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (i3)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-71-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM03
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (i3)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-68-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM04
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (i3)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-72-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM04
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change i3 to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-69-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM07
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change i3 to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-73-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM07
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change i3 to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-70-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM08
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change i3 to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-74-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM08
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change i3 to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-71-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM09
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change i3 to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-75-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>I3WM09
 </span></code></pre></div></td></tr></tbody></table></div>
 <h3 id="budgie">Budgie<a class="headerlink" href="#budgie" title="Permanent link">¶</a></h3>
 <p>Install Budgie</p>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Budgie</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-72-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BDGE01
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Budgie</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-76-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BDGE01
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Budgie</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-73-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BDGE02
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Budgie</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-77-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BDGE02
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Budgie)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-74-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BDGE03
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Budgie)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-78-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BDGE03
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Budgie)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-75-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BDGE04
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Budgie)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-79-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BDGE04
 </span></code></pre></div></td></tr></tbody></table></div>
 <h3 id="deepin">Deepin<a class="headerlink" href="#deepin" title="Permanent link">¶</a></h3>
 <p>Install Deepin</p>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Deepin</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-76-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>DEEP01
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Deepin</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-80-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>DEEP01
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Deepin</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-77-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>DEEP02
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Deepin</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-81-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-81-1"><a id="__codelineno-81-1" name="__codelineno-81-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>DEEP02
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Deepin)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-78-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>DEEP03
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Deepin)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-82-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>DEEP03
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Deepin)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-79-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>DEEP04
-</span></code></pre></div></td></tr></tbody></table></div>
-<h3 id="enlightenment">Enlightenment<a class="headerlink" href="#enlightenment" title="Permanent link">¶</a></h3>
-<p>Install Enlightenment</p>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enlightenment</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-80-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>ENLT01
-</span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Enlightenment</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-81-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-81-1"><a id="__codelineno-81-1" name="__codelineno-81-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>ENLT02
-</span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Enlightenment)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-82-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>ENLT03
-</span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Enlightenment)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-83-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-83-1"><a id="__codelineno-83-1" name="__codelineno-83-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>ENLT04
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Deepin)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-83-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-83-1"><a id="__codelineno-83-1" name="__codelineno-83-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>DEEP04
 </span></code></pre></div></td></tr></tbody></table></div>
 <h3 id="cutefish">Cutefish<a class="headerlink" href="#cutefish" title="Permanent link">¶</a></h3>
 <p>Install Cutefish</p>
@@ -7913,7 +8087,7 @@
 <div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Cutefish</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-84-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-84-1"><a id="__codelineno-84-1" name="__codelineno-84-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>CUTE01
 </span></code></pre></div></td></tr></tbody></table></div>
 <!--- footer START from tools/include/markdown/CUTE01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="9:4"><input checked="checked" id="cutefish-display-manager" name="__tabbed_9" type="radio"><input id="cutefish-session-files" name="__tabbed_9" type="radio"><input id="cutefish-repository" name="__tabbed_9" type="radio"><input id="cutefish-autologin" name="__tabbed_9" type="radio"><div class="tabbed-labels"><label for="cutefish-display-manager">Display Manager</label><label for="cutefish-session-files">Session files</label><label for="cutefish-repository">Repository</label><label for="cutefish-autologin">Autologin</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:5"><input checked="checked" id="cutefish-display-manager" name="__tabbed_10" type="radio"><input id="cutefish-session-files" name="__tabbed_10" type="radio"><input id="cutefish-repository" name="__tabbed_10" type="radio"><input id="cutefish-development" name="__tabbed_10" type="radio"><input id="cutefish-autologin" name="__tabbed_10" type="radio"><div class="tabbed-labels"><label for="cutefish-display-manager">Display Manager</label><label for="cutefish-session-files">Session files</label><label for="cutefish-repository">Repository</label><label for="cutefish-development">Development</label><label for="cutefish-autologin">Autologin</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Cutefish uses <strong>cutefish-dm</strong> as its display manager.</p>
@@ -7927,6 +8101,20 @@
 <ul>
 <li><code>/etc/apt/sources.list.d/cutefish.list</code></li>
 <li><code>/usr/share/keyrings/cutefish.gpg</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Start here to change this desktop.</p>
+<p>Desktop files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/cutefish.yaml"><code>yaml/cutefish.yaml</code></a>: packages by tier and release</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/postinst/cutefish.sh"><code>postinst/cutefish.sh</code></a>: setup after install</li>
+</ul>
+<p>Shared files:</p>
+<ul>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/yaml/common.yaml"><code>yaml/common.yaml</code></a>: packages for every desktop</li>
+<li><a href="https://github.com/armbian/configng/blob/main/tools/modules/desktops/module_desktop_branding.sh"><code>module_desktop_branding.sh</code></a>: installs wallpapers, icons and login screen themes</li>
+<li><a href="https://github.com/armbian/configng/tree/main/tools/modules/desktops/branding/wallpapers"><code>branding/wallpapers/</code></a>: wallpapers</li>
 </ul>
 </div>
 <div class="tabbed-block">
@@ -7947,65 +8135,25 @@
 </span></code></pre></div></td></tr></tbody></table></div>
 <h2 id="unsupported">Unsupported<a class="headerlink" href="#unsupported" title="Permanent link">¶</a></h2>
 <p>Nobody maintains these desktops. They can fail to install or to start.</p>
-<h3 id="kde-neon">KDE Neon<a class="headerlink" href="#kde-neon" title="Permanent link">¶</a></h3>
-<p>Install KDE Neon</p>
-<!--- header START from tools/include/markdown/KDEN01-header.md --->
-<p>KDE Neon provides the latest KDE Plasma desktop built on top of Ubuntu. It uses the KDE Neon repository to deliver cutting-edge Plasma releases, offering the newest features and improvements ahead of distribution packages. Not available now: the KDE Neon repository has no base for Ubuntu Resolute.</p>
-<div class="admonition note">
-<p class="admonition-title">KDE Neon vs KDE Plasma</p>
-<p><strong>KDE Neon</strong> uses the KDE Neon repository for the latest Plasma releases (Ubuntu only). <strong>KDE Plasma</strong> uses distribution packages and works on both Debian and Ubuntu.</p>
-</div>
-<!--- header STOP from tools/include/markdown/KDEN01-header.md --->
-
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">KDE Neon</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-88-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-88-1"><a id="__codelineno-88-1" name="__codelineno-88-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>KDEN01
-</span></code></pre></div></td></tr></tbody></table></div>
-<!--- footer START from tools/include/markdown/KDEN01-footer.md --->
-<div class="tabbed-set tabbed-alternate" data-tabs="10:3"><input checked="checked" id="kde-neon-display-manager" name="__tabbed_10" type="radio"><input id="kde-neon-session-files" name="__tabbed_10" type="radio"><input id="kde-neon-autologin" name="__tabbed_10" type="radio"><div class="tabbed-labels"><label for="kde-neon-display-manager">Display Manager</label><label for="kde-neon-session-files">Session files</label><label for="kde-neon-autologin">Autologin</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>KDE Neon uses <strong>SDDM</strong> as its default display manager.</p>
-</div>
-<div class="tabbed-block">
-<ul>
-<li><code>/usr/share/wayland-sessions/plasma.desktop</code></li>
-<li><code>/usr/share/xsessions/plasmax11.desktop</code></li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p>Autologin configuration is stored in:</p>
-<ul>
-<li><code>/etc/sddm.conf.d/autologin.conf</code></li>
-</ul>
-</div>
-</div>
-</div>
-<!--- footer STOP from tools/include/markdown/KDEN01-footer.md --->
-
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall KDE Neon</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-89-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-89-1"><a id="__codelineno-89-1" name="__codelineno-89-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>KDEN02
-</span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (KDE Neon)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-90-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-90-1"><a id="__codelineno-90-1" name="__codelineno-90-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>KDEN03
-</span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (KDE Neon)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-91-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-91-1"><a id="__codelineno-91-1" name="__codelineno-91-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>KDEN04
-</span></code></pre></div></td></tr></tbody></table></div>
 <h3 id="bianbu">Bianbu<a class="headerlink" href="#bianbu" title="Permanent link">¶</a></h3>
 <p>Install Bianbu (minimal)</p>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Bianbu</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-92-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-92-1"><a id="__codelineno-92-1" name="__codelineno-92-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN01
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Bianbu</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-88-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-88-1"><a id="__codelineno-88-1" name="__codelineno-88-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN01
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Bianbu mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-93-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-93-1"><a id="__codelineno-93-1" name="__codelineno-93-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN05
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Bianbu mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-89-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-89-1"><a id="__codelineno-89-1" name="__codelineno-89-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN05
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Bianbu full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-94-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-94-1"><a id="__codelineno-94-1" name="__codelineno-94-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN06
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Bianbu full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-90-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-90-1"><a id="__codelineno-90-1" name="__codelineno-90-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN06
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Bianbu</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-95-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-95-1"><a id="__codelineno-95-1" name="__codelineno-95-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN02
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Uninstall Bianbu</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-91-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-91-1"><a id="__codelineno-91-1" name="__codelineno-91-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN02
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Bianbu)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-96-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-96-1"><a id="__codelineno-96-1" name="__codelineno-96-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN03
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Enable autologin (Bianbu)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-92-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-92-1"><a id="__codelineno-92-1" name="__codelineno-92-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN03
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Bianbu)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-97-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-97-1"><a id="__codelineno-97-1" name="__codelineno-97-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN04
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Disable autologin (Bianbu)</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-93-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-93-1"><a id="__codelineno-93-1" name="__codelineno-93-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN04
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Bianbu to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-98-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-98-1"><a id="__codelineno-98-1" name="__codelineno-98-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN07
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Bianbu to minimal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-94-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-94-1"><a id="__codelineno-94-1" name="__codelineno-94-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN07
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Bianbu to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-99-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-99-1"><a id="__codelineno-99-1" name="__codelineno-99-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN08
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Bianbu to mid</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-95-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-95-1"><a id="__codelineno-95-1" name="__codelineno-95-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN08
 </span></code></pre></div></td></tr></tbody></table></div>
-<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Bianbu to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-100-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-100-1"><a id="__codelineno-100-1" name="__codelineno-100-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN09
+<div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Change Bianbu to full</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-96-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-96-1"><a id="__codelineno-96-1" name="__codelineno-96-1"></a>armbian-config<span class="w"> </span>--cmd<span class="w"> </span>BIAN09
 </span></code></pre></div></td></tr></tbody></table></div>
 
 
