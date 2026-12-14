@@ -1,7 +1,7 @@
 ---
 title: Installing to internal storage
 seo_title: "Install Armbian to eMMC, SSD, NVMe or UFS"
-description: "Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption."
+description: "Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption, also from the first-run wizard."
 ---
 # Installing to internal storage
 
@@ -48,15 +48,24 @@ Reboot. Remove the boot media, except in the `sd` and `standalone` modes.
 
 ## Copy from the first-run wizard
 
-On UEFI systems, the first-run wizard offers a copy of the system to an internal drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows the offer when the system has an internal drive (NVMe, SATA, eMMC or UFS) that is large enough for the copy. USB drives do not show. The image resizes its root file system only after the setup, so that the copy stays small.
+On UEFI systems, the first-run wizard offers a copy of the system to another drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows a drive when it is large enough and the computer can start from it: NVMe, SATA, eMMC, UFS, and also USB. The image resizes its root file system only after the setup, so that the copy stays small.
 
-1. **Select where the system runs.** Keep running from the boot media, or copy the system to an internal drive. When you keep the boot media, its root file system grows to the full size of the media.
+1. **Select where the system runs.** Keep running from the boot media, or copy the system to another drive. When you keep the boot media, its root file system grows to the full size of the media.
 
     ![Graphical wizard: install to an internal drive](../images/firstrun-gui-install.png)
 
-2. **Confirm.** The copy erases all partitions and all data on the drive. The copy is this system as it is: the same partitions, file system and encryption. For other partitions, another file system or encryption, keep running from the boot media and use `armbian-install`.
+    A drive with Windows shows **Install next to Windows**. Select the size for Armbian. Windows gets smaller only when the free space is not enough, and only after you confirm. If Windows cannot get smaller, the wizard tells why, for example BitLocker or Fast Startup. An earlier Linux install on the drive can be replaced. Windows does not change.
+
+2. **Confirm.** The copy erases all partitions and all data on the drive. Select **Erase all data**. The copy is this system as it is: the same partitions, file system and encryption. For your own partitions, keep running from the boot media and use `armbian-install`.
 
     ![Graphical wizard: erase the drive](../images/firstrun-gui-erase.png)
+
+    **Advanced** (graphical wizard only) makes a new install instead of the copy:
+
+    * **File system**: `ext4`, `btrfs` or `f2fs`, as the running kernel supports them.
+    * **Encrypt Armbian**: an encrypted root file system. Type a passphrase: the computer asks for it at each start. Without a passphrase, a key file unlocks the root at each start. This gives no protection if somebody steals the drive.
+
+    ![Graphical wizard: Advanced install with encryption](../images/firstrun-gui-advanced.png)
 
 3. **Wait.** First the wizard checks the drives and saves open files. Then the bar shows the copy. Do not power off.
 
@@ -66,9 +75,9 @@ On UEFI systems, the first-run wizard offers a copy of the system to an internal
 
     ![Graphical wizard: copy complete](../images/firstrun-gui-copied.png)
 
-Remove the boot media before the next start: the copy and the boot media have the same partition and file system IDs.
+After a copy, remove the boot media before the next start: the copy and the boot media have the same partition and file system IDs.
 
-The text wizard has the same steps. To confirm, type `yes`:
+The text wizard has the same steps, without Advanced. To confirm, type `yes`:
 
 ![Text wizard: install to an internal drive](../images/firstrun-text-install.png)
 
@@ -76,7 +85,7 @@ The text wizard has the same steps. To confirm, type `yes`:
 
 ![Text wizard: copy complete](../images/firstrun-text-copied.png)
 
-On a live ISO, the wizard installs the system instead: it makes new partitions with an `ext4` root file system. The other choice, **Try without installing**, keeps the system in memory only: all changes are lost at power-off.
+On a live ISO, the wizard installs the system instead: it makes new partitions with the default file system of `armbian-install`. **Advanced** also has the file system, encryption, and the [desktop and kernel](first-boot-and-login.md#desktop-and-kernel) of the installed system. The other choice, **Try without installing**, keeps the system in memory only: all changes are lost at power-off.
 
 The same copy from the command line:
 

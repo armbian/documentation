@@ -1,7 +1,7 @@
 ---
 title: First boot and login
 seo_title: "First boot & login on Armbian"
-description: "Power the board up for the first time and finish the first-run setup: user account, password, network, language and optional GitHub keys, in the graphical or the text wizard."
+description: "Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard."
 ---
 # First boot and login
 
@@ -23,12 +23,36 @@ The setup asks for:
 1. **Network.** Without a wired connection, the wizard offers the Wi-Fi networks it finds. You can also skip this step.
 2. **Username.** Type a new username, for example `jane`, for a local account. Or type `@` and your GitHub username, for example `@jane-doe`: the wizard looks up the account and uses its full name, its username and its public SSH keys.
 3. **Password.** One password for the new user and for `root`. The new user can use `sudo`.
-4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, and apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login).
-5. **Install** (UEFI only). With an internal drive, the wizard then offers to copy the system to it. See [Installing to internal storage](install-to-internal-storage.md#copy-from-the-first-run-wizard).
+4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, and apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login). On some images also **Desktop** and **Kernel**. See [Desktop and kernel](#desktop-and-kernel).
+5. **Install** (UEFI only). With another drive, the wizard then offers to copy the system to it, or to install it with a new file system and encryption. See [Installing to internal storage](install-to-internal-storage.md#copy-from-the-first-run-wizard).
 
 **Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with `sudo sshd -T -C user=root,host=localhost,addr=127.0.0.1 | grep permitrootlogin` (`-C` applies the `Match` blocks for `root`). To keep password login for `root`, clear the option in Customize.
 
 The language, time zone and keyboard come from the location of the board. Press **F2** to switch the wizard to English and back.
+
+### Desktop and kernel
+
+**Desktop** shows on desktop images. It lists the desktops that Armbian supports for this release, and the package set: minimal, mid or full. The new desktop downloads during the setup and replaces the installed desktop.
+
+**Kernel** shows when the repository has another kernel branch and the board has a network. Each branch shows its Linux version:
+
+* **current**: the recommended kernel.
+* **edge**: the newest kernel, less tested.
+* **legacy**: an older kernel, for hardware that needs it.
+* **vendor**: the kernel of the board maker.
+
+The new kernel installs during the setup and starts after a restart. The last page then offers **Restart now**.
+
+* Graphical wizard: **Desktop** and **Kernel** are in Customize. Each opens its own page.
+* Text wizard: **desktop** is in Customize. The kernel is a separate step after the password: **Left** and **Right** change the branch.
+
+On a live ISO, both choices are in the **Advanced** section of the install. The install downloads the packages. The installed system switches at its first start.
+
+### Encrypted disk
+
+On an encrypted system with a passphrase, the boot screen asks for the passphrase. With a key file, the boot screen shows **Unlocking encrypted disk** and the disk unlocks without a question.
+
+The wizard can encrypt an install to another drive. See [Installing to internal storage](install-to-internal-storage.md#copy-from-the-first-run-wizard).
 
 ### GitHub sign-in
 
@@ -61,6 +85,12 @@ The sign-in shows the code and a QR code of the page:
 
 ![Graphical wizard: region and keyboard](../images/firstrun-gui-region.png)
 
+**Desktop** and **Kernel** open their own page:
+
+![Graphical wizard: desktop](../images/firstrun-gui-desktop.png)
+
+![Graphical wizard: kernel](../images/firstrun-gui-kernel.png)
+
 Without a wired connection, the wizard starts with the Wi-Fi networks:
 
 ![Graphical wizard: Wi-Fi](../images/firstrun-gui-wifi.png)
@@ -80,6 +110,10 @@ The QR code shows where the terminal is large enough (80x24 or more) and the fon
 ![Text wizard: Wi-Fi](../images/firstrun-text-wifi.png)
 
 ![Text wizard: customize](../images/firstrun-text-customize.png)
+
+The kernel step shows when another kernel branch is available:
+
+![Text wizard: kernel](../images/firstrun-text-kernel.png)
 
 After the setup, the login prompt follows. On a desktop image, the desktop starts.
 
