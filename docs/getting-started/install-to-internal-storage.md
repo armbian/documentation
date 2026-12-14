@@ -87,9 +87,13 @@ The text wizard has the same steps, without Advanced. To confirm, type `yes`:
 
 On a live ISO, the wizard installs the system instead: it makes new partitions with the default file system of `armbian-install`. **Advanced** also has the file system, encryption, and the [desktop and kernel](first-boot-and-login.md#desktop-and-kernel) of the installed system. The other choice, **Try without installing**, keeps the system in memory only: all changes are lost at power-off.
 
+The same copy from the command line:
+
+    sudo armbian-install clone --target /dev/nvme0n1 --yes
+
 ### Next to Windows (from the first-run wizard)
 
-**Install next to Windows** keeps Windows and its files. Armbian gets its own partition. Nothing is erased.
+**Install next to Windows** keeps Windows and its files. Armbian gets its own partition. Windows is not erased.
 
 1. **Select the size for Armbian.** The install uses the free space first. Windows gets smaller only when the free space is not enough. Then select **Make Windows smaller** to confirm. Back up Windows first: a power cut during this step can damage Windows. If Windows cannot get smaller, the wizard tells why, for example BitLocker or Fast Startup.
 2. **Wait, then power off.** At the next start, choose Armbian or Windows in the boot menu.
@@ -97,10 +101,6 @@ On a live ISO, the wizard installs the system instead: it makes new partitions w
 If the drive has an earlier Linux install, the first page also offers **Replace the Linux on** the drive. Armbian then goes in place of its partitions. Windows does not change.
 
 **Advanced** is available here too.
-
-The same copy from the command line:
-
-    sudo armbian-install clone --target /dev/nvme0n1 --yes
 
 ## Boot modes
 
