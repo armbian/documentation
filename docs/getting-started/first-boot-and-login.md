@@ -73,6 +73,8 @@ Manage the security key with `armbian-security-key`:
     sudo armbian-security-key enroll-login jane     # a touch logs jane in
     sudo armbian-security-key remove-login jane     # the password only
     sudo armbian-security-key lock-on-removal on    # removal of the key locks all sessions
+    sudo armbian-security-key enroll-ssh jane       # an SSH key on the security key (ed25519-sk)
+    sudo armbian-security-key enroll-disk --usb /dev/sdb1   # the key unlocks the disk, recovery key file on a USB stick
 
 **Lock on removal** works with the desktops that `loginctl lock-sessions` locks. It is tested with XFCE.
 

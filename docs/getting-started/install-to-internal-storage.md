@@ -179,11 +179,24 @@ Select how the root unlocks at boot:
 
 * **passphrase**: type the passphrase on the console.
 * **ssh**: type the passphrase on the console or over SSH. The initramfs runs dropbear on port 2022 by default. Put your public key in `/root/.ssh/authorized_keys` first.
+* **key**: a touch of a FIDO2 security key, for example a YubiKey, unlocks the root. A recovery key unlocks the root without the security key. The installer shows this option only when the system supports it. Plug in the key before you select it.
 * **auto**: a keyfile in `/boot` unlocks the root. This option gives no protection if somebody steals the disk.
 
 ![Select the unlock method](../images/armbian-install-unlock.png)
 
-A FIDO2 security key, for example a YubiKey, can also unlock the root. Plug in the key and add `--security-key`. The install asks for two touches. Then it prints a recovery key: the recovery key unlocks the root without the security key. With `--autounlock`, only the security key and the recovery key unlock the root. With a passphrase, the passphrase also stays valid.
+With **key**, the install asks for two touches of the key:
+
+![Touch the security key](../images/armbian-install-touch.png)
+
+At the end, the installer shows the recovery key: 8 groups of 5 digits. Write it down.
+
+![The recovery key](../images/armbian-install-recovery.png)
+
+Then the installer offers to write a recovery key file to a USB stick with FAT or exFAT. At boot, this stick unlocks the root without the security key. Keep the stick safe. Select **Cancel** to skip.
+
+![Write the recovery key file to a USB stick](../images/armbian-install-recovery-usb.png)
+
+On the command line, plug in the key and add `--security-key`. The install asks for two touches. Then it prints a recovery key: the recovery key unlocks the root without the security key. With `--autounlock`, only the security key and the recovery key unlock the root. With a passphrase, the passphrase also stays valid.
 
     sudo armbian-install --target /dev/nvme0n1 --boot uefi --fs ext4 --encrypt --autounlock --security-key --yes
 
