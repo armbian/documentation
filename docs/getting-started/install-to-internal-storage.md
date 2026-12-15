@@ -116,7 +116,7 @@ At the end, the wizard shows a **recovery key**: 8 groups of 5 digits. The recov
 
 ![Graphical wizard: recovery key](../images/firstrun-gui-recovery.png)
 
-You can also keep the recovery key on a USB stick with FAT or exFAT. Plug in the stick, then select **Write the recovery key to the USB stick**. The stick gets the file `armbian-recovery-<id>.key`. With this stick plugged in, Armbian starts without the security key. The page then hides the recovery key. Keep the stick in a safe place: it unlocks the disk.
+You can also keep the recovery key on a USB stick with FAT or exFAT. Plug in the stick, then select **Write the recovery key to the USB stick**. The stick gets the file `armbian-recovery-<id>.key`. With this stick plugged in, Armbian starts without the security key. Write down the recovery key too: a new stick needs it. Keep the stick in a safe place, away from the device: it unlocks the disk.
 
 ![Graphical wizard: recovery key on a USB stick](../images/firstrun-gui-recovery-usb.png)
 
