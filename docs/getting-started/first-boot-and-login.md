@@ -63,9 +63,9 @@ The graphical wizard can encrypt an install to another drive. On a live ISO, the
 
 With **Also log in with a touch**, a FIDO2 security key logs you in. The password still works.
 
-* Console login: touch the key at the prompt. After about 30 seconds without a touch, the password prompt follows.
-* Login screen, lock screen, `sudo` and `su`: press **Enter** on an empty password, then touch the key.
-* SSH: the touch does not work. Use a password or an SSH key.
+* Login on the screen of the board: touch the key at the prompt. After about 30 seconds without a touch, the password prompt follows.
+* Login screen, lock screen, `sudo`, `su` and polkit: press **Enter** on an empty password, then touch the key.
+* SSH, Cockpit, xrdp and a serial console: the key does not answer. Use a password or an SSH key. A request from another computer cannot make the key blink.
 
 Manage the security key with `armbian-security-key`:
 
