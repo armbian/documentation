@@ -240,6 +240,14 @@ A lost key or stick still unlocks the disk. Revoke it. In the commands, `/dev/sd
 
             sudo armbian-security-key enroll-disk
 
+        Check that the old recovery key from step 1 fails. Type it at the prompt. An error means it no longer unlocks the disk.
+
+            sudo cryptsetup open --test-passphrase -v /dev/sdX2
+
+        If it still unlocks, the output names its slot, for example `Key slot 1 unlocked`. Remove only this slot. Do not use `--wipe-slot=recovery` here: it also removes the new recovery key.
+
+            sudo systemd-cryptenroll --wipe-slot=1 /dev/sdX2
+
     4. Remove the login with a touch for each user. Then enroll the new key.
 
             sudo armbian-security-key remove-login jane
