@@ -1,7 +1,7 @@
 ---
 title: Installing to internal storage
 seo_title: "Install Armbian to eMMC, SSD, NVMe or UFS"
-description: "Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption, also from the first-run wizard."
+description: "Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption with a passphrase or a FIDO2 security key, also from the first-run wizard."
 ---
 # Installing to internal storage
 
@@ -63,7 +63,7 @@ On UEFI systems, the first-run wizard offers a copy of the system to another dri
     **Advanced** (graphical wizard only) makes a new install instead of the copy:
 
     * **File system**: `ext4`, `btrfs` or `f2fs`, as the running kernel supports them.
-    * **Encrypt Armbian**: an encrypted root file system. Type a passphrase: the computer asks for it at each start. Without a passphrase, a key file unlocks the root at each start. This gives no protection if somebody steals the drive.
+    * **Encryption**: an encrypted root file system. The row opens its own page. See [Encryption from the first-run wizard](#encryption-from-the-first-run-wizard).
 
     ![Graphical wizard: Advanced install with encryption](../images/firstrun-gui-advanced.png)
 
@@ -77,7 +77,7 @@ On UEFI systems, the first-run wizard offers a copy of the system to another dri
 
 After a copy, remove the boot media before the next start: the copy and the boot media have the same partition and file system IDs.
 
-The text wizard has the same steps, without Advanced. To confirm, type `yes`:
+The text wizard has the same steps, without Advanced. On a live ISO, the text wizard offers encryption after the confirmation. To confirm, type `yes`:
 
 ![Text wizard: install to an internal drive](../images/firstrun-text-install.png)
 
@@ -90,6 +90,47 @@ On a live ISO, the wizard installs the system instead: it makes new partitions w
 The same copy from the command line:
 
     sudo armbian-install clone --target /dev/nvme0n1 --yes
+
+### Encryption from the first-run wizard
+
+Select **Encrypt Armbian**. Then select how Armbian unlocks at each start:
+
+* **Passphrase**: type it twice. The computer asks for it at each start.
+* **No passphrase**: a key file unlocks the root at each start. This gives no protection if somebody steals the drive.
+* **Unlock with a FIDO security key (YubiKey)**: touch the key at each start. The option shows only while a FIDO2 key is plugged in. The passphrase fields then hide.
+* **Also log in with a touch**: on by default with a security key. The key also logs you in, unlocks the lock screen and confirms `sudo`. See [Security key](first-boot-and-login.md#security-key).
+
+![Graphical wizard: encryption with a security key](../images/firstrun-gui-encryption.png)
+
+With a security key, the install asks for touches of the key. Each prompt tells which touch it is and why:
+
+1. The key registers for login. This touch is only for **Also log in with a touch**.
+2. The key makes the disk key.
+3. The key confirms the disk key.
+
+Touch the key when it blinks.
+
+![Graphical wizard: touch the security key](../images/firstrun-gui-touch.png)
+
+At the end, the wizard shows a **recovery key**: 8 groups of 5 digits. The recovery key unlocks Armbian without the security key. Write it down. The wizard shows it only once. **Power off** works after you select **I wrote down the recovery key**.
+
+![Graphical wizard: recovery key](../images/firstrun-gui-recovery.png)
+
+You can also keep the recovery key on a USB stick with FAT or exFAT. Plug in the stick, then select **Write the recovery key to the USB stick**. The stick gets the file `armbian-recovery-<id>.key`. With this stick plugged in, Armbian starts without the security key. The page then hides the recovery key. Keep the stick in a safe place: it unlocks the disk.
+
+![Graphical wizard: recovery key on a USB stick](../images/firstrun-gui-recovery-usb.png)
+
+In the text wizard, **Left** and **Right** select the encryption: no encryption, passphrase, or FIDO security key. The next step asks about the login with a touch.
+
+![Text wizard: encryption](../images/firstrun-text-encryption.png)
+
+![Text wizard: log in with a touch](../images/firstrun-text-login-touch.png)
+
+![Text wizard: touch the security key](../images/firstrun-text-touch.png)
+
+On the last page, press **w** to write the recovery key to the USB stick. Press **p** to power off after you wrote down the recovery key. **Enter** does not power off: a touch of a YubiKey can type **Enter**.
+
+![Text wizard: recovery key](../images/firstrun-text-recovery.png)
 
 ### Next to Windows (from the first-run wizard)
 
@@ -141,6 +182,14 @@ Select how the root unlocks at boot:
 * **auto**: a keyfile in `/boot` unlocks the root. This option gives no protection if somebody steals the disk.
 
 ![Select the unlock method](../images/armbian-install-unlock.png)
+
+A FIDO2 security key, for example a YubiKey, can also unlock the root. Plug in the key and add `--security-key`. The install asks for two touches. Then it prints a recovery key: the recovery key unlocks the root without the security key. With `--autounlock`, only the security key and the recovery key unlock the root. With a passphrase, the passphrase also stays valid.
+
+    sudo armbian-install --target /dev/nvme0n1 --boot uefi --fs ext4 --encrypt --autounlock --security-key --yes
+
+`--recovery-key-file FILE` writes the recovery key to `FILE` instead of the screen.
+
+To add a security key to an encrypted system later, run `sudo armbian-security-key enroll-disk`. It also prints a recovery key. An encrypted image shares its LUKS volume key with all copies of the image. Then a security key adds no protection: renew the volume key first with **LUKS re-key** in `armbian-config`. An install from the wizard or from `armbian-install` makes a new volume key.
 
 ## Dual-boot with Windows
 

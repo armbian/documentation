@@ -1,7 +1,7 @@
 ---
 title: First boot and login
 seo_title: "First boot & login on Armbian"
-description: "Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard."
+description: "Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard. Unlock and log in with a FIDO2 security key."
 ---
 # First boot and login
 
@@ -24,7 +24,7 @@ The setup asks for:
 2. **Username.** Type a new username, for example `jane`, for a local account. Or type `@` and your GitHub username, for example `@jane-doe`: the wizard looks up the account and uses its full name, its username and its public SSH keys.
 3. **Password.** One password for the new user and for `root`. The new user can use `sudo`.
 4. **Customize** (optional). Shell, language, time zone, keyboard, full name and username, and **Disable root password login over SSH**. With a GitHub account also: import its SSH keys, and apply its dotfiles (a public `armbian-dotfiles` repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login). On some images also **Desktop** and **Kernel**. See [Desktop and kernel](#desktop-and-kernel).
-5. **Install** (UEFI only). With another drive, the wizard then offers to copy the system to it. The graphical wizard can also install it with a new file system and encryption, under **Advanced**. The text wizard does not offer these options. See [Installing to internal storage](install-to-internal-storage.md#copy-from-the-first-run-wizard).
+5. **Install** (UEFI only). With another drive, the wizard then offers to copy the system to it. The graphical wizard can also install it with a new file system and encryption, under **Advanced**. On a live ISO, the text wizard also offers encryption. See [Installing to internal storage](install-to-internal-storage.md#copy-from-the-first-run-wizard).
 
 **Disable root password login over SSH** is on by default: `root` then logs in over SSH with a key only. The imported SSH keys work for `root` too. Without a key, `root` keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with `sudo sshd -T -C user=root,host=localhost,addr=127.0.0.1 | grep permitrootlogin` (`-C` applies the `Match` blocks for `root`). To keep password login for `root`, clear the option in Customize.
 
@@ -52,13 +52,39 @@ On a live ISO, both choices are in the **Advanced** section of the install. The 
 
 On an encrypted system with a passphrase, the boot screen asks for the passphrase. With a key file, the boot screen shows **Unlocking encrypted disk** and the disk unlocks without a question.
 
-The graphical wizard can encrypt an install to another drive. The text wizard cannot. See [Installing to internal storage](install-to-internal-storage.md#copy-from-the-first-run-wizard).
+With a security key, the boot screen shows **Touch the security key to unlock the disk.** Touch the key. Without the key:
+
+* Plug in the recovery stick: the disk unlocks without a question.
+* Or press **Enter**, then type the recovery key with the dashes.
+
+The graphical wizard can encrypt an install to another drive. On a live ISO, the text wizard can too. See [Encryption from the first-run wizard](install-to-internal-storage.md#encryption-from-the-first-run-wizard).
+
+### Security key
+
+With **Also log in with a touch**, a FIDO2 security key logs you in. The password still works.
+
+* Console login: touch the key at the prompt. After about 30 seconds without a touch, the password prompt follows.
+* Login screen, lock screen, `sudo` and `su`: press **Enter** on an empty password, then touch the key.
+* SSH: the touch does not work. Use a password or an SSH key.
+
+Manage the security key with `armbian-security-key`:
+
+    sudo armbian-security-key status                # the keys present and what they unlock
+    sudo armbian-security-key enroll-login jane     # a touch logs jane in
+    sudo armbian-security-key remove-login jane     # the password only
+    sudo armbian-security-key lock-on-removal on    # removal of the key locks all sessions
+
+**Lock on removal** works with the desktops that `loginctl lock-sessions` locks. It is tested with XFCE.
+
+A YubiKey can also type a one-time password at a touch. At a login screen, a touch then types a wrong password first. If you do not use Yubico OTP, turn it off with `ykman config usb --disable OTP`.
 
 ### GitHub sign-in
 
 With a GitHub account, the wizard offers **Sign in**. It shows a code and a QR code. Open [github.com/login/device](https://github.com/login/device) on a phone or a computer and enter the code. After the sign-in, the setup makes an SSH key for the device and adds it to your GitHub account as a signing key: your commits from the device show as verified.
 
 By default the device can only sign commits. **Push from this device** also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Select it before you sign in: the sign-in asks GitHub for the permissions of this choice.
+
+With **Push from this device** and a FIDO2 security key plugged in, the setup makes a second SSH key on the security key. Touch the key when the setup asks. GitHub gets this key for login: a push then needs a touch of the key. After a touch, the connection stays open for 60 minutes: the next pushes need no touch. The device key still signs the commits, without a touch.
 
 * Graphical wizard: the option is in the GitHub card, next to **Sign in**. It shows only before the sign-in.
 * Text wizard: the option is in Customize. A change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled.
