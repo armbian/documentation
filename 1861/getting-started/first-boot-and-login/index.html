@@ -7071,9 +7071,9 @@
 <h3 id="security-key">Security key<a class="headerlink" href="#security-key" title="Permanent link">¶</a></h3>
 <p>With <strong>Also log in with a touch</strong>, a FIDO2 security key logs you in. The password still works.</p>
 <ul>
-<li>Console login: touch the key at the prompt. After about 30 seconds without a touch, the password prompt follows.</li>
-<li>Login screen, lock screen, <code>sudo</code> and <code>su</code>: press <strong>Enter</strong> on an empty password, then touch the key.</li>
-<li>SSH: the touch does not work. Use a password or an SSH key.</li>
+<li>Login on the screen of the board: touch the key at the prompt. After about 30 seconds without a touch, the password prompt follows.</li>
+<li>Login screen, lock screen, <code>sudo</code>, <code>su</code> and polkit: press <strong>Enter</strong> on an empty password, then touch the key.</li>
+<li>SSH, Cockpit, xrdp and a serial console: the key does not answer. Use a password or an SSH key. A request from another computer cannot make the key blink.</li>
 </ul>
 <p>Manage the security key with <code>armbian-security-key</code>:</p>
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
