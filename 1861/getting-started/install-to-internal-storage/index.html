@@ -981,6 +981,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Encrypted root (LUKS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-lost-security-key-recovery-key-or-recovery-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A lost security key, recovery key or recovery stick
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7000,6 +7017,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Encrypted root (LUKS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-lost-security-key-recovery-key-or-recovery-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A lost security key, recovery key or recovery stick
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7274,6 +7308,24 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 </code></pre></div></td></tr></tbody></table></div>
 <p><code>--recovery-key-file FILE</code> writes the recovery key to <code>FILE</code> instead of the screen.</p>
 <p>To add a security key to an encrypted system later, run <code>sudo armbian-security-key enroll-disk</code>. It also prints a recovery key. An encrypted image shares its LUKS volume key with all copies of the image. Then a security key adds no protection: renew the volume key first with <strong>LUKS re-key</strong> in <code>armbian-config</code>. An install from the wizard or from <code>armbian-install</code> makes a new volume key.</p>
+<h3 id="a-lost-security-key-recovery-key-or-recovery-stick">A lost security key, recovery key or recovery stick<a class="headerlink" href="#a-lost-security-key-recovery-key-or-recovery-stick" title="Permanent link">¶</a></h3>
+<p>A lost key or stick still unlocks the disk. Revoke it. In the commands, <code>/dev/sdX2</code> is the LUKS partition of the root.</p>
+<ul>
+<li><strong>Recovery stick</strong>: write a new stick. The new stick revokes the older ones. The command asks for the recovery key.<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo armbian-install --api recovery-usb --luks /dev/sdX2 --usb /dev/sdY1
+</code></pre></div></td></tr></tbody></table></div>
+</li>
+</ul>
+<ul>
+<li><strong>Recovery key</strong>: touch the security key. The command prints a new recovery key and revokes the old one.<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo systemd-cryptenroll --unlock-fido2-device=auto --recovery-key --wipe-slot=recovery /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+<p>The new recovery key has letters, not digits.</p>
+</li>
+</ul>
+<ul>
+<li><strong>Security key</strong>: the command asks for the recovery key. Then enroll a new security key with <code>sudo armbian-security-key enroll-disk</code>. It also makes a new recovery key and revokes the old one.<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+</li>
+</ul>
 <h2 id="dual-boot-with-windows">Dual-boot with Windows<a class="headerlink" href="#dual-boot-with-windows" title="Permanent link">¶</a></h2>
 <p>On UEFI systems, the installer offers <code>uefi-dualboot</code> when the disk holds Windows. Windows stays on the disk, and GRUB lets you select the system at boot.</p>
 <ul>
