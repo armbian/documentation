@@ -7318,7 +7318,11 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 <ul>
 <li><strong>Recovery key</strong>: touch the security key. The command prints a new recovery key and removes the slot of the old one.<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo systemd-cryptenroll --unlock-fido2-device=auto --recovery-key --wipe-slot=recovery /dev/sdX2
 </code></pre></div></td></tr></tbody></table></div>
-<p>The new recovery key has letters, not digits. The installer and <code>armbian-security-key enroll-disk</code> mark the slot of the digit recovery key, so the command also removes it. Check that the old recovery key fails:</p>
+<p>Write down the new recovery key before you close the output. It has letters, not digits. The installer and <code>armbian-security-key enroll-disk</code> mark the slot of the digit recovery key, so the command also removes it.</p>
+<p>Check the result. The list shows one <code>recovery</code> slot, the new one:</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo systemd-cryptenroll /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+<p>If you have a copy of the old recovery key, also check that it fails:</p>
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo cryptsetup open --test-passphrase /dev/sdX2
 </code></pre></div></td></tr></tbody></table></div>
 </li>
@@ -7330,7 +7334,7 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 <p>2. Remove the security keys of the disk. The command removes all of them, and asks for no key.</p>
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>      sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
 </code></pre></div></td></tr></tbody></table></div>
-<p>3. Plug in the new key and enroll it. The command asks for the recovery key. It makes a new recovery key and revokes the old one.</p>
+<p>3. Plug in the new key and enroll it. The command asks for the recovery key. It makes a new recovery key and revokes the old one. Write down the new recovery key before you close the output.</p>
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>      sudo armbian-security-key enroll-disk
 </code></pre></div></td></tr></tbody></table></div>
 <p>4. Remove the login with a touch for each user. Then enroll the new key.</p>
