@@ -212,18 +212,34 @@ A lost key or stick still unlocks the disk. Revoke it. In the commands, `/dev/sd
 
         sudo armbian-install --api recovery-usb --luks /dev/sdX2 --usb /dev/sdY1
 
-* **Recovery key**: touch the security key. The command prints a new recovery key and revokes the old one.
+* **Recovery key**: touch the security key. The command prints a new recovery key and removes the slot of the old one.
 
         sudo systemd-cryptenroll --unlock-fido2-device=auto --recovery-key --wipe-slot=recovery /dev/sdX2
 
-    The new recovery key has letters, not digits.
-
-* **Security key**: the wipe command asks for no key, and it removes all security keys of the disk. Check the recovery key first. The first command asks for it and stops when it is wrong:
+    The new recovery key has letters, not digits. The installer and `armbian-security-key enroll-disk` mark the slot of the digit recovery key, so the command also removes it. Check that the old recovery key fails:
 
         sudo cryptsetup open --test-passphrase /dev/sdX2
-        sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
 
-    Then enroll a new security key with `sudo armbian-security-key enroll-disk`. It also makes a new recovery key and revokes the old one.
+* **Security key**:
+
+    1. Check the recovery key first. Type it at the prompt. No message means it works.
+
+            sudo cryptsetup open --test-passphrase /dev/sdX2
+
+    2. Remove the security keys of the disk. The command removes all of them, and asks for no key.
+
+            sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
+
+    3. Plug in the new key and enroll it. The command asks for the recovery key. It makes a new recovery key and revokes the old one.
+
+            sudo armbian-security-key enroll-disk
+
+    4. Remove the login with a touch for each user. Then enroll the new key.
+
+            sudo armbian-security-key remove-login jane
+            sudo armbian-security-key enroll-login jane
+
+    5. Remove the SSH keys of the lost key from `~/.ssh/authorized_keys` and from GitHub.
 
 ## Dual-boot with Windows
 
