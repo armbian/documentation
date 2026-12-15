@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption, also from the first-run wizard.">
+        <meta name="description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption with a passphrase or a FIDO2 security key, also from the first-run wizard.">
       
       
         <meta name="author" content="Armbian team">
@@ -78,9 +78,9 @@
   
   <meta property="og:type" content="website">
   <meta property="og:title" content="Install Armbian to eMMC, SSD, NVMe or UFS">
-  <meta property="og:description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption, also from the first-run wizard.">
+  <meta property="og:description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption with a passphrase or a FIDO2 security key, also from the first-run wizard.">
   <meta name="twitter:title" content="Install Armbian to eMMC, SSD, NVMe or UFS">
-  <meta name="twitter:description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption, also from the first-run wizard.">
+  <meta name="twitter:description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption with a passphrase or a FIDO2 security key, also from the first-run wizard.">
   
     <meta name="twitter:card" content="summary">
   
@@ -922,6 +922,17 @@
   
     <nav class="md-nav" aria-label="Copy from the first-run wizard">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encryption-from-the-first-run-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption from the first-run wizard
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#next-to-windows-from-the-first-run-wizard" class="md-nav__link">
@@ -6932,6 +6943,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#encryption-from-the-first-run-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption from the first-run wizard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#next-to-windows-from-the-first-run-wizard" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7099,7 +7121,7 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-erase.png" data-desc-position="bottom"><img alt="Graphical wizard: erase the drive" src="../../images/firstrun-gui-erase.png"></a></p>
 <p><strong>Advanced</strong> (graphical wizard only) makes a new install instead of the copy:</p>
 <p>* <strong>File system</strong>: <code>ext4</code>, <code>btrfs</code> or <code>f2fs</code>, as the running kernel supports them.
-  * <strong>Encrypt Armbian</strong>: an encrypted root file system. Type a passphrase: the computer asks for it at each start. Without a passphrase, a key file unlocks the root at each start. This gives no protection if somebody steals the drive.</p>
+  * <strong>Encryption</strong>: an encrypted root file system. The row opens its own page. See <a href="#encryption-from-the-first-run-wizard">Encryption from the first-run wizard</a>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-advanced.png" data-desc-position="bottom"><img alt="Graphical wizard: Advanced install with encryption" src="../../images/firstrun-gui-advanced.png"></a></p>
 </li>
 <li>
@@ -7112,7 +7134,7 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 </li>
 </ol>
 <p>After a copy, remove the boot media before the next start: the copy and the boot media have the same partition and file system IDs.</p>
-<p>The text wizard has the same steps, without Advanced. To confirm, type <code>yes</code>:</p>
+<p>The text wizard has the same steps, without Advanced. On a live ISO, the text wizard offers encryption after the confirmation. To confirm, type <code>yes</code>:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-install.png" data-desc-position="bottom"><img alt="Text wizard: install to an internal drive" src="../../images/firstrun-text-install.png"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-erase.png" data-desc-position="bottom"><img alt="Text wizard: erase the drive" src="../../images/firstrun-text-erase.png"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-copied.png" data-desc-position="bottom"><img alt="Text wizard: copy complete" src="../../images/firstrun-text-copied.png"></a></p>
@@ -7120,6 +7142,33 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 <p>The same copy from the command line:</p>
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo armbian-install clone --target /dev/nvme0n1 --yes
 </code></pre></div></td></tr></tbody></table></div>
+<h3 id="encryption-from-the-first-run-wizard">Encryption from the first-run wizard<a class="headerlink" href="#encryption-from-the-first-run-wizard" title="Permanent link">¶</a></h3>
+<p>Select <strong>Encrypt Armbian</strong>. Then select how Armbian unlocks at each start:</p>
+<ul>
+<li><strong>Passphrase</strong>: type it twice. The computer asks for it at each start.</li>
+<li><strong>No passphrase</strong>: a key file unlocks the root at each start. This gives no protection if somebody steals the drive.</li>
+<li><strong>Unlock with a FIDO security key (YubiKey)</strong>: touch the key at each start. The option shows only while a FIDO2 key is plugged in. The passphrase fields then hide.</li>
+<li><strong>Also log in with a touch</strong>: on by default with a security key. The key also logs you in, unlocks the lock screen and confirms <code>sudo</code>. See <a href="../first-boot-and-login/#security-key">Security key</a>.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-encryption.png" data-desc-position="bottom"><img alt="Graphical wizard: encryption with a security key" src="../../images/firstrun-gui-encryption.png"></a></p>
+<p>With a security key, the install asks for touches of the key. Each prompt tells which touch it is and why:</p>
+<ol>
+<li>The key registers for login. This touch is only for <strong>Also log in with a touch</strong>.</li>
+<li>The key makes the disk key.</li>
+<li>The key confirms the disk key.</li>
+</ol>
+<p>Touch the key when it blinks.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-touch.png" data-desc-position="bottom"><img alt="Graphical wizard: touch the security key" src="../../images/firstrun-gui-touch.png"></a></p>
+<p>At the end, the wizard shows a <strong>recovery key</strong>: 8 groups of 5 digits. The recovery key unlocks Armbian without the security key. Write it down. The wizard shows it only once. <strong>Power off</strong> works after you select <strong>I wrote down the recovery key</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-recovery.png" data-desc-position="bottom"><img alt="Graphical wizard: recovery key" src="../../images/firstrun-gui-recovery.png"></a></p>
+<p>You can also keep the recovery key on a USB stick with FAT or exFAT. Plug in the stick, then select <strong>Write the recovery key to the USB stick</strong>. The stick gets the file <code>armbian-recovery-&lt;id&gt;.key</code>. With this stick plugged in, Armbian starts without the security key. The page then hides the recovery key. Keep the stick in a safe place: it unlocks the disk.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-recovery-usb.png" data-desc-position="bottom"><img alt="Graphical wizard: recovery key on a USB stick" src="../../images/firstrun-gui-recovery-usb.png"></a></p>
+<p>In the text wizard, <strong>Left</strong> and <strong>Right</strong> select the encryption: no encryption, passphrase, or FIDO security key. The next step asks about the login with a touch.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-encryption.png" data-desc-position="bottom"><img alt="Text wizard: encryption" src="../../images/firstrun-text-encryption.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-login-touch.png" data-desc-position="bottom"><img alt="Text wizard: log in with a touch" src="../../images/firstrun-text-login-touch.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-touch.png" data-desc-position="bottom"><img alt="Text wizard: touch the security key" src="../../images/firstrun-text-touch.png"></a></p>
+<p>On the last page, press <strong>w</strong> to write the recovery key to the USB stick. Press <strong>p</strong> to power off after you wrote down the recovery key. <strong>Enter</strong> does not power off: a touch of a YubiKey can type <strong>Enter</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-recovery.png" data-desc-position="bottom"><img alt="Text wizard: recovery key" src="../../images/firstrun-text-recovery.png"></a></p>
 <h3 id="next-to-windows-from-the-first-run-wizard">Next to Windows (from the first-run wizard)<a class="headerlink" href="#next-to-windows-from-the-first-run-wizard" title="Permanent link">¶</a></h3>
 <p><strong>Install next to Windows</strong> keeps Windows and its files. Armbian gets its own partition. Windows is not erased.</p>
 <ol>
@@ -7213,6 +7262,11 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 <li><strong>auto</strong>: a keyfile in <code>/boot</code> unlocks the root. This option gives no protection if somebody steals the disk.</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-unlock.png" data-desc-position="bottom"><img alt="Select the unlock method" src="../../images/armbian-install-unlock.png"></a></p>
+<p>A FIDO2 security key, for example a YubiKey, can also unlock the root. Plug in the key and add <code>--security-key</code>. The install asks for two touches. Then it prints a recovery key: the recovery key unlocks the root without the security key. With <code>--autounlock</code>, only the security key and the recovery key unlock the root. With a passphrase, the passphrase also stays valid.</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo armbian-install --target /dev/nvme0n1 --boot uefi --fs ext4 --encrypt --autounlock --security-key --yes
+</code></pre></div></td></tr></tbody></table></div>
+<p><code>--recovery-key-file FILE</code> writes the recovery key to <code>FILE</code> instead of the screen.</p>
+<p>To add a security key to an encrypted system later, run <code>sudo armbian-security-key enroll-disk</code>. It also prints a recovery key. An encrypted image shares its LUKS volume key with all copies of the image. Then a security key adds no protection: renew the volume key first with <strong>LUKS re-key</strong> in <code>armbian-config</code>. An install from the wizard or from <code>armbian-install</code> makes a new volume key.</p>
 <h2 id="dual-boot-with-windows">Dual-boot with Windows<a class="headerlink" href="#dual-boot-with-windows" title="Permanent link">¶</a></h2>
 <p>On UEFI systems, the installer offers <code>uefi-dualboot</code> when the disk holds Windows. Windows stays on the disk, and GRUB lets you select the system at boot.</p>
 <ul>

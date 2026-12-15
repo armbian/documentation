@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard.">
+        <meta name="description" content="Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard. Unlock and log in with a FIDO2 security key.">
       
       
         <meta name="author" content="Armbian team">
@@ -78,9 +78,9 @@
   
   <meta property="og:type" content="website">
   <meta property="og:title" content="First boot &amp; login on Armbian">
-  <meta property="og:description" content="Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard.">
+  <meta property="og:description" content="Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard. Unlock and log in with a FIDO2 security key.">
   <meta name="twitter:title" content="First boot &amp; login on Armbian">
-  <meta name="twitter:description" content="Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard.">
+  <meta name="twitter:description" content="Power the board up for the first time and finish the first-run setup: user account, password, network, language, optional GitHub keys, desktop and kernel, in the graphical or the text wizard. Unlock and log in with a FIDO2 security key.">
   
     <meta name="twitter:card" content="summary">
   
@@ -883,6 +883,17 @@
     <span class="md-ellipsis">
       
         Encrypted disk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security key
       
     </span>
   </a>
@@ -6932,6 +6943,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#security-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#github-sign-in" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7019,7 +7041,7 @@
 <li><strong>Username.</strong> Type a new username, for example <code>jane</code>, for a local account. Or type <code>@</code> and your GitHub username, for example <code>@jane-doe</code>: the wizard looks up the account and uses its full name, its username and its public SSH keys.</li>
 <li><strong>Password.</strong> One password for the new user and for <code>root</code>. The new user can use <code>sudo</code>.</li>
 <li><strong>Customize</strong> (optional). Shell, language, time zone, keyboard, full name and username, and <strong>Disable root password login over SSH</strong>. With a GitHub account also: import its SSH keys, and apply its dotfiles (a public <code>armbian-dotfiles</code> repository of the account: its files go to the home directory of the new user; the image needs dotfiles support in first login). On some images also <strong>Desktop</strong> and <strong>Kernel</strong>. See <a href="#desktop-and-kernel">Desktop and kernel</a>.</li>
-<li><strong>Install</strong> (UEFI only). With another drive, the wizard then offers to copy the system to it. The graphical wizard can also install it with a new file system and encryption, under <strong>Advanced</strong>. The text wizard does not offer these options. See <a href="../install-to-internal-storage/#copy-from-the-first-run-wizard">Installing to internal storage</a>.</li>
+<li><strong>Install</strong> (UEFI only). With another drive, the wizard then offers to copy the system to it. The graphical wizard can also install it with a new file system and encryption, under <strong>Advanced</strong>. On a live ISO, the text wizard also offers encryption. See <a href="../install-to-internal-storage/#copy-from-the-first-run-wizard">Installing to internal storage</a>.</li>
 </ol>
 <p><strong>Disable root password login over SSH</strong> is on by default: <code>root</code> then logs in over SSH with a key only. The imported SSH keys work for <code>root</code> too. Without a key, <code>root</code> keeps password login. If another sshd setting allows root password login, first login prints a warning. Check it with <code>sudo sshd -T -C user=root,host=localhost,addr=127.0.0.1 | grep permitrootlogin</code> (<code>-C</code> applies the <code>Match</code> blocks for <code>root</code>). To keep password login for <code>root</code>, clear the option in Customize.</p>
 <p>The language, time zone and keyboard come from the location of the board. Press <strong>F2</strong> to switch the wizard to English and back.</p>
@@ -7040,10 +7062,34 @@
 <p>On a live ISO, both choices are in the <strong>Advanced</strong> section of the install. The install downloads the packages. The installed system switches at its first start.</p>
 <h3 id="encrypted-disk">Encrypted disk<a class="headerlink" href="#encrypted-disk" title="Permanent link">¶</a></h3>
 <p>On an encrypted system with a passphrase, the boot screen asks for the passphrase. With a key file, the boot screen shows <strong>Unlocking encrypted disk</strong> and the disk unlocks without a question.</p>
-<p>The graphical wizard can encrypt an install to another drive. The text wizard cannot. See <a href="../install-to-internal-storage/#copy-from-the-first-run-wizard">Installing to internal storage</a>.</p>
+<p>With a security key, the boot screen shows <strong>Touch the security key to unlock the disk.</strong> Touch the key. Without the key:</p>
+<ul>
+<li>Plug in the recovery stick: the disk unlocks without a question.</li>
+<li>Or press <strong>Enter</strong>, then type the recovery key with the dashes.</li>
+</ul>
+<p>The graphical wizard can encrypt an install to another drive. On a live ISO, the text wizard can too. See <a href="../install-to-internal-storage/#encryption-from-the-first-run-wizard">Encryption from the first-run wizard</a>.</p>
+<h3 id="security-key">Security key<a class="headerlink" href="#security-key" title="Permanent link">¶</a></h3>
+<p>With <strong>Also log in with a touch</strong>, a FIDO2 security key logs you in. The password still works.</p>
+<ul>
+<li>Console login: touch the key at the prompt. After about 30 seconds without a touch, the password prompt follows.</li>
+<li>Login screen, lock screen, <code>sudo</code> and <code>su</code>: press <strong>Enter</strong> on an empty password, then touch the key.</li>
+<li>SSH: the touch does not work. Use a password or an SSH key.</li>
+</ul>
+<p>Manage the security key with <code>armbian-security-key</code>:</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo armbian-security-key status                # the keys present and what they unlock
+sudo armbian-security-key enroll-login jane     # a touch logs jane in
+sudo armbian-security-key remove-login jane     # the password only
+sudo armbian-security-key lock-on-removal on    # removal of the key locks all sessions
+</code></pre></div></td></tr></tbody></table></div>
+<p><strong>Lock on removal</strong> works with the desktops that <code>loginctl lock-sessions</code> locks. It is tested with XFCE.</p>
+<p>A YubiKey can also type a one-time password at a touch. At a login screen, a touch then types a wrong password first. If you do not use Yubico OTP, turn it off with <code>ykman config usb --disable OTP</code>.</p>
 <h3 id="github-sign-in">GitHub sign-in<a class="headerlink" href="#github-sign-in" title="Permanent link">¶</a></h3>
 <p>With a GitHub account, the wizard offers <strong>Sign in</strong>. It shows a code and a QR code. Open <a href="https://github.com/login/device">github.com/login/device</a> on a phone or a computer and enter the code. After the sign-in, the setup makes an SSH key for the device and adds it to your GitHub account as a signing key: your commits from the device show as verified.</p>
 <p>By default the device can only sign commits. <strong>Push from this device</strong> also adds the key for login and keeps a GitHub CLI login: the device can then push to every repository of the account. Select it before you sign in: the sign-in asks GitHub for the permissions of this choice.</p>
+<p>With <strong>Push from this device</strong> and a FIDO2 security key plugged in, the setup makes a second SSH key on the security key. Touch the key when the setup asks. GitHub gets this key for login: a push then needs a touch of the key. After a touch, the connection stays open for 60 minutes: the next pushes need no touch. The device key still signs the commits, without a touch.</p>
 <ul>
 <li>Graphical wizard: the option is in the GitHub card, next to <strong>Sign in</strong>. It shows only before the sign-in.</li>
 <li>Text wizard: the option is in Customize. A change after the sign-in starts a new sign-in with a new code, and the setup waits until it is complete or cancelled.</li>
