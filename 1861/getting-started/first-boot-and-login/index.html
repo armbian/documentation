@@ -7079,10 +7079,14 @@
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo armbian-security-key status                # the keys present and what they unlock
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo armbian-security-key status                # the keys present and what they unlock
 sudo armbian-security-key enroll-login jane     # a touch logs jane in
 sudo armbian-security-key remove-login jane     # the password only
 sudo armbian-security-key lock-on-removal on    # removal of the key locks all sessions
+sudo armbian-security-key enroll-ssh jane       # an SSH key on the security key (ed25519-sk)
+sudo armbian-security-key enroll-disk --usb /dev/sdb1   # the key unlocks the disk, recovery key file on a USB stick
 </code></pre></div></td></tr></tbody></table></div>
 <p><strong>Lock on removal</strong> works with the desktops that <code>loginctl lock-sessions</code> locks. It is tested with XFCE.</p>
 <p>A YubiKey can also type a one-time password at a touch. At a login screen, a touch then types a wrong password first. You can turn off the OTP application over USB with <code>ykman config usb --disable OTP</code>. This also turns off HMAC-SHA1 challenge-response, for example for a password database or an encrypted disk. Check all uses of OTP and challenge-response first. To turn it on again, run <code>ykman config usb --enable OTP</code>.</p>

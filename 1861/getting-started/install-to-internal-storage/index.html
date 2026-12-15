@@ -7259,10 +7259,17 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 <ul>
 <li><strong>passphrase</strong>: type the passphrase on the console.</li>
 <li><strong>ssh</strong>: type the passphrase on the console or over SSH. The initramfs runs dropbear on port 2022 by default. Put your public key in <code>/root/.ssh/authorized_keys</code> first.</li>
+<li><strong>key</strong>: a touch of a FIDO2 security key, for example a YubiKey, unlocks the root. A recovery key unlocks the root without the security key. The installer shows this option only when the system supports it. Plug in the key before you select it.</li>
 <li><strong>auto</strong>: a keyfile in <code>/boot</code> unlocks the root. This option gives no protection if somebody steals the disk.</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-unlock.png" data-desc-position="bottom"><img alt="Select the unlock method" src="../../images/armbian-install-unlock.png"></a></p>
-<p>A FIDO2 security key, for example a YubiKey, can also unlock the root. Plug in the key and add <code>--security-key</code>. The install asks for two touches. Then it prints a recovery key: the recovery key unlocks the root without the security key. With <code>--autounlock</code>, only the security key and the recovery key unlock the root. With a passphrase, the passphrase also stays valid.</p>
+<p>With <strong>key</strong>, the install asks for two touches of the key:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-touch.png" data-desc-position="bottom"><img alt="Touch the security key" src="../../images/armbian-install-touch.png"></a></p>
+<p>At the end, the installer shows the recovery key: 8 groups of 5 digits. Write it down.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-recovery.png" data-desc-position="bottom"><img alt="The recovery key" src="../../images/armbian-install-recovery.png"></a></p>
+<p>Then the installer offers to write a recovery key file to a USB stick with FAT or exFAT. At boot, this stick unlocks the root without the security key. Keep the stick safe. Select <strong>Cancel</strong> to skip.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-recovery-usb.png" data-desc-position="bottom"><img alt="Write the recovery key file to a USB stick" src="../../images/armbian-install-recovery-usb.png"></a></p>
+<p>On the command line, plug in the key and add <code>--security-key</code>. The install asks for two touches. Then it prints a recovery key: the recovery key unlocks the root without the security key. With <code>--autounlock</code>, only the security key and the recovery key unlock the root. With a passphrase, the passphrase also stays valid.</p>
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo armbian-install --target /dev/nvme0n1 --boot uefi --fs ext4 --encrypt --autounlock --security-key --yes
 </code></pre></div></td></tr></tbody></table></div>
 <p><code>--recovery-key-file FILE</code> writes the recovery key to <code>FILE</code> instead of the screen.</p>
