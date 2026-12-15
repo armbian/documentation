@@ -87,13 +87,21 @@ Then open <http://localhost:8000>. The site reloads automatically when you edit 
 ./serve-docs-local.sh clean     # revert the staged generated pages
 ```
 
-Override repo locations with `CONFIGNG=/path DOCS=/path` if they aren't the defaults.
+The script uses its own environment, `.venv-docs`. The first run needs network access to fill it. Later runs work offline. To use the `.venv` from the setup steps, set `VENV=.venv`.
+
+`clean` restores `docs/config`, `docs/images` and `mkdocs.yml` from git, and removes `docs/software`. It also discards your uncommitted edits in these paths. Commit or stash them first.
+
+For other repository locations, put the variables before the command:
+
+```bash
+CONFIGNG=/path/to/configng DOCS=/path/to/documentation ./serve-docs-local.sh
+```
 
 ## Generator tools
 
 Helpers under `tools/` (see [`tools/README.md`](tools/README.md)):
 
-- `mkArmbianDocs.py` — regenerates `mkdocs.yml` from the current contents of `docs/`. Run it after structural changes to the `docs/` folder.
+- `mkArmbianDocs.py` — writes a basic `mkdocs.yml` from the top-level pages of `docs/`. Do not run it on this repository: the output drops the site settings, the plugins, the redirects and the nested navigation. To add a page, edit the `nav` of `mkdocs.yml` by hand.
 - `build-software-nav.py` — regenerates the software section of the `mkdocs.yml` nav from the staged app pages.
 - `generate-release-index.py` — regenerates `docs/releases/index.md` from the release pages beside it.
 
