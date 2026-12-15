@@ -76,7 +76,7 @@ Manage the security key with `armbian-security-key`:
 
 **Lock on removal** works with the desktops that `loginctl lock-sessions` locks. It is tested with XFCE.
 
-A YubiKey can also type a one-time password at a touch. At a login screen, a touch then types a wrong password first. If you do not use Yubico OTP, turn it off with `ykman config usb --disable OTP`.
+A YubiKey can also type a one-time password at a touch. At a login screen, a touch then types a wrong password first. You can turn off the OTP application over USB with `ykman config usb --disable OTP`. This also turns off HMAC-SHA1 challenge-response, for example for a password database or an encrypted disk. Check all uses of OTP and challenge-response first. To turn it on again, run `ykman config usb --enable OTP`.
 
 ### GitHub sign-in
 
