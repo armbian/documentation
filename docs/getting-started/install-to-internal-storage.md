@@ -204,6 +204,24 @@ On the command line, plug in the key and add `--security-key`. The install asks 
 
 To add a security key to an encrypted system later, run `sudo armbian-security-key enroll-disk`. It also prints a recovery key. An encrypted image shares its LUKS volume key with all copies of the image. Then a security key adds no protection: renew the volume key first with **LUKS re-key** in `armbian-config`. An install from the wizard or from `armbian-install` makes a new volume key.
 
+### A lost security key, recovery key or recovery stick
+
+A lost key or stick still unlocks the disk. Revoke it. In the commands, `/dev/sdX2` is the LUKS partition of the root.
+
+* **Recovery stick**: write a new stick. The new stick revokes the older ones. The command asks for the recovery key.
+
+        sudo armbian-install --api recovery-usb --luks /dev/sdX2 --usb /dev/sdY1
+
+* **Recovery key**: touch the security key. The command prints a new recovery key and revokes the old one.
+
+        sudo systemd-cryptenroll --unlock-fido2-device=auto --recovery-key --wipe-slot=recovery /dev/sdX2
+
+    The new recovery key has letters, not digits.
+
+* **Security key**: the command asks for the recovery key. Then enroll a new security key with `sudo armbian-security-key enroll-disk`. It also makes a new recovery key and revokes the old one.
+
+        sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
+
 ## Dual-boot with Windows
 
 On UEFI systems, the installer offers `uefi-dualboot` when the disk holds Windows. Windows stays on the disk, and GRUB lets you select the system at boot.
