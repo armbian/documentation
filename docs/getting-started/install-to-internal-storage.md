@@ -97,7 +97,7 @@ Select **Encrypt Armbian**. Then select how Armbian unlocks at each start:
 
 * **Passphrase**: type it twice. The computer asks for it at each start.
 * **No passphrase**: a key file unlocks the root at each start. This gives no protection if somebody steals the drive.
-* **Unlock with a FIDO security key (YubiKey)**: touch the key at each start. The option shows only while a FIDO2 key is plugged in. The passphrase fields then hide.
+* **Unlock with a FIDO security key ([YubiKey](https://link.amazon/B06zAnnZm))**: touch the key at each start. The option shows only while a FIDO2 key is plugged in. The passphrase fields then hide.
 * **Also log in with a touch**: on by default with a security key. The key also logs you in, unlocks the lock screen and confirms `sudo`. See [Security key](first-boot-and-login.md#security-key).
 
 ![Graphical wizard: encryption with a security key](../images/firstrun-gui-encryption.png)
@@ -128,7 +128,7 @@ In the text wizard, **Left** and **Right** select the encryption: no encryption,
 
 ![Text wizard: touch the security key](../images/firstrun-text-touch.png)
 
-On the last page, press **w** to write the recovery key to the USB stick. Press **p** to power off after you wrote down the recovery key. **Enter** does not power off: a touch of a YubiKey can type **Enter**.
+On the last page, press **w** to write the recovery key to the USB stick. Press **p** to power off after you wrote down the recovery key. **Enter** does not power off: a touch of a [YubiKey](https://link.amazon/B06zAnnZm) can type **Enter**.
 
 ![Text wizard: recovery key](../images/firstrun-text-recovery.png)
 
@@ -179,7 +179,7 @@ Select how the root unlocks at boot:
 
 * **passphrase**: type the passphrase on the console.
 * **ssh**: type the passphrase on the console or over SSH. The initramfs runs dropbear on port 2022 by default. Put your public key in `/root/.ssh/authorized_keys` first.
-* **key**: a touch of a FIDO2 security key, for example a YubiKey, unlocks the root. A recovery key unlocks the root without the security key. The installer shows this option only when the system supports it. Plug in the key before you select it.
+* **key**: a touch of a FIDO2 security key, for example a [YubiKey](https://link.amazon/B06zAnnZm), unlocks the root. A recovery key unlocks the root without the security key. The installer shows this option only when the system supports it. Plug in the key before you select it.
 * **auto**: a keyfile in `/boot` unlocks the root. This option gives no protection if somebody steals the disk.
 
 ![Select the unlock method](../images/armbian-install-unlock.png)
