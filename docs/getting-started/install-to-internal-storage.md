@@ -218,9 +218,12 @@ A lost key or stick still unlocks the disk. Revoke it. In the commands, `/dev/sd
 
     The new recovery key has letters, not digits.
 
-* **Security key**: the command asks for the recovery key. Then enroll a new security key with `sudo armbian-security-key enroll-disk`. It also makes a new recovery key and revokes the old one.
+* **Security key**: the wipe command asks for no key, and it removes all security keys of the disk. Check the recovery key first. The first command asks for it and stops when it is wrong:
 
+        sudo cryptsetup open --test-passphrase /dev/sdX2
         sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
+
+    Then enroll a new security key with `sudo armbian-security-key enroll-disk`. It also makes a new recovery key and revokes the old one.
 
 ## Dual-boot with Windows
 
