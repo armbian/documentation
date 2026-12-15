@@ -16,26 +16,33 @@ video.
 
 ## Download images report
 
-_Source: `https://github.armbian.com/armbian-images.json` — 2256 image assets across 437 boards, generated 2026-12-07 20:46 UTC._
+_Source: `https://github.armbian.com/armbian-images.json` — 2248 image assets across 437 boards, generated 2026-12-15 03:37 UTC._
 
 ## Overview
 
 | channel | images | boards | version(s) |
 | --- | --- | --- | --- |
-| Download (dl.armbian.com, per-board releases) | 977 | 184 | 4 versions (…26.11.5) |
+| Download (dl.armbian.com, per-board releases) | 969 | 184 | 4 versions (…26.11.7) |
 | Community nightly | 952 | 254 | 26.11.0-trunk.137, 26.11.0-trunk.138 |
 | Appliance images (kali/omv/homeassistant) | 319 | 120 | 26.11.2 |
 | (orphaned — no repo) | 8 | 2 | 26.8.14 |
 
-Current download release line: **26.11.5/26.11.3**.
+Current download release line: **26.11.7/26.11.3**.
 
 ## Non-standard boards
 
-_**2** `csc`/`wip`/`tvb` boards with images on `dl.armbian.com` (the main per-board download)._
+_**1** `csc`/`wip`/`tvb` boards with images on `dl.armbian.com` (the main per-board download)._
 
 | board | support | newest version | name |
 | --- | --- | --- | --- |
-| orangepi-cm5 | `wip` | 26.11.3 | OrangePi CM5 |
 | ztl-a568 | `wip` | 26.11.3 | A568 |
+
+## Desktop images without video
+
+_**1** boards whose inventory reports no video output yet have a desktop-variant image._
+
+| board | name | desktop images (variant·branch·channel) |
+| --- | --- | --- |
+| radxa-e20c | E20C | gnome·vendor·community, kde-plasma·vendor·community |
 
 <!-- download-images:end -->
