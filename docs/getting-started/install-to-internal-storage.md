@@ -216,7 +216,13 @@ A lost key or stick still unlocks the disk. Revoke it. In the commands, `/dev/sd
 
         sudo systemd-cryptenroll --unlock-fido2-device=auto --recovery-key --wipe-slot=recovery /dev/sdX2
 
-    The new recovery key has letters, not digits. The installer and `armbian-security-key enroll-disk` mark the slot of the digit recovery key, so the command also removes it. Check that the old recovery key fails:
+    Write down the new recovery key before you close the output. It has letters, not digits. The installer and `armbian-security-key enroll-disk` mark the slot of the digit recovery key, so the command also removes it.
+
+    Check the result. The list shows one `recovery` slot, the new one:
+
+        sudo systemd-cryptenroll /dev/sdX2
+
+    If you have a copy of the old recovery key, also check that it fails:
 
         sudo cryptsetup open --test-passphrase /dev/sdX2
 
@@ -230,7 +236,7 @@ A lost key or stick still unlocks the disk. Revoke it. In the commands, `/dev/sd
 
             sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
 
-    3. Plug in the new key and enroll it. The command asks for the recovery key. It makes a new recovery key and revokes the old one.
+    3. Plug in the new key and enroll it. The command asks for the recovery key. It makes a new recovery key and revokes the old one. Write down the new recovery key before you close the output.
 
             sudo armbian-security-key enroll-disk
 
