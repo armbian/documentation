@@ -21,7 +21,7 @@ runner processes each server hosts (from the
 <!-- build-machinery:start -->
 ## Build servers
 
-**19** servers · **790** threads · **2435** GB RAM · **340** runners (**279** online).
+**20** servers · **802** threads · **2497** GB RAM · **356** runners (**310** online).
 
 | Server | Location | Threads | RAM | Runners | Status |
 |:-------|:---------|--------:|----:|--------:|:------:|
@@ -40,6 +40,7 @@ runner processes each server hosts (from the
 | `oregon-1` | University of Oregon | 16 | 32 GB | 7 | active |
 | `oregon-2` | University of Oregon | 16 | 32 GB | 7 | active |
 | `stmir` | Armbian St. Petersburg | 16 | 94 GB | 12 | active |
+| `minisforum-big` | Imola | 12 | 62 GB | 16 | active |
 | `vps3000-1` | Netcup Germany | 12 | 24 GB | 8 | active |
 | `repoassembly` | Netcup Germany | 10 | 16 GB | 26 | active |
 | `werner-trixie` | Hetzner Nuremberg | 8 | 31 GB | 4 | active |
