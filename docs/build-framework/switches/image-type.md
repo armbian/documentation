@@ -41,6 +41,22 @@ Which desktop environment to install when `BUILD_DESKTOP=yes` — for example `x
 
 Controls how much software is preinstalled alongside the desktop, letting you trade image size against out-of-the-box convenience.
 
+#### CONFIGNG_REF
+
+`string` · default: `branch:main`
+
+- `branch:<name>`
+- `tag:<name>`
+- `commit:<sha>`
+
+The [armbian-config](https://github.com/armbian/configng) git ref that desktop builds read. It sets the list of available desktops and the desktop part of the rootfs cache version. It does not change the armbian-config package in the image, which comes from the Armbian APT repository.
+
+Example:
+
+```sh
+./compile.sh BOARD=uefi-x86 BRANCH=current RELEASE=resolute BUILD_DESKTOP=yes DESKTOP_ENVIRONMENT=gnome DESKTOP_TIER=mid CONFIGNG_REF=commit:1a12df83089a59654b1ac1c2ccff2c3f6dfa28d5
+```
+
 #### TUNING_PROFILE
 
 `string` · default: `desktop` for desktop images, else `sbc`

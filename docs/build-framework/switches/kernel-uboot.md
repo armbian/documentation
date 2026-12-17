@@ -99,9 +99,9 @@ The kernel series that get fixes when `KERNEL_CVE_PATCHES=yes`. For other series
 
 #### KERNEL_CVE_REPO / KERNEL_CVE_BRANCH
 
-`string` · default: `https://github.com/armbian/cve` / `main`
+`string` · default: `https://github.com/armbian/cve` / `weekly`
 
-The git repository and branch with the CVE fix series. Change them only to test a fork of armbian/cve.
+The git repository and branch with the CVE fix series. armbian/cve moves `weekly` every Monday to the newest patch set, and tags it `weekly-YYYY-MM-DD`. Kernels with CVE fixes therefore rebuild once a week. Set `KERNEL_CVE_BRANCH=main` to get every patch set as soon as it is published. Change the repository only to test a fork of armbian/cve.
 
 #### KERNEL_BTF
 
