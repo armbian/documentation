@@ -7,43 +7,40 @@
 
 ## Purpose of This Repository
 
-This repository holds the source for the Armbian documentation site published at [docs.armbian.com](https://docs.armbian.com). It is the central knowledge base for the Armbian OS, the `armbian-config` utility, per-application software pages, and the Armbian build framework.
+This repository holds the Markdown source for the Armbian documentation site published at [docs.armbian.com](https://docs.armbian.com). It is the central knowledge base for Armbian OS, the `armbian-config` utility, per-application software pages, and the Armbian build framework.
 
 ## Rendered output
 
-The content in this repo is meant for storage and quick glances; the official rendered output is the website: [https://docs.armbian.com](https://docs.armbian.com).
+The files here are the source; the official rendered site is at [https://docs.armbian.com](https://docs.armbian.com).
 
 ## How it is built
 
-The site is built with [MkDocs](https://github.com/mkdocs/mkdocs/) using the [Material for MkDocs](https://github.com/squidfunk/mkdocs-material) theme. Pages are written in Markdown and stored under `docs/`; images live under `docs/images/`. Site configuration is in `mkdocs.yml` and theme overrides in `overrides/`.
-
-Automation is written in Python (`tools/`) and orchestrated with GitHub Actions workflows under `.github/workflows/`. A local convenience wrapper `serve-docs-local.sh` (Bash) reproduces the CI staging steps for offline preview.
+The site is built with [MkDocs](https://github.com/mkdocs/mkdocs/) and the [Material for MkDocs](https://github.com/squidfunk/mkdocs-material) theme. Pages are written in Markdown under `docs/`; images live under `docs/images/`. Theme customisations live under `overrides/`, and helper scripts under `tools/` are written in Python. A Bash wrapper `serve-docs-local.sh` reproduces the CI staging steps for an offline preview.
 
 ## Repository layout
 
 ```text
-docs/                  Markdown sources (organised by topic)
-  images/              Images referenced by the docs
-  build-framework/     Armbian build framework guide
-  config/              armbian-config pages
-  software/            Per-application SEO pages
-  status/              Auto-generated status pages (mirrors, apt repo, etc.)
-  releases/            Release notes and release model
-  getting-started/     Getting-started guides
-  community/           Community entry points (forums, chat, GitHub)
-  contribute/          Contributor guides
-  css/                 Site CSS assets
-overrides/             MkDocs Material theme overrides
-tools/                 Python helpers (see tools/README.md)
-.github/workflows/     CI/automation
-serve-docs-local.sh    Local preview wrapper (Bash)
+docs/                    Markdown sources (organised by topic)
+  images/                Images referenced by the docs
+  build-framework/       Armbian build framework guide
+  config/                armbian-config pages
+  software/              Per-application pages
+  releases/              Release notes and release model
+  getting-started/       Getting-started guides
+  community/             Community entry points (forums, chat, GitHub)
+  contribute/            Contributor guides
+  css/                   Site CSS assets
+overrides/               MkDocs Material theme overrides
+tools/                   Python helpers (see tools/README.md)
+.github/workflows/       CI/automation
+serve-docs-local.sh      Local preview wrapper (Bash)
 ```
 
 See [`.github/DOCUMENT_TEMPLATE.md`](.github/DOCUMENT_TEMPLATE.md) before writing new content.
 
 ## Contribute
 
-You can contribute to Armbian Documentation directly on GitHub by editing files under [`docs/`](docs/) and opening a pull request. To enjoy a fully rendered local preview with proper styling and live reload, set up MkDocs locally as shown below.
+You can contribute to Armbian Documentation directly on GitHub by editing files under [`docs/`](docs/) and opening a pull request. For a fully rendered local preview with proper styling and live reload, set up MkDocs locally as shown below.
 
 ### Prerequisites
 
@@ -52,12 +49,6 @@ Ensure Python and the necessary development packages are installed:
 ```bash
 sudo apt-get update
 sudo apt-get install python3 python3-pip python3-venv python3-dev
-```
-
-On Debian you may also need the following packages for `mkdocs-material`:
-
-```bash
-sudo apt-get install libcairo2 pango1.0-tools
 ```
 
 ### Clone the repository
@@ -69,12 +60,12 @@ cd documentation
 
 ### Set up the environment
 
-Set up a Python virtual environment to isolate the project dependencies:
-
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install --use-pep517 -r requirements.txt
+pip install --upgrade pip
+pip install setuptools wheel
+pip install -r requirements.txt
 ```
 
 ### Build and serve locally
@@ -86,36 +77,39 @@ mkdocs serve -a 0.0.0.0:8000
 
 Then open <http://localhost:8000>. The site reloads automatically when you edit `.md` files.
 
-> 💡 Tip: use the local preview to verify formatting and layout before committing your changes.
-
 ### One-shot offline preview
 
-The `serve-docs-local.sh` helper reproduces the "Pull from Armbian config" staging steps locally, generates the software pages from a sibling `armbian/configng` checkout, stages them into `docs/`, and serves the site:
+`serve-docs-local.sh` reproduces the "Pull from Armbian config" staging steps locally: it generates the software pages from a sibling `armbian/configng` checkout, stages them into `docs/`, and serves the site.
 
 ```bash
 ./serve-docs-local.sh           # generate + stage + serve at http://127.0.0.1:8000
 ./serve-docs-local.sh build     # generate + stage + one-shot build into ./site
-./serve-docs-local.sh clean     # revert staged generated pages
+./serve-docs-local.sh clean     # revert the staged generated pages
+```
+
+The script uses its own environment, `.venv-docs`. The first run needs network access to fill it. Later runs work offline. To use the `.venv` from the setup steps, set `VENV=.venv`.
+
+`clean` restores `docs/config`, `docs/images` and `mkdocs.yml` from git, and removes `docs/software`. It also discards your uncommitted edits in these paths. Commit or stash them first.
+
+For other repository locations, put the variables before the command:
+
+```bash
+CONFIGNG=/path/to/configng DOCS=/path/to/documentation ./serve-docs-local.sh
 ```
 
 ## Generator tools
 
-After adding a new page, either hand-edit `mkdocs.yml`, or re-run `tools/mkArmbianDocs.py` **unless you are changing the structure of the `docs/` folder**.
+Helpers under `tools/` (see [`tools/README.md`](tools/README.md)):
 
-```bash
-python3 tools/mkArmbianDocs.py && mkdocs build
-```
-
-This regenerates `mkdocs.yml` from the current contents of `docs/` and publishes the built HTML to `site/`.
-
-Additional helpers in `tools/` (see [`tools/README.md`](tools/README.md)):
-
-- `build-software-nav.py` — regenerates the software section of the `mkdocs.yml` nav.
+- `mkArmbianDocs.py` — writes a basic `mkdocs.yml` from the top-level pages of `docs/`. Do not run it on this repository: the output drops the site settings, the plugins, the redirects and the nested navigation. To add a page, edit the `nav` of `mkdocs.yml` by hand.
+- `build-software-nav.py` — regenerates the software section of the `mkdocs.yml` nav from the staged app pages.
 - `generate-release-index.py` — regenerates `docs/releases/index.md` from the release pages beside it.
 
 ## Continuous integration
 
-Automation (PR previews, site release, status-page refreshes, label sync, mirror list pulls, extensions list pulls, and more) is implemented as GitHub Actions workflows under `.github/workflows/`. For a live overview of all runs in this repository, see the Armbian CI dashboard:
+Automation in this repository is implemented as GitHub Actions workflows under `.github/workflows/`. It covers, among other things, PR docs previews, deployment of the rendered site, scheduled refreshes of the status pages, and pulls from sibling repositories such as `armbian/configng` and `armbian/build`.
+
+For a live overview of all runs in this repository, see the Armbian CI dashboard:
 
 - <https://actions.armbian.com/?repo=documentation>
 
