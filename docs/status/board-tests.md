@@ -2289,22 +2289,22 @@ xychart-beta
 
 | Module | Status | Time | Detail |
 |:--|:--:|--:|:--|
-| upgrade | ✅ | 77 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
-| reboot | ✅ | 41 s | warm · up 24 s |
+| upgrade | ✅ | 73 s | nightly · 26.11.0-trunk.174 → 26.11.0-trunk.174 |
+| reboot | ✅ | 50 s | warm · up 24 s |
 | kernel-switch | ✅ | 49 s | branch=current · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-meson64 · kernel_before=6.18.68-current-meson64 |
-| reboot | ✅ | 68 s | warm · 2/2 boots · up 20 s |
-| hw-performance | ✅ | 23 s | AES 658 · mem 3600 · disk W 36 / R 144 MB/s · 64 °C · 1512 MHz |
+| reboot | ✅ | 75 s | warm · 2/2 boots · up 25 s |
+| hw-performance | ✅ | 23 s | AES 658 · mem 3600 · disk W 39 / R 142 MB/s · 63 °C · 1512 MHz |
 | dvfs | ✅ | 23 s | ondemand · 500–1512 MHz (peak 1512) |
-| network-iperf | ✅ | 186 s | eth0 ↑939/↓941 (1GE) · wlan0 ↑86/↓91 (Wi-Fi 5) Mbps |
-| store-versions | ✅ | 5 s | 26.11.0-trunk.174 · 6.18.68-current-meson64 |
+| network-iperf | ✅ | 61 s | eth0 ↑940/↓941 (1GE) · wlan0 ↑102/↓97 (Wi-Fi 5) Mbps |
+| store-versions | ✅ | 13 s | 26.11.0-trunk.174 · 6.18.68-current-meson64 |
 | kernel-switch | ✅ | 149 s | branch=edge · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-7.3.9-edge-meson64 · kernel_before=6.18.68-current-meson64 |
-| reboot | ✅ | 78 s | warm · 2/2 boots · up 25 s |
-| hw-performance | ✅ | 23 s | AES 658 · mem 3500 · disk W 43 / R 157 MB/s · 65 °C · 1512 MHz |
-| dvfs | ✅ | 27 s | ondemand · 500–1512 MHz (peak 1512) |
-| network-iperf | ✅ | 64 s | eth0 ↑941/↓941 (1GE) · wlan0 ↑79/↓84 (Wi-Fi 5) Mbps |
-| store-versions | ✅ | 5 s | 26.11.0-trunk.174 · 7.3.9-edge-meson64 |
-| kernel-switch | ✅ | 151 s | branch=current · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-meson64 · kernel_before=7.3.9-edge-meson64 |
-| reboot | ✅ | 38 s | warm · up 20 s |
+| reboot | ✅ | 79 s | warm · 2/2 boots · up 25 s |
+| hw-performance | ✅ | 32 s | AES 658 · mem 3600 · disk W 1 / R 135 MB/s · 64 °C · 1512 MHz |
+| dvfs | ✅ | 26 s | ondemand · 500–1512 MHz (peak 1512) |
+| network-iperf | ✅ | 61 s | eth0 ↑941/↓941 (1GE) · wlan0 ↑97/↓96 (Wi-Fi 5) Mbps |
+| store-versions | ✅ | 6 s | 26.11.0-trunk.174 · 7.3.9-edge-meson64 |
+| kernel-switch | ✅ | 150 s | branch=current · family=meson64 · installed=26.11.0-trunk.174 · boot_image=/boot/vmlinuz-6.18.68-current-meson64 · kernel_before=7.3.9-edge-meson64 |
+| reboot | ✅ | 51 s | warm · up 24 s |
 
 ### ✅ VIM4 01
 
