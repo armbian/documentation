@@ -11,6 +11,8 @@ Install, remove and configure desktop environments
 
 
 <!--- header START from tools/include/markdown/Desktops-header.md --->
+> *Clean lines, sensible defaults, and zero unnecessary bloat — a desktop that stays out of your way.*
+
 Armbian desktop installation uses upstream meta-packages from Debian and Ubuntu repositories, making it distro-agnostic and independent of pre-built Armbian desktop packages.
 
 **Tiered installs**
