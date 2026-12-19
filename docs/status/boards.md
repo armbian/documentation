@@ -13,9 +13,9 @@ update the table — the same mechanism behind the
 
 <!-- BOARDS-START -->
 
-**83** boards — **67** operational, **16** broken.
+**81** boards — **69** operational, **12** broken.
 
-Reconcile made: 2026-12-19 11:59 UTC
+Reconcile made: 2026-12-19 12:26 UTC
 
 **Operational**
 
@@ -54,6 +54,7 @@ Reconcile made: 2026-12-19 11:59 UTC
 | NanoPi Neo 3 01 | 10.0.50.43 | local | 1 GbE | Netgear S3300 (48) |
 | NanoPi R3S LTS 01 | 10.0.50.70 | local | 1 GbE | TP-Link SG3428X (18) |
 | NanoPi R6S 01 | 10.0.50.35 | local | 2.5 GbE | Netgear XS508M (1) |
+| NanoPi R76S 01 | 10.0.50.45 | local | 2.5 GbE | Netgear XS508M (2) |
 | Odroid C2 01 | 10.0.50.22 | local | 1 GbE | Netgear S3300 (5) |
 | Odroid C4 01 | 10.0.50.26 | local | 1 GbE | TP-Link SG3428X (14) |
 | Odroid M1 01 | 10.0.50.50 | local | 1 GbE | Netgear S3300 (13) |
@@ -64,6 +65,7 @@ Reconcile made: 2026-12-19 11:59 UTC
 | Orange Pi One+ 01 | 10.0.50.37 | local | 1 GbE | Netgear S3300 (31) |
 | Orange Pi PC + 01 | 10.0.50.38 | local | 100 MbE | Netgear S3300 (38) |
 | Orange Pi Zero2 01 | 10.0.50.74 | local | 1 GbE | Netgear S3300 (45) |
+| Orange Pi+ 2E 02 | 10.0.50.66 | local | 1 GbE | Aruba 2540 (29) |
 | OrangePi 3 LTS 01 | 10.0.50.30 | local | 1 GbE | Netgear S3300 (32) |
 | Quadra 01 | 10.0.50.58 | local | 100 MbE | Netgear S3300 (2) |
 | R58HD 01 | 10.0.50.21 | local | 1 GbE | Aruba 2540 (38) |
@@ -94,18 +96,14 @@ Reconcile made: 2026-12-19 11:59 UTC
 | Board | IP address | Boot | Link | Switch |
 |:--|:--|:--|--:|:--|
 | Cubie A5E 01 | 10.0.50.23 | local | 1 GbE | Netgear S3300 (4) |
-| MUSE Book 01 | 10.0.50.89 | local | 100 MbE | Netgear XS712T (2) |
 | NanoPi M5 01 | 10.0.50.59 | local | 1 GbE | TP-Link SG3428X (9) |
 | Nanopi M6 01 | 10.0.50.68 | local | 1 GbE | Aruba 2540 (8) |
-| NanoPi R76S 01 | 10.0.50.45 | local | 2.5 GbE | Netgear XS508M (2) |
 | Odroid N2 01 | 10.0.50.179 | local | 1 GbE | Netgear S3300 (14) |
 | Odroid XU4 01 | 10.0.50.20 | local | 1 GbE | Netgear S3300 (40) |
 | Orange Pi 5 01 | 10.0.50.60 | local | 1 GbE | Netgear S3300 (18) |
 | Orange Pi Lite 2 01 | 10.0.20.125 | local | Wi-Fi 5 | Flasher |
 | Orange Pi Prime 01 | 10.0.50.87 | local | 1 GbE | Aruba 2540 (35) |
-| Orange Pi+ 2E 02 | 10.0.50.66 | local | 1 GbE | Aruba 2540 (29) |
 | Rockpi 4B 01 | 10.0.50.73 | local | 1 GbE | Netgear S3300 (35) |
-| UEFI/DT arm64 01 | 10.0.50.69 | local | 1 GbE | TP-Link SG3428X (21) |
 | UNO Q 01 | 10.0.20.131 | local | Wi-Fi 5 | Zyxel NWA130BE |
 | VIM3 01 | 10.0.50.39 | local | 1 GbE | Netgear S3300 (42) |
 | ZERO 3 01 | 10.0.20.185 | local | Wi-Fi 6 | Zyxel NWA130BE |
