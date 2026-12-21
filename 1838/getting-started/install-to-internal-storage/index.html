@@ -3,7 +3,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption.">
+        <meta name="description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption with a passphrase or a FIDO2 security key, also from the first-run wizard.">
       
       
         <meta name="author" content="Armbian team">
@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../images/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
   
@@ -54,7 +54,7 @@
     
       <link rel="stylesheet" href="../../css/armbian-extra.css?v=3">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -63,7 +63,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","UA-284946-9"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","UA-284946-9",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=UA-284946-9",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","UA-284946-9"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","UA-284946-9",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=UA-284946-9",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -78,9 +78,9 @@
   
   <meta property="og:type" content="website">
   <meta property="og:title" content="Install Armbian to eMMC, SSD, NVMe or UFS">
-  <meta property="og:description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption.">
+  <meta property="og:description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption with a passphrase or a FIDO2 security key, also from the first-run wizard.">
   <meta name="twitter:title" content="Install Armbian to eMMC, SSD, NVMe or UFS">
-  <meta name="twitter:description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption.">
+  <meta name="twitter:description" content="Move Armbian off the SD card with armbian-install, or copy it from the first-run wizard on UEFI: eMMC, NVMe, SATA, USB or UFS targets, SPI boot, UEFI dual-boot with Windows, btrfs or f2fs root and LUKS encryption with a passphrase or a FIDO2 security key, also from the first-run wizard.">
   
     <meta name="twitter:card" content="summary">
   
@@ -920,6 +920,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Copy from the first-run wizard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encryption-from-the-first-run-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption from the first-run wizard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next-to-windows-from-the-first-run-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next to Windows (from the first-run wizard)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -952,6 +980,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Encrypted root (LUKS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-lost-security-key-recovery-key-or-recovery-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A lost security key, recovery key or recovery stick
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6911,6 +6956,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Copy from the first-run wizard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encryption-from-the-first-run-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption from the first-run wizard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#next-to-windows-from-the-first-run-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next to Windows (from the first-run wizard)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -6943,6 +7016,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Encrypted root (LUKS)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-lost-security-key-recovery-key-or-recovery-stick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A lost security key, recovery key or recovery stick
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -7053,15 +7143,20 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 </ol>
 <p>Reboot. Remove the boot media, except in the <code>sd</code> and <code>standalone</code> modes.</p>
 <h2 id="copy-from-the-first-run-wizard">Copy from the first-run wizard<a class="headerlink" href="#copy-from-the-first-run-wizard" title="Permanent link">¶</a></h2>
-<p>On UEFI systems, the first-run wizard offers a copy of the system to an internal drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows the offer when the system has an internal drive (NVMe, SATA, eMMC or UFS) that is large enough for the copy. USB drives do not show. The image resizes its root file system only after the setup, so that the copy stays small.</p>
+<p>On UEFI systems, the first-run wizard offers a copy of the system to another drive. It shows the offer after the setup. Other systems do not have this option yet. The wizard shows a drive when it is large enough and the computer can start from it: NVMe, SATA, eMMC, UFS, and also USB. The image resizes its root file system only after the setup, so that the copy stays small.</p>
 <ol>
 <li>
-<p><strong>Select where the system runs.</strong> Keep running from the boot media, or copy the system to an internal drive. When you keep the boot media, its root file system grows to the full size of the media.</p>
+<p><strong>Select where the system runs.</strong> Keep running from the boot media, or copy the system to another drive. When you keep the boot media, its root file system grows to the full size of the media.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-install.png" data-desc-position="bottom"><img alt="Graphical wizard: install to an internal drive" src="../../images/firstrun-gui-install.png"></a></p>
+<p>A drive with Windows also shows <strong>Install next to Windows</strong>. See <a href="#next-to-windows-from-the-first-run-wizard">Next to Windows</a>.</p>
 </li>
 <li>
-<p><strong>Confirm.</strong> The copy erases all partitions and all data on the drive. The copy is this system as it is: the same partitions, file system and encryption. For other partitions, another file system or encryption, keep running from the boot media and use <code>armbian-install</code>.</p>
+<p><strong>Confirm.</strong> This step is for a copy to the whole drive. The copy erases all partitions and all data on the drive. Select <strong>Erase all data</strong>. The copy is this system as it is: the same partitions, file system and encryption. For your own partitions, keep running from the boot media and use <code>armbian-install</code>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-erase.png" data-desc-position="bottom"><img alt="Graphical wizard: erase the drive" src="../../images/firstrun-gui-erase.png"></a></p>
+<p><strong>Advanced</strong> (graphical wizard only) makes a new install instead of the copy:</p>
+<p>* <strong>File system</strong>: <code>ext4</code>, <code>btrfs</code> or <code>f2fs</code>, as the running kernel supports them.
+  * <strong>Encryption</strong>: an encrypted root file system. The row opens its own page. See <a href="#encryption-from-the-first-run-wizard">Encryption from the first-run wizard</a>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-advanced.png" data-desc-position="bottom"><img alt="Graphical wizard: Advanced install with encryption" src="../../images/firstrun-gui-advanced.png"></a></p>
 </li>
 <li>
 <p><strong>Wait.</strong> First the wizard checks the drives and saves open files. Then the bar shows the copy. Do not power off.</p>
@@ -7072,15 +7167,50 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-copied.png" data-desc-position="bottom"><img alt="Graphical wizard: copy complete" src="../../images/firstrun-gui-copied.png"></a></p>
 </li>
 </ol>
-<p>Remove the boot media before the next start: the copy and the boot media have the same partition and file system IDs.</p>
-<p>The text wizard has the same steps. To confirm, type <code>yes</code>:</p>
+<p>After a copy, remove the boot media before the next start: the copy and the boot media have the same partition and file system IDs.</p>
+<p>The text wizard has the same steps, without Advanced. On a live ISO, the text wizard offers encryption after the confirmation. To confirm, type <code>yes</code>:</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-install.png" data-desc-position="bottom"><img alt="Text wizard: install to an internal drive" src="../../images/firstrun-text-install.png"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-erase.png" data-desc-position="bottom"><img alt="Text wizard: erase the drive" src="../../images/firstrun-text-erase.png"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-copied.png" data-desc-position="bottom"><img alt="Text wizard: copy complete" src="../../images/firstrun-text-copied.png"></a></p>
-<p>On a live ISO, the wizard installs the system instead: it makes new partitions with an <code>ext4</code> root file system. The other choice, <strong>Try without installing</strong>, keeps the system in memory only: all changes are lost at power-off.</p>
+<p>On a live ISO, the wizard installs the system instead: it makes new partitions with the default file system of <code>armbian-install</code>. <strong>Advanced</strong> also has the file system, encryption, and the <a href="../first-boot-and-login/#desktop-and-kernel">desktop and kernel</a> of the installed system. The other choice, <strong>Try without installing</strong>, keeps the system in memory only: all changes are lost at power-off.</p>
 <p>The same copy from the command line:</p>
 <div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo armbian-install clone --target /dev/nvme0n1 --yes
 </code></pre></div></td></tr></tbody></table></div>
+<h3 id="encryption-from-the-first-run-wizard">Encryption from the first-run wizard<a class="headerlink" href="#encryption-from-the-first-run-wizard" title="Permanent link">¶</a></h3>
+<p>Select <strong>Encrypt Armbian</strong>. Then select how Armbian unlocks at each start:</p>
+<ul>
+<li><strong>Passphrase</strong>: type it twice. The computer asks for it at each start.</li>
+<li><strong>No passphrase</strong>: a key file unlocks the root at each start. This gives no protection if somebody steals the drive.</li>
+<li><strong>Unlock with a FIDO security key (<a href="https://link.amazon/B06zAnnZm">YubiKey</a>)</strong>: touch the key at each start. The option shows only while a FIDO2 key is plugged in. The passphrase fields then hide.</li>
+<li><strong>Also log in with a touch</strong>: on by default with a security key. The key also logs you in, unlocks the lock screen and confirms <code>sudo</code>. See <a href="../first-boot-and-login/#security-key">Security key</a>.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-encryption.png" data-desc-position="bottom"><img alt="Graphical wizard: encryption with a security key" src="../../images/firstrun-gui-encryption.png"></a></p>
+<p>With a security key, the install asks for touches of the key. Each prompt tells which touch it is and why:</p>
+<ol>
+<li>The key registers for login. This touch is only for <strong>Also log in with a touch</strong>.</li>
+<li>The key makes the disk key.</li>
+<li>The key confirms the disk key.</li>
+</ol>
+<p>Touch the key when it blinks.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-touch.png" data-desc-position="bottom"><img alt="Graphical wizard: touch the security key" src="../../images/firstrun-gui-touch.png"></a></p>
+<p>At the end, the wizard shows a <strong>recovery key</strong>: 8 groups of 5 digits. The recovery key unlocks Armbian without the security key. Write it down. The wizard shows it only once. <strong>Power off</strong> works after you select <strong>I wrote down the recovery key</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-recovery.png" data-desc-position="bottom"><img alt="Graphical wizard: recovery key" src="../../images/firstrun-gui-recovery.png"></a></p>
+<p>You can also keep the recovery key on a USB stick with FAT or exFAT. Plug in the stick, then select <strong>Write the recovery key to the USB stick</strong>. The stick gets the file <code>armbian-recovery-&lt;id&gt;.key</code>. With this stick plugged in, Armbian starts without the security key. Write down the recovery key too: a new stick needs it. Keep the stick in a safe place, away from the device: it unlocks the disk.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-gui-recovery-usb.png" data-desc-position="bottom"><img alt="Graphical wizard: recovery key on a USB stick" src="../../images/firstrun-gui-recovery-usb.png"></a></p>
+<p>In the text wizard, <strong>Left</strong> and <strong>Right</strong> select the encryption: no encryption, passphrase, or FIDO security key. The next step asks about the login with a touch.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-encryption.png" data-desc-position="bottom"><img alt="Text wizard: encryption" src="../../images/firstrun-text-encryption.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-login-touch.png" data-desc-position="bottom"><img alt="Text wizard: log in with a touch" src="../../images/firstrun-text-login-touch.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-touch.png" data-desc-position="bottom"><img alt="Text wizard: touch the security key" src="../../images/firstrun-text-touch.png"></a></p>
+<p>On the last page, press <strong>w</strong> to write the recovery key to the USB stick. Press <strong>p</strong> to power off after you wrote down the recovery key. <strong>Enter</strong> does not power off: a touch of a <a href="https://link.amazon/B06zAnnZm">YubiKey</a> can type <strong>Enter</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/firstrun-text-recovery.png" data-desc-position="bottom"><img alt="Text wizard: recovery key" src="../../images/firstrun-text-recovery.png"></a></p>
+<h3 id="next-to-windows-from-the-first-run-wizard">Next to Windows (from the first-run wizard)<a class="headerlink" href="#next-to-windows-from-the-first-run-wizard" title="Permanent link">¶</a></h3>
+<p><strong>Install next to Windows</strong> keeps Windows and its files. Armbian gets its own partition. Windows is not erased.</p>
+<ol>
+<li><strong>Select the size for Armbian.</strong> The install uses the free space first. Windows gets smaller only when the free space is not enough. Then select <strong>Make Windows smaller</strong> to confirm. Back up Windows first: a power cut during this step can damage Windows. If Windows cannot get smaller, the wizard tells why, for example BitLocker or Fast Startup.</li>
+<li><strong>Wait, then power off.</strong> At the next start, choose Armbian or Windows in the boot menu.</li>
+</ol>
+<p>If the drive has an earlier Linux install, the first page also offers <strong>Replace the Linux on</strong> the drive. Armbian then goes in place of its partitions. Windows does not change.</p>
+<p><strong>Advanced</strong> is available here too.</p>
 <h2 id="boot-modes">Boot modes<a class="headerlink" href="#boot-modes" title="Permanent link">¶</a></h2>
 <p>The installer offers each mode only when the hardware and the bootloader support it.</p>
 <table>
@@ -7163,9 +7293,74 @@ The <code>split-emmc</code> mode also erases the internal eMMC. Back up both dev
 <ul>
 <li><strong>passphrase</strong>: type the passphrase on the console.</li>
 <li><strong>ssh</strong>: type the passphrase on the console or over SSH. The initramfs runs dropbear on port 2022 by default. Put your public key in <code>/root/.ssh/authorized_keys</code> first.</li>
+<li><strong>key</strong>: a touch of a FIDO2 security key, for example a <a href="https://link.amazon/B06zAnnZm">YubiKey</a>, unlocks the root. A recovery key unlocks the root without the security key. The installer shows this option only when the system supports it. Plug in the key before you select it.</li>
 <li><strong>auto</strong>: a keyfile in <code>/boot</code> unlocks the root. This option gives no protection if somebody steals the disk.</li>
 </ul>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-unlock.png" data-desc-position="bottom"><img alt="Select the unlock method" src="../../images/armbian-install-unlock.png"></a></p>
+<p>With <strong>key</strong>, the install asks for two touches of the key:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-touch.png" data-desc-position="bottom"><img alt="Touch the security key" src="../../images/armbian-install-touch.png"></a></p>
+<p>At the end, the installer shows the recovery key: 8 groups of 5 digits. Write it down.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-recovery.png" data-desc-position="bottom"><img alt="The recovery key" src="../../images/armbian-install-recovery.png"></a></p>
+<p>Then the installer offers to write a recovery key file to a USB stick with FAT or exFAT. At boot, this stick unlocks the root without the security key. Keep the stick safe. Select <strong>Cancel</strong> to skip.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../images/armbian-install-recovery-usb.png" data-desc-position="bottom"><img alt="Write the recovery key file to a USB stick" src="../../images/armbian-install-recovery-usb.png"></a></p>
+<p>On the command line, plug in the key and add <code>--security-key</code>. The install asks for two touches. Then it prints a recovery key: the recovery key unlocks the root without the security key. With <code>--autounlock</code>, only the security key and the recovery key unlock the root. With a passphrase, the passphrase also stays valid.</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo armbian-install --target /dev/nvme0n1 --boot uefi --fs ext4 --encrypt --autounlock --security-key --yes
+</code></pre></div></td></tr></tbody></table></div>
+<p><code>--recovery-key-file FILE</code> writes the recovery key to <code>FILE</code> instead of the screen.</p>
+<p>To add a security key to an encrypted system later, run <code>sudo armbian-security-key enroll-disk</code>. It also prints a recovery key. An encrypted image shares its LUKS volume key with all copies of the image. Then a security key adds no protection: renew the volume key first with <strong>LUKS re-key</strong> in <code>armbian-config</code>. An install from the wizard or from <code>armbian-install</code> makes a new volume key.</p>
+<h3 id="a-lost-security-key-recovery-key-or-recovery-stick">A lost security key, recovery key or recovery stick<a class="headerlink" href="#a-lost-security-key-recovery-key-or-recovery-stick" title="Permanent link">¶</a></h3>
+<p>A lost key or stick still unlocks the disk. Revoke it. In the commands, <code>/dev/sdX2</code> is the LUKS partition of the root.</p>
+<ul>
+<li><strong>Recovery stick</strong>: write a new stick. The new stick revokes the older ones. The command asks for the recovery key.<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo armbian-install --api recovery-usb --luks /dev/sdX2 --usb /dev/sdY1
+</code></pre></div></td></tr></tbody></table></div>
+</li>
+</ul>
+<ul>
+<li><strong>Recovery key</strong>: touch the security key. The command prints a new recovery key and removes the slot of the old one.<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo systemd-cryptenroll --unlock-fido2-device=auto --recovery-key --wipe-slot=recovery /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+<p>Write down the new recovery key before you close the output. It has letters, not digits. The installer and <code>armbian-security-key enroll-disk</code> mark the slot of the digit recovery key, so the command also removes it.</p>
+<p>Check the result. The list shows one <code>recovery</code> slot, the new one:</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo systemd-cryptenroll /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+<p>If you have a copy of the old recovery key, also check that it fails:</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>  sudo cryptsetup open --test-passphrase /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+</li>
+</ul>
+<ul>
+<li><strong>Security key</strong>:<p>1. Check the recovery key first. Type it at the prompt. No message means it works.</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>      sudo cryptsetup open --test-passphrase /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+<p>2. Remove the security keys of the disk. The command removes all of them, and asks for no key.</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>      sudo systemd-cryptenroll --wipe-slot=fido2 /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+<p>3. Plug in the new key and enroll it. The command asks for the recovery key. It makes a new recovery key and revokes the old one. Write down the new recovery key before you close the output.</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>      sudo armbian-security-key enroll-disk
+
+  Check that the old recovery key from step 1 fails. Type it at the prompt. An error means it no longer unlocks the disk.
+
+      sudo cryptsetup open --test-passphrase -v /dev/sdX2
+
+  If it still unlocks, the output names its slot, for example `Key slot 1 unlocked`. Remove only this slot. Do not use `--wipe-slot=recovery` here: it also removes the new recovery key.
+
+      sudo systemd-cryptenroll --wipe-slot=1 /dev/sdX2
+</code></pre></div></td></tr></tbody></table></div>
+<p>4. Remove the login with a touch for each user. Then enroll the new key.</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Text Only</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>      sudo armbian-security-key remove-login jane
+      sudo armbian-security-key enroll-login jane
+</code></pre></div></td></tr></tbody></table></div>
+<p>5. Remove the SSH keys of the lost key from <code>~/.ssh/authorized_keys</code> and from GitHub.</p>
+</li>
+</ul>
 <h2 id="dual-boot-with-windows">Dual-boot with Windows<a class="headerlink" href="#dual-boot-with-windows" title="Permanent link">¶</a></h2>
 <p>On UEFI systems, the installer offers <code>uefi-dualboot</code> when the disk holds Windows. Windows stays on the disk, and GRUB lets you select the system at boot.</p>
 <ul>
