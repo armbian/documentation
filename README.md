@@ -7,17 +7,17 @@
 
 ## Purpose of This Repository
 
-This repository holds the source for the Armbian documentation site published at [docs.armbian.com](https://docs.armbian.com). It is the central knowledge base for the Armbian OS, the `armbian-config` utility, per-application software pages, and the Armbian build framework.
+This repository holds the source of the Armbian documentation site published at [docs.armbian.com](https://docs.armbian.com). It is the central knowledge base for the Armbian OS, the `armbian-config` utility, per-application software pages, and the Armbian build framework.
 
 ## Rendered output
 
-The content in this repo is meant for storage and quick glances; the official rendered output is the website: [https://docs.armbian.com](https://docs.armbian.com).
+The content here is for storage and quick glances; the official rendered output is the website: <https://docs.armbian.com>.
 
 ## How it is built
 
-The site is built with [MkDocs](https://github.com/mkdocs/mkdocs/) using the [Material for MkDocs](https://github.com/squidfunk/mkdocs-material) theme. Pages are written in Markdown and stored under `docs/`; images live under `docs/images/`. Site configuration is in `mkdocs.yml` and theme overrides in `overrides/`.
+The site is built with [MkDocs](https://github.com/mkdocs/mkdocs/) using the [Material for MkDocs](https://github.com/squidfunk/mkdocs-material) theme. Pages are written in Markdown under `docs/`, images in `docs/images/`, site configuration in `mkdocs.yml`, and theme overrides in `overrides/`.
 
-Automation is written in Python (`tools/`) and orchestrated with GitHub Actions workflows under `.github/workflows/`. A local convenience wrapper `serve-docs-local.sh` (Bash) reproduces the CI staging steps for offline preview.
+Automation helpers in `tools/` are written in Python and orchestrated with GitHub Actions workflows under `.github/workflows/`. A Bash convenience wrapper, `serve-docs-local.sh`, reproduces the CI staging steps for a fully offline preview.
 
 ## Repository layout
 
@@ -27,7 +27,6 @@ docs/                  Markdown sources (organised by topic)
   build-framework/     Armbian build framework guide
   config/              armbian-config pages
   software/            Per-application SEO pages
-  status/              Auto-generated status pages (mirrors, apt repo, etc.)
   releases/            Release notes and release model
   getting-started/     Getting-started guides
   community/           Community entry points (forums, chat, GitHub)
@@ -37,13 +36,15 @@ overrides/             MkDocs Material theme overrides
 tools/                 Python helpers (see tools/README.md)
 .github/workflows/     CI/automation
 serve-docs-local.sh    Local preview wrapper (Bash)
+mkdocs.yml             Site configuration and navigation
+requirements.txt       Python dependencies for building the site
 ```
 
 See [`.github/DOCUMENT_TEMPLATE.md`](.github/DOCUMENT_TEMPLATE.md) before writing new content.
 
 ## Contribute
 
-You can contribute to Armbian Documentation directly on GitHub by editing files under [`docs/`](docs/) and opening a pull request. To enjoy a fully rendered local preview with proper styling and live reload, set up MkDocs locally as shown below.
+You can contribute directly on GitHub by editing files under [`docs/`](docs/) and opening a pull request. For a fully rendered local preview with proper styling and live reload, set up MkDocs locally as shown below.
 
 ### Prerequisites
 
@@ -69,7 +70,7 @@ cd documentation
 
 ### Set up the environment
 
-Set up a Python virtual environment to isolate the project dependencies:
+Create a Python virtual environment to isolate project dependencies:
 
 ```bash
 python3 -m venv .venv
@@ -90,7 +91,7 @@ Then open <http://localhost:8000>. The site reloads automatically when you edit 
 
 ### One-shot offline preview
 
-The `serve-docs-local.sh` helper reproduces the "Pull from Armbian config" staging steps locally, generates the software pages from a sibling `armbian/configng` checkout, stages them into `docs/`, and serves the site:
+The `serve-docs-local.sh` helper reproduces the "Pull from Armbian config" staging steps locally: it runs the generator in a sibling `armbian/configng` checkout, stages the generated pages and images into `docs/`, rebuilds the software navigation, and then serves the site.
 
 ```bash
 ./serve-docs-local.sh           # generate + stage + serve at http://127.0.0.1:8000
@@ -98,20 +99,29 @@ The `serve-docs-local.sh` helper reproduces the "Pull from Armbian config" stagi
 ./serve-docs-local.sh clean     # revert staged generated pages
 ```
 
-## Generator tools
-
-After adding a new page, either hand-edit `mkdocs.yml`, or re-run `tools/mkArmbianDocs.py` **unless you are changing the structure of the `docs/` folder**.
+On first run, the script creates its own virtual environment at `.venv-docs` and installs the docs requirements into it; this one step needs network access. On later runs it reuses `.venv-docs` offline. To reuse the environment created by the "Set up the environment" step above instead, point `VENV` at it:
 
 ```bash
-python3 tools/mkArmbianDocs.py && mkdocs build
+VENV=.venv ./serve-docs-local.sh
 ```
 
-This regenerates `mkdocs.yml` from the current contents of `docs/` and publishes the built HTML to `site/`.
+The sibling repository and target docs tree can be relocated the same way:
 
-Additional helpers in `tools/` (see [`tools/README.md`](tools/README.md)):
+```bash
+CONFIGNG=/path/to/configng DOCS=/path/to/documentation ./serve-docs-local.sh
+```
 
-- `build-software-nav.py` — regenerates the software section of the `mkdocs.yml` nav.
-- `generate-release-index.py` — regenerates `docs/releases/index.md` from the release pages beside it.
+`./serve-docs-local.sh clean` reverts only what the staging step writes: it restores `docs/config`, `docs/images` and `mkdocs.yml` to their committed state, drops any untracked files in those paths, and removes the wholly-generated `docs/software/` tree. Any uncommitted local edits under those paths are discarded, so commit or stash them first.
+
+## Generator tools
+
+`tools/mkArmbianDocs.py` is kept for historical reasons; **do not run it on this repository** — the `nav` in `mkdocs.yml` is maintained by hand (and partly regenerated by `build-software-nav.py`). When you add a new page, edit the `nav` in `mkdocs.yml` directly.
+
+Helpers in `tools/` (see [`tools/README.md`](tools/README.md)):
+
+- `build-software-nav.py` — regenerates the software section of the `mkdocs.yml` nav from `docs/software/`. Invoked automatically by the `Pull from Armbian config` workflow and by `serve-docs-local.sh`.
+- `generate-release-index.py` — regenerates `docs/releases/index.md` from the release pages beside it. Run after adding a release page by hand; the quarterly digest workflow in `armbian/armbian.github.io` runs it automatically when it publishes one.
+- `apt-repo-status.py`, `build-machinery-status.py`, `download-images-report.py` — generate the status pages under `docs/status/` from external data sources (the apt repository, NetBox + GitHub runners, `armbian-images.json`); invoked by their respective workflows.
 
 ## Continuous integration
 
