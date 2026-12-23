@@ -44,7 +44,7 @@ Recommended images on the download pages and in [Armbian imager](https://imager.
 
 Example:
 
-```
+```text
 bananapim7/archive/Armbian_[0-9].*Bananapim7_bookworm_vendor_[0-9]*.[0-9]*.[0-9]*_minimal.img.xz
 bananapim7/archive/Armbian_[0-9].*Bananapim7_noble_vendor_[0-9]*.[0-9]*.[0-9]*_gnome-kisak_desktop.img.xz
 ```
@@ -118,13 +118,13 @@ Three further files tune the generator:
 
 Extension map format — note the **double colon** before `ENABLE_EXTENSIONS`, which is what the parser matches on:
 
-```
+```text
 BOARD[:branch[:branch...]]::ENABLE_EXTENSIONS="ext1,ext2"
 ```
 
 One branch, several branches, and all branches:
 
-```
+```text
 recomputer-rk3576-devkit:vendor::ENABLE_EXTENSIONS="seeed-extension"
 khadas-vim1s:legacy:current:edge::ENABLE_EXTENSIONS="image-output-oowow"
 khadas-edge2:::ENABLE_EXTENSIONS="image-output-oowow"
