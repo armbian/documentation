@@ -104,7 +104,7 @@ array in the extension source or the
 
 ### CCACHE_REMOTE_STORAGE URL format
 
-```
+```text
 Redis:  redis://[[USER:]PASSWORD@]HOST[:PORT][|attribute=value...]
 HTTP:   http://HOST[:PORT]/PATH/[|attribute=value...]
 ```
@@ -118,7 +118,7 @@ Common attributes:
 
 Examples:
 
-```
+```text
 redis://192.168.1.65:6379|connect-timeout=500
 redis://default:secretpass@192.168.1.65:6379|connect-timeout=500
 http://192.168.1.65:8088/ccache/
