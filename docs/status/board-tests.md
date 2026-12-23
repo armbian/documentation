@@ -13,7 +13,7 @@ Legend: ✅ pass · ❌ fail · ⏭️ skipped · ➖ not run.
 
 <!-- FLEET-START -->
 
-**83** boards — **67** passed, **16** failed. Most recent test of every board; failures first.
+**84** boards — **68** passed, **16** failed. Most recent test of every board; failures first.
 
 ## ❌ Failed (16)
 
@@ -449,7 +449,7 @@ xychart-beta
 | kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
 | reboot | ⏭️ | — | reboot |
 
-## ✅ Passed (67)
+## ✅ Passed (68)
 
 ### ✅ A64 OLinuXino 01
 
@@ -925,6 +925,31 @@ xychart-beta
     x-axis "sample" 1 --> 625
     y-axis "W" 1.0 --> 7.0
     line [1.8, 3.2, 2.0, 2.2, 2.2, 1.7, 1.7, 1.7, 1.7, 2.7, 2.6, 2.2, 1.9, 1.8, 1.7, 1.7, 1.5, 2.8, 2.4, 1.7, 1.9, 1.7, 2.0, 4.4, 2.2, 1.9, 1.8, 1.7, 1.8, 1.7, 1.9, 1.8, 1.8, 1.9, 1.8, 1.8, 1.7, 1.7, 1.7, 2.0]
+```
+
+### ✅ Dragon Q8B 01
+
+`radxa-dragon-q8b` · **inplace** · image `26.11.6` · 7 ✅ · 0 ❌ · 1 ⏭️
+
+| Module | Status | Time | Detail |
+|:--|:--:|--:|:--|
+| upgrade | ⏭️ | 7 s | — |
+| reboot | ✅ | 140 s | power-cycle · up 98 s |
+| kernel-switch | ✅ | 68 s | branch=vendor · family=sc8280xp · installed=26.11.6 · boot_image=/boot/vmlinuz-7.0.11-vendor-sc8280xp · kernel_before=7.3.10-edge-sc8280xp |
+| reboot | ✅ | 205 s | power-cycle · 2/2 boots · up 32 s |
+| hw-performance | ✅ | 20 s | AES 1689 · mem 20000 · disk W 228 / R 1169 MB/s · 43.3 °C · 2438 MHz |
+| dvfs | ✅ | 57 s | ondemand · 300–2438 MHz (peak 2995) |
+| network-iperf | ✅ | 73 s | eth0 ↑2352/↓297 (2.5GE) · eth1 ↑2353/↓2081 (2.5GE) · wlP6p1s0 ↑149/↓125 (Wi-Fi 7) Mbps |
+| store-versions | ✅ | 4 s | 26.11.6 · 7.3.10-edge-sc8280xp |
+
+**Power** — min 0.8 W · avg 8.2 W · peak 23.7 W · 382 samples
+
+```mermaid
+xychart-beta
+    title "Power — Dragon Q8B 01"
+    x-axis "sample" 1 --> 382
+    y-axis "W" 0.5 --> 24.0
+    line [7.7, 8.8, 7.3, 2.4, 8.9, 6.8, 8.5, 8.5, 6.6, 10.6, 9.3, 8.4, 8.7, 8.4, 10.4, 8.7, 8.1, 7.0, 8.1, 7.5, 8.1, 8.5, 7.5, 10.4, 8.2, 7.9, 2.1, 7.4, 9.2, 8.9, 8.8, 8.0, 7.5, 9.1, 9.2, 9.4, 9.1, 9.5, 9.3, 8.4]
 ```
 
 ### ✅ Espressobin 01
