@@ -72,7 +72,7 @@ armbian-config --cmd PVE001
     - **Recommended:** the hostname should resolve to a non-loopback IP in
       `/etc/hosts`, e.g.:
 
-        ```
+        ```text
         192.168.1.50   pve.local pve
         ```
 

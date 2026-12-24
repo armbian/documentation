@@ -651,7 +651,7 @@ armbian-config --cmd TUNE01
       `vm.swappiness` a second time. A file sorting later still beats even that, so
       `apply` checks the result and names the file that won:
 
-      ```
+      ```text
       WARNING: vm.swappiness is 100, profile asked for 1
                overridden by /etc/sysctl.d/99-sysctl.conf
                (which is a link to /etc/sysctl.conf)

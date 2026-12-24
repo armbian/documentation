@@ -13,7 +13,7 @@ First try to install application manually. If it works on Debian or Ubuntu, proc
 
 ### Clone repository
 
-~~~
+~~~bash
 git clone https://github.com/armbian/configng
 ~~~
 

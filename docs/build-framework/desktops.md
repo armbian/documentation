@@ -175,7 +175,7 @@ Use the per-arch layer for permanent arch-wide holes (e.g. `blender` always miss
 
 `preferences` is rarely needed — only when a vendor archive must outrank the distro. Each list entry becomes one stanza, in one of two forms. The `origin` + `suite` form:
 
-```
+```text
 Package: *
 Pin: release o=<origin>, n=<suite>
 Pin-Priority: <priority>
@@ -183,7 +183,7 @@ Pin-Priority: <priority>
 
 or the `origin_host` form (pins by archive host, as `bianbu.yaml` uses):
 
-```
+```text
 Package: *
 Pin: origin <host>
 Pin-Priority: <priority>
@@ -972,7 +972,7 @@ The `auto` path also edits the file in place via sed (preserving any user custom
 
 The stock Ubuntu noble `/etc/gdm3/custom.conf` template ships with a commented sample line:
 
-```
+```ini
 #  AutomaticLoginEnable = true
 ```
 
