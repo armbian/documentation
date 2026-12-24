@@ -13,9 +13,9 @@ update the table — the same mechanism behind the
 
 <!-- BOARDS-START -->
 
-**82** boards — **68** operational, **14** broken.
+**83** boards — **70** operational, **13** broken.
 
-Reconcile made: 2026-12-24 13:47 UTC
+Reconcile made: 2026-12-24 14:27 UTC
 
 **Operational**
 
@@ -31,6 +31,7 @@ Reconcile made: 2026-12-24 13:47 UTC
 | Banana Pi R3 Mini 01 | 10.0.50.42 | local | 2.5 GbE | Netgear XS508M (5) |
 | Banana Pi R4 01 | 10.0.50.10 | local | 1 GbE | TP-Link SG3428X (12) |
 | BananaPi BPI-F3 01 | 10.0.50.91 | local | 1 GbE | Netgear S3300 (16) |
+| BananaPi BPI-M4-Zero 01 | 10.0.20.129 | local | Wi-Fi 5 | Zyxel NWA130BE |
 | BananaPi M4 01 | 10.0.50.84 | local | 100 MbE | Aruba 2540 (4) |
 | BananaPi W2 01 | 10.0.50.24 | local | 1 GbE | TP-Link SG3428X (22) |
 | Cix-ACPI 01 | 10.0.50.33 | local | 10 GbE | Netgear XS712T (6) |
@@ -71,6 +72,7 @@ Reconcile made: 2026-12-24 13:47 UTC
 | Raspberry Pi 3B | 10.0.50.17 | local | 100 MbE | Netgear S3300 (8) |
 | Raspberry Pi 5B | 10.0.50.90 | local | 1 GbE | Netgear S3300 (1) |
 | Raspberry Pi Zero 2W | 10.0.20.187 | local | Wi-Fi 4 | Zyxel NWA130BE |
+| Rock 4D 01 | 10.0.50.137 | local | Wi-Fi 6 | Zyxel NWA130BE |
 | Rock 5B 01 | 10.0.50.53 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (4) |
 | Rock 5B 02 | 10.0.50.65 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (6) |
 | Rock 5B+ 01 | 10.0.50.27 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (2) |
@@ -94,7 +96,6 @@ Reconcile made: 2026-12-24 13:47 UTC
 
 | Board | IP address | Boot | Link | Switch |
 |:--|:--|:--|--:|:--|
-| BananaPi BPI-M4-Zero 01 | 10.0.20.129 | local | Wi-Fi 5 | Zyxel NWA130BE |
 | Cubie A5E 01 | 10.0.50.23 | local | 1 GbE | Netgear S3300 (4) |
 | Cubieboard 4 01 | 10.0.50.72 | local | 1 GbE | TP-Link SG3428X (7) |
 | NanoPi M5 01 | 10.0.50.59 | local | 1 GbE | TP-Link SG3428X (9) |
