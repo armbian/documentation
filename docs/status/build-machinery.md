@@ -21,14 +21,14 @@ runner processes each server hosts (from the
 <!-- build-machinery:start -->
 ## Build servers
 
-**20** servers · **802** threads · **2497** GB RAM · **356** runners (**231** online).
+**20** servers · **802** threads · **2497** GB RAM · **355** runners (**225** online).
 
 | Server | Location | Threads | RAM | Runners | Status |
 |:-------|:---------|--------:|----:|--------:|:------:|
 | `insa-trixie` | Hetzner Nuremberg | 176 | 384 GB | 39 | active |
 | `ampere-1` | Armbian Datacenter | 128 | 512 GB | 64 | active |
 | `kspace` | Armbian Estonia | 128 | 256 GB | 32 | active |
-| `stpete` | Armbian St. Petersburg | 80 | 377 GB | 40 | active |
+| `stpete` | Armbian St. Petersburg | 80 | 377 GB | 39 | active |
 | `github` | GitHub | 40 | 137 GB | 20 | active |
 | `rack-ryzen` | Armbian Datacenter | 32 | 125 GB | 15 | active |
 | `xogium` | Armbian France | 32 | 125 GB | 12 | active |
