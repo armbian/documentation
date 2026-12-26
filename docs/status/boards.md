@@ -13,9 +13,9 @@ update the table — the same mechanism behind the
 
 <!-- BOARDS-START -->
 
-**83** boards — **69** operational, **14** broken.
+**84** boards — **69** operational, **15** broken.
 
-Reconcile made: 2026-12-24 21:03 UTC
+Reconcile made: 2026-12-26 08:41 UTC
 
 **Operational**
 
@@ -38,7 +38,7 @@ Reconcile made: 2026-12-24 21:03 UTC
 | Cubieboard 1 01 | 10.0.50.86 | local | 100 MbE | Aruba 2540 (30) |
 | Cubietruck 01 | 10.0.50.82 | local | 1 GbE | Netgear S3300 (24) |
 | Dragon Q6A 01 | 10.0.50.11 | local | 1 GbE | Netgear S3300 (9) |
-| Dragon Q8B 01 | 10.0.50.32 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (7) |
+| DragonStation 01 | 10.0.50.107 | local | Wi-Fi 6 | Zyxel NWA130BE |
 | Edge2 01 | 10.0.50.29 | local | 100 MbE | Aruba 2540 (44) |
 | Espressobin 01 | 10.0.50.56 | local | 1 GbE | TP-Link SG3428X (11) |
 | Helios4 01 | 10.0.50.75 | local | 1 GbE | TP-Link SG3428X (5) |
@@ -97,6 +97,7 @@ Reconcile made: 2026-12-24 21:03 UTC
 |:--|:--|:--|--:|:--|
 | Cubie A5E 01 | 10.0.50.23 | local | 1 GbE | Netgear S3300 (4) |
 | Cubieboard 4 01 | 10.0.50.72 | local | 1 GbE | TP-Link SG3428X (7) |
+| Dragon Q8B 01 | 10.0.50.32 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (7) |
 | NanoPi M5 01 | 10.0.50.59 | local | 1 GbE | TP-Link SG3428X (9) |
 | Nanopi M6 01 | 10.0.50.68 | local | 1 GbE | Aruba 2540 (8) |
 | NanoPi R76S 01 | 10.0.50.45 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (21) |
