@@ -13,9 +13,9 @@ Legend: ✅ pass · ❌ fail · ⏭️ skipped · ➖ not run.
 
 <!-- FLEET-START -->
 
-**84** boards — **68** passed, **16** failed. Most recent test of every board; failures first.
+**85** boards — **68** passed, **17** failed. Most recent test of every board; failures first.
 
-## ❌ Failed (16)
+## ❌ Failed (17)
 
 ### ❌ Banana Pi R4 01
 
@@ -56,6 +56,21 @@ xychart-beta
     y-axis "W" 0.5 --> 6.0
     line [3.7, 3.7, 5.2, 4.8, 4.5, 4.2, 4.5, 4.5, 4.4, 5.0, 4.6, 3.8, 4.3, 2.7, 1.3, 2.9, 3.6, 3.8, 4.1, 4.1, 4.2, 4.2, 4.2, 4.2, 4.3, 4.3, 4.3, 4.3, 4.3, 4.3, 4.4, 4.4, 4.4, 4.4, 4.4, 4.4, 4.4, 4.4, 4.5, 4.5]
 ```
+
+### ❌ DragonStation 01
+
+`radxa-dragonstation` · **inplace** · image `27.02.0-trunk` · 1 ✅ · 1 ❌ · 6 ⏭️
+
+| Module | Status | Time | Detail |
+|:--|:--:|--:|:--|
+| upgrade | ✅ | 34 s | nightly · 27.02.0-trunk → 27.02.0-trunk |
+| reboot | ❌ | 201 s | warm |
+| kernel-switch | ⏭️ | — | skipped=board down after reboot/power-cycle |
+| reboot | ⏭️ | — | reboot |
+| hw-perf | ⏭️ | — | board down after reboot/power-cycle |
+| dvfs | ⏭️ | — | — |
+| net-iperf | ⏭️ | — | board down after reboot/power-cycle |
+| store-versions | ⏭️ | — | — |
 
 ### ❌ Edge2 01
 
