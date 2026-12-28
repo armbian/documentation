@@ -44,7 +44,7 @@ Once the software stack is stable, the release is cut from `main`:
 
 1. Create the **release branch** and freeze its external sources:
 
-    ```
+    ```bash
     ./compile.sh targets
     cp output/info/git_sources.json config/sources/
     ```

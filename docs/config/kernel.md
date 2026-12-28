@@ -151,7 +151,7 @@ armbian-config --cmd DTE001
 
     Backups are stored in `/boot/dtb/backup/` with the naming format:
 
-    ```
+    ```text
     <original-name>.dtb.<YYYYMMDD_HHMMSS>.bak
     ```
 

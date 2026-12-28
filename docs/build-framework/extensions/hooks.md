@@ -52,7 +52,7 @@ CCACHE / ATF_COMPILER, from which CC and CROSS_COMPILE are built.
 Called when the rootfs is btrfs, right after the `@` subvolume is created, so an
 extension can add other separate btrfs subvolumes (creating their mountpoints and
 fstab entries too). Example:
-```
+```bash
 run_host_command_logged btrfs subvolume create $MOUNT/@home
 run_host_command_logged btrfs subvolume create $MOUNT/@var
 run_host_command_logged btrfs subvolume create $MOUNT/@var_log
@@ -65,7 +65,7 @@ run_host_command_logged btrfs subvolume create $MOUNT/@srv
 
 Called after `btrfs_root_add_subvolumes`, to mount the extra subvolumes and write
 their `/etc/fstab` entries. Example:
-```
+```bash
 run_host_command_logged mkdir -p $MOUNT/home
 run_host_command_logged mount -odefaults${mountopts[$ROOTFS_TYPE]},subvol=@home $rootdevice $MOUNT/home
 echo "$rootfs /home btrfs defaults${mountopts[$ROOTFS_TYPE]},subvol=@home 0 2" >> $SDCARD/etc/fstab
