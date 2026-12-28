@@ -16,19 +16,19 @@ video.
 
 ## Download images report
 
-_Source: `https://github.armbian.com/armbian-images.json` — 2607 image assets across 437 boards, generated 2026-12-21 16:52 UTC._
+_Source: `https://github.armbian.com/armbian-images.json` — 2495 image assets across 452 boards, generated 2026-12-28 17:49 UTC._
 
 ## Overview
 
 | channel | images | boards | version(s) |
 | --- | --- | --- | --- |
-| Download (dl.armbian.com, per-board releases) | 972 | 184 | 5 versions (…26.11.9) |
-| Community nightly | 952 | 254 | 26.11.0-trunk.137, 26.11.0-trunk.138 |
-| CI nightly | 405 | 181 | 26.11.0-trunk.176 |
-| Appliance images (kali/omv/homeassistant) | 277 | 147 | 26.11.8 |
-| (orphaned — no repo) | 1 | 1 | 26.11.10 |
+| Download (dl.armbian.com, per-board releases) | 981 | 184 | 5 versions (…26.11.10) |
+| Community nightly | 965 | 267 | 26.11.0-trunk.181 |
+| CI nightly | 407 | 182 | 27.2.0-trunk.2 |
+| Appliance images (kali/omv/homeassistant) | 141 | 116 | 26.11.10 |
+| (orphaned — no repo) | 1 | 1 | 26.11.11 |
 
-Current download release line: **26.11.9/26.11.7/26.11.3**.
+Current download release line: **26.11.10/26.11.7/26.11.3**.
 
 ## Non-standard boards
 
@@ -44,14 +44,6 @@ _**1** `conf` (standard-support) boards absent from `dl.armbian.com` — only ni
 
 | board | name | present in |
 | --- | --- | --- |
-| bananapim1plus | Banana Pi M1+ | CI, Community |
-
-## Desktop images without video
-
-_**1** boards whose inventory reports no video output yet have a desktop-variant image._
-
-| board | name | desktop images (variant·branch·channel) |
-| --- | --- | --- |
-| radxa-e20c | E20C | gnome·vendor·community, kde-plasma·vendor·community |
+| bananapim1plus | Banana Pi M1+ | CI |
 
 <!-- download-images:end -->
