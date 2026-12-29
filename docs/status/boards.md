@@ -13,9 +13,9 @@ update the table — the same mechanism behind the
 
 <!-- BOARDS-START -->
 
-**84** boards — **70** operational, **14** broken.
+**84** boards — **71** operational, **13** broken.
 
-Reconcile made: 2026-12-29 08:13 UTC
+Reconcile made: 2026-12-29 08:27 UTC
 
 **Operational**
 
@@ -26,7 +26,7 @@ Reconcile made: 2026-12-29 08:13 UTC
 | Banana Pi M2 Ultra 01 | 10.0.50.83 | local | 1 GbE | Netgear S3300 (46) |
 | Banana Pi M2Pro 01 | 10.0.50.13 | local | 1 GbE | Netgear S3300 (47) |
 | Banana Pi M5 01 | 10.0.50.63 | local | 1 GbE | Netgear S3300 (6) |
-| Banana Pi M64 01 | 10.0.50.30 | local | Wi-Fi 4 | Zyxel NWA130BE |
+| Banana Pi M64 01 | 10.0.50.30 | local | 1 GbE | TP-Link SG3428X (20) |
 | Banana Pi M7 01 | 10.0.50.12 | local | 2.5 GbE | Netgear XS508M (4) |
 | Banana Pi R2 01 | 10.0.50.46 | local | 1 GbE | Netgear S3300 (27) |
 | Banana Pi R3 Mini 01 | 10.0.50.42 | local | 2.5 GbE | Netgear XS508M (5) |
@@ -36,6 +36,7 @@ Reconcile made: 2026-12-29 08:13 UTC
 | BananaPi M4 01 | 10.0.50.84 | local | 100 MbE | Aruba 2540 (4) |
 | BananaPi W2 01 | 10.0.50.24 | local | 1 GbE | TP-Link SG3428X (22) |
 | Cix-ACPI 01 | 10.0.50.33 | local | 10 GbE | Netgear XS712T (6) |
+| Cubieboard 4 01 | 10.0.50.58 | local | 1 GbE | TP-Link SG3428X (7) |
 | Cubietruck 01 | 10.0.50.82 | local | 1 GbE | Netgear S3300 (24) |
 | Dragon Q6A 01 | 10.0.50.11 | local | 1 GbE | Netgear S3300 (9) |
 | DragonStation 01 | 10.0.50.107 | local | 10 GbE | Netgear XS712T (2) |
@@ -97,7 +98,6 @@ Reconcile made: 2026-12-29 08:13 UTC
 | Board | IP address | Boot | Link | Switch |
 |:--|:--|:--|--:|:--|
 | Cubie A5E 01 | 10.0.50.23 | local | 1 GbE | Netgear S3300 (4) |
-| Cubieboard 4 01 | 10.0.50.58 | local | 1 GbE | TP-Link SG3428X (7) |
 | Dragon Q8B 01 | 10.0.50.32 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (7) |
 | NanoPi M5 01 | 10.0.50.59 | local | 1 GbE | TP-Link SG3428X (9) |
 | Nanopi M6 01 | 10.0.50.68 | local | 1 GbE | Aruba 2540 (8) |
