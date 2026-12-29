@@ -98,7 +98,7 @@ is supported by crust firmware; look up the value in the
 Whether to show the Plymouth boot logo. Set it only to change the default.
 
 - `desktop` (default): show the logo on desktop images
-- `yes`: show the logo on desktop and minimal images
+- `yes`: show the logo also on standard CLI images. Minimal images have no Plymouth, unless `PLYMOUTH=yes`.
 - `no`: never show the logo
 
 #### BOOT_FDT_FILE
@@ -260,8 +260,8 @@ for headless devices.
 
 `boolean`
 
-- `yes` (default): the board gets desktop and minimal images
-- `no`: the board gets minimal images only
+- `yes` (default): the board gets desktop and CLI images
+- `no`: the board gets CLI images only
 
 Set `no` on boards without a display or without a working desktop. It has three effects:
 
