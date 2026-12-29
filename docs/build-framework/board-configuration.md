@@ -256,7 +256,7 @@ for headless devices.
 - `both`: serial and display
 - unset (default): leave the family default
 
-#### HAS_VIDEO_OUTPUT
+#### DESKTOP_SUPPORT
 
 `boolean`
 
@@ -268,6 +268,8 @@ Set `no` on boards without a display or without a working desktop. It has three 
 - The build lists skip desktop targets for the board. Set it in the board file, not in the family file: the build-list inventory reads only board files.
 - A desktop build for the board stops with an error.
 - Plymouth is off.
+
+`HAS_VIDEO_OUTPUT="no"` is the deprecated name of `DESKTOP_SUPPORT="no"`. The build still accepts it and shows a warning.
 
 #### POWER_MANAGEMENT_FEATURES
 
