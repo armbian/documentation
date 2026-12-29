@@ -269,7 +269,7 @@ Set `no` on boards without a display or without a working desktop. It has three 
 - A desktop build for the board stops with an error.
 - Plymouth is off.
 
-`HAS_VIDEO_OUTPUT` is removed. The build stops with an error if a board sets it.
+`HAS_VIDEO_OUTPUT` is removed. The build stops with an error if a board sets it. The framework ignores it in a family file.
 
 #### POWER_MANAGEMENT_FEATURES
 
