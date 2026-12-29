@@ -13,9 +13,9 @@ update the table — the same mechanism behind the
 
 <!-- BOARDS-START -->
 
-**84** boards — **71** operational, **13** broken.
+**84** boards — **74** operational, **10** broken.
 
-Reconcile made: 2026-12-29 09:21 UTC
+Reconcile made: 2026-12-29 10:13 UTC
 
 **Operational**
 
@@ -50,6 +50,7 @@ Reconcile made: 2026-12-29 09:21 UTC
 | NanoPi K2 01 | 10.0.50.34 | local | 1 GbE | Netgear S3300 (7) |
 | NanoPi M4 03 | 10.0.50.71 | local | 1 GbE | Aruba 2540 (24) |
 | NanoPi M4V2 01 | 10.0.50.49 | local | 1 GbE | Aruba 2540 (10) |
+| NanoPi M5 01 | 10.0.50.60 | local | 1 GbE | TP-Link SG3428X (9) |
 | Nanopi M6 V2 01 | 10.0.50.76 | local | 1 GbE | Netgear S3300 (20) |
 | NanoPi Neo 2 Black 01 | 10.0.50.62 | local | 1 GbE | Aruba 2540 (6) |
 | NanoPi Neo 3 01 | 10.0.50.43 | local | 1 GbE | Netgear S3300 (48) |
@@ -76,13 +77,14 @@ Reconcile made: 2026-12-29 09:21 UTC
 | R58S2 01 | 10.0.50.52 | local | 1 GbE | Aruba 2540 (34) |
 | Raspberry Pi 3B | 10.0.50.17 | local | 100 MbE | Netgear S3300 (8) |
 | Raspberry Pi 5B | 10.0.50.90 | local | 1 GbE | Netgear S3300 (1) |
+| Raspberry Pi Zero 2W | 10.0.20.187 | local | Wi-Fi 4 | Zyxel NWA130BE |
 | Rock 4D 01 | 10.0.50.85 | local | 1 GbE | Netgear S3300 (19) |
 | Rock 5B+ 01 | 10.0.50.27 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (2) |
+| Rock 5T 01 | 10.0.50.72 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (22) |
 | Rockpi 4C 01 | 10.0.50.79 | local | 1 GbE | Aruba 2540 (43) |
 | Rockpi E 01 | 10.0.50.67 | local | 100 MbE | TP-Link SG3428X (15) |
 | Rockpi S 01 | 10.0.50.18 | local | 100 MbE | Netgear S3300 (25) |
 | RockPro 64 01 | 10.0.50.31 | local | 1 GbE | Netgear S3300 (30) |
-| Tinker Board 01 | 10.0.50.47 | local | 1 GbE | Netgear S3300 (15) |
 | Tinker Board 2 01 | 10.0.50.88 | local | 100 MbE | Aruba 2540 (25) |
 | UEFI x86 01 | 10.0.50.40 | local | 1 GbE | Netgear S3300 (17) |
 | UNO Q 01 | 10.0.20.131 | local | Wi-Fi 5 | Zyxel NWA130BE |
@@ -91,6 +93,7 @@ Reconcile made: 2026-12-29 09:21 UTC
 | VIM2 01 | 10.0.50.28 | local | 1 GbE | Netgear S3300 (28) |
 | VIM3 01 | 10.0.50.39 | local | 1 GbE | Netgear S3300 (42) |
 | VIM4 01 | 10.0.50.19 | local | 1 GbE | Aruba 2540 (21) |
+| ZERO 3 01 | 10.0.20.185 | local | Wi-Fi 6 | Zyxel NWA130BE |
 | ZeroPi 01 | 10.0.50.57 | local | 1 GbE | Aruba 2540 (36) |
 
 **Broken**
@@ -99,16 +102,13 @@ Reconcile made: 2026-12-29 09:21 UTC
 |:--|:--|:--|--:|:--|
 | Cubie A5E 01 | 10.0.50.23 | local | 1 GbE | Netgear S3300 (4) |
 | Dragon Q8B 01 | 10.0.50.32 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (7) |
-| NanoPi M5 01 | 10.0.50.60 | local | 1 GbE | TP-Link SG3428X (9) |
 | Nanopi M6 01 | 10.0.50.68 | local | 1 GbE | Aruba 2540 (8) |
 | Odroid XU4 01 | 10.0.50.20 | local | 1 GbE | Netgear S3300 (40) |
 | Orange Pi Lite 2 01 | 10.0.20.125 | local | Wi-Fi 5 | Flasher |
-| Raspberry Pi Zero 2W | 10.0.20.187 | local | Wi-Fi 4 | Zyxel NWA130BE |
 | ROCK 2F 01 | 10.0.20.164 | local | — | — |
 | Rock 5B 01 | 10.0.50.53 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (4) |
 | Rock 5B 02 | 10.0.50.65 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (6) |
-| Rock 5T 01 | 10.0.50.72 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (22) |
 | Rockpi 4B 01 | 10.0.50.73 | local | 1 GbE | Netgear S3300 (35) |
-| ZERO 3 01 | 10.0.20.185 | local | Wi-Fi 6 | Zyxel NWA130BE |
+| Tinker Board 01 | 10.0.50.47 | local | 1 GbE | Netgear S3300 (15) |
 
 <!-- BOARDS-STOP -->
