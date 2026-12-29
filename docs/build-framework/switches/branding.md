@@ -82,7 +82,7 @@ Maintainer e-mail written alongside `MAINTAINER` into the `.deb` `Maintainer:` f
 
 `string` · default: `yes`
 
-Builds and installs the Plymouth graphical boot splash (the `armbian-plymouth-theme` package). Set `no` to skip it for a text-only boot or a smaller image. It is forced `no` when the board has no video output (`HAS_VIDEO_OUTPUT=no`). See [Boot splash (Plymouth)](#boot-splash-plymouth) for customising the logo.
+Builds and installs the Plymouth graphical boot splash (the `armbian-plymouth-theme` package). Set `no` to skip it for a text-only boot or a smaller image. It is forced `no` on boards without desktop support (`DESKTOP_SUPPORT=no`). See [Boot splash (Plymouth)](#boot-splash-plymouth) for customising the logo.
 
 ## A full rebrand
 

@@ -93,13 +93,13 @@ is supported by crust firmware; look up the value in the
 
 #### BOOT_LOGO
 
-`string` · default: not set
+`string` · default: `desktop`
 
-Whether to show the Armbian splash during the bootloader phase.
+Whether to show the Plymouth boot logo. Set it only to change the default.
 
-- `yes`: always show the Armbian boot logo
-- `desktop`: show it only when `BUILD_DESKTOP=yes`
-- unset (default): no boot logo
+- `desktop` (default): show the logo on desktop images
+- `yes`: show the logo also on standard CLI images. Minimal images have no Plymouth, unless `PLYMOUTH=yes`.
+- `no`: never show the logo
 
 #### BOOT_FDT_FILE
 
@@ -256,16 +256,20 @@ for headless devices.
 - `both`: serial and display
 - unset (default): leave the family default
 
-#### HAS_VIDEO_OUTPUT
+#### DESKTOP_SUPPORT
 
 `boolean`
 
-- `yes` (default): the board has video output; video-related configuration is enabled
-- `no`: no video output; desktop builds are refused (`BUILD_DESKTOP` is forced off)
+- `yes` (default): the board gets desktop and CLI images
+- `no`: the board gets CLI images only
 
-Declares whether the board can drive a display (for splash, desktop and other
-eye candy). Setting `no` on a headless board disables the video stack and prevents a
-desktop image from being built for it.
+Set `no` on boards without a display or without a working desktop. It has three effects:
+
+- The build lists skip desktop targets for the board. Set it in the board file, not in the family file: the build-list inventory reads only board files.
+- A desktop build for the board stops with an error.
+- Plymouth is off.
+
+`HAS_VIDEO_OUTPUT` is removed. The build stops with an error if a board sets it. The framework ignores it in a family file.
 
 #### POWER_MANAGEMENT_FEATURES
 
@@ -344,16 +348,6 @@ distribution defaults.
 `space-separated list of packages`
 
 Packages to remove from images for this board.
-
-#### FULL_DESKTOP
-
-`boolean`
-
-- `yes`: install the full desktop application stack (office, Thunderbird, etc.)
-- `no`: install only the minimal desktop
-
-Whether desktop images for this board carry the full application stack or a leaner
-selection.
 
 #### DESKTOP_AUTOLOGIN
 
