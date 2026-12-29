@@ -69,7 +69,7 @@ Boards are classified by architecture and GPU capability to pick a desktop envir
 |:--|:--|:--|
 | **Fast HDMI** | ARM64/x86 with video, not in the slow list | GNOME |
 | **Slow HDMI** | 32-bit ARM, or a SoC in the slow list | XFCE |
-| **Headless** | `BOARD_HAS_VIDEO` is false | CLI only |
+| **Headless** | Board sets `DESKTOP_SUPPORT="no"` (inventory: `BOARD_HAS_VIDEO` is false) | CLI only |
 | **RISC-V** | `ARCH = riscv64` | XFCE |
 | **LoongArch** | `ARCH = loongarch64` | CLI only |
 
