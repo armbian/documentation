@@ -15,7 +15,7 @@ update the table — the same mechanism behind the
 
 **84** boards — **71** operational, **13** broken.
 
-Reconcile made: 2026-12-29 08:27 UTC
+Reconcile made: 2026-12-29 08:40 UTC
 
 **Operational**
 
