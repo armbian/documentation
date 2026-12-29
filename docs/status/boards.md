@@ -15,7 +15,7 @@ update the table — the same mechanism behind the
 
 **83** boards — **78** operational, **5** broken.
 
-Reconcile made: 2026-12-29 15:34 UTC
+Reconcile made: 2026-12-29 15:51 UTC
 
 **Operational**
 
@@ -106,7 +106,7 @@ Reconcile made: 2026-12-29 15:34 UTC
 |:--|:--|:--|--:|:--|
 | Cubie A5E 01 | 10.0.50.23 | local | 1 GbE | Netgear S3300 (4) |
 | Dragon Q8B 01 | 10.0.50.32 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (7) |
-| Nanopi M6 01 | 10.0.50.68 | local | 1 GbE | Aruba 2540 (8) |
+| Nanopi M6 01 | 10.0.50.59 | local | 1 GbE | Aruba 2540 (8) |
 | Odroid XU4 01 | 10.0.50.20 | local | 1 GbE | Netgear S3300 (40) |
 | Rockpi 4B 01 | 10.0.50.73 | local | 1 GbE | Netgear S3300 (35) |
 
