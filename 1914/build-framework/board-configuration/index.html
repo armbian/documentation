@@ -7961,7 +7961,7 @@ is supported by crust firmware; look up the value in the
 <p>Whether to show the Plymouth boot logo. Set it only to change the default.</p>
 <ul>
 <li><code>desktop</code> (default): show the logo on desktop images</li>
-<li><code>yes</code>: show the logo on desktop and minimal images</li>
+<li><code>yes</code>: show the logo also on standard CLI images. Minimal images have no Plymouth, unless <code>PLYMOUTH=yes</code>.</li>
 <li><code>no</code>: never show the logo</li>
 </ul>
 <h4 id="boot_fdt_file">BOOT_FDT_FILE<a class="headerlink" href="#boot_fdt_file" title="Permanent link">¶</a></h4>
@@ -8083,8 +8083,8 @@ for headless devices.</p>
 <h4 id="desktop_support">DESKTOP_SUPPORT<a class="headerlink" href="#desktop_support" title="Permanent link">¶</a></h4>
 <p><code>boolean</code></p>
 <ul>
-<li><code>yes</code> (default): the board gets desktop and minimal images</li>
-<li><code>no</code>: the board gets minimal images only</li>
+<li><code>yes</code> (default): the board gets desktop and CLI images</li>
+<li><code>no</code>: the board gets CLI images only</li>
 </ul>
 <p>Set <code>no</code> on boards without a display or without a working desktop. It has three effects:</p>
 <ul>
