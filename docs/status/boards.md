@@ -13,9 +13,9 @@ update the table — the same mechanism behind the
 
 <!-- BOARDS-START -->
 
-**85** boards — **75** operational, **10** broken.
+**84** boards — **75** operational, **9** broken.
 
-Reconcile made: 2026-12-29 14:56 UTC
+Reconcile made: 2026-12-29 15:09 UTC
 
 **Operational**
 
@@ -79,7 +79,7 @@ Reconcile made: 2026-12-29 14:56 UTC
 | Raspberry Pi 5B | 10.0.50.90 | local | 1 GbE | Netgear S3300 (1) |
 | Raspberry Pi Zero 2W | 10.0.20.187 | local | Wi-Fi 4 | Zyxel NWA130BE |
 | Rock 4D 01 | 10.0.50.85 | local | 1 GbE | Netgear S3300 (19) |
-| Rock 5B 03 | 10.0.50.109 | local | 2.5 GbE | — |
+| Rock 5B 02 | 10.0.50.196 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (6) |
 | Rock 5B+ 01 | 10.0.50.27 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (2) |
 | Rock 5T 01 | 10.0.50.72 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (22) |
 | Rockpi 4C 01 | 10.0.50.79 | local | 1 GbE | Aruba 2540 (43) |
@@ -108,7 +108,6 @@ Reconcile made: 2026-12-29 14:56 UTC
 | Orange Pi Prime 01 | 10.0.50.94 | local | 1 GbE | Aruba 2540 (35) |
 | ROCK 2F 01 | 10.0.20.164 | local | — | — |
 | Rock 5B 01 | 10.0.50.53 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (4) |
-| Rock 5B 02 | 10.0.50.65 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (6) |
 | Rockpi 4B 01 | 10.0.50.73 | local | 1 GbE | Netgear S3300 (35) |
 | Tinker Board 01 | 10.0.50.47 | local | 1 GbE | Netgear S3300 (15) |
 
