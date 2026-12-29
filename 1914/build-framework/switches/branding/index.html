@@ -7187,7 +7187,7 @@
 <p>Maintainer e-mail written alongside <code>MAINTAINER</code> into the <code>.deb</code> <code>Maintainer:</code> field.</p>
 <h4 id="plymouth">PLYMOUTH<a class="headerlink" href="#plymouth" title="Permanent link">¶</a></h4>
 <p><code>string</code> · default: <code>yes</code></p>
-<p>Builds and installs the Plymouth graphical boot splash (the <code>armbian-plymouth-theme</code> package). Set <code>no</code> to skip it for a text-only boot or a smaller image. It is forced <code>no</code> when the board has no video output (<code>HAS_VIDEO_OUTPUT=no</code>). See <a href="#boot-splash-plymouth">Boot splash (Plymouth)</a> for customising the logo.</p>
+<p>Builds and installs the Plymouth graphical boot splash (the <code>armbian-plymouth-theme</code> package). Set <code>no</code> to skip it for a text-only boot or a smaller image. It is forced <code>no</code> on boards without desktop support (<code>DESKTOP_SUPPORT=no</code>). See <a href="#boot-splash-plymouth">Boot splash (Plymouth)</a> for customising the logo.</p>
 <h2 id="a-full-rebrand">A full rebrand<a class="headerlink" href="#a-full-rebrand" title="Permanent link">¶</a></h2>
 <p>Branded builds set the whole group together in a build config. For example, the values official Armbian images use:</p>
 <div class="language-bash highlight"><table class="highlighttable"><tbody><tr><th colspan="2" class="filename"><span class="filename">Bash</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>

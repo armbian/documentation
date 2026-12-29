@@ -6104,10 +6104,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#has_video_output" class="md-nav__link">
+  <a href="#desktop_support" class="md-nav__link">
     <span class="md-ellipsis">
       
-        HAS_VIDEO_OUTPUT
+        DESKTOP_SUPPORT
       
     </span>
   </a>
@@ -7661,10 +7661,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#has_video_output" class="md-nav__link">
+  <a href="#desktop_support" class="md-nav__link">
     <span class="md-ellipsis">
       
-        HAS_VIDEO_OUTPUT
+        DESKTOP_SUPPORT
       
     </span>
   </a>
@@ -8080,7 +8080,7 @@ for headless devices.</p>
 <li><code>both</code>: serial and display</li>
 <li>unset (default): leave the family default</li>
 </ul>
-<h4 id="has_video_output">HAS_VIDEO_OUTPUT<a class="headerlink" href="#has_video_output" title="Permanent link">¶</a></h4>
+<h4 id="desktop_support">DESKTOP_SUPPORT<a class="headerlink" href="#desktop_support" title="Permanent link">¶</a></h4>
 <p><code>boolean</code></p>
 <ul>
 <li><code>yes</code> (default): the board gets desktop and minimal images</li>
@@ -8092,6 +8092,7 @@ for headless devices.</p>
 <li>A desktop build for the board stops with an error.</li>
 <li>Plymouth is off.</li>
 </ul>
+<p><code>HAS_VIDEO_OUTPUT="no"</code> is the deprecated name of <code>DESKTOP_SUPPORT="no"</code>. The build still accepts it and shows a warning.</p>
 <h4 id="power_management_features">POWER_MANAGEMENT_FEATURES<a class="headerlink" href="#power_management_features" title="Permanent link">¶</a></h4>
 <p><code>boolean</code></p>
 <ul>
