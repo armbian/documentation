@@ -269,7 +269,7 @@ Set `no` on boards without a display or without a working desktop. It has three 
 - A desktop build for the board stops with an error.
 - Plymouth is off.
 
-`HAS_VIDEO_OUTPUT="no"` is the deprecated name of `DESKTOP_SUPPORT="no"`. The build still accepts it and shows a warning.
+`HAS_VIDEO_OUTPUT` is removed. The build stops with an error if a board sets it.
 
 #### POWER_MANAGEMENT_FEATURES
 
