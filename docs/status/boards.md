@@ -13,9 +13,9 @@ update the table — the same mechanism behind the
 
 <!-- BOARDS-START -->
 
-**85** boards — **70** operational, **15** broken.
+**84** boards — **70** operational, **14** broken.
 
-Reconcile made: 2026-12-29 07:50 UTC
+Reconcile made: 2026-12-29 08:13 UTC
 
 **Operational**
 
@@ -45,7 +45,7 @@ Reconcile made: 2026-12-29 07:50 UTC
 | K3 Pico-ITX 01 | 10.0.50.44 | local | 10 GbE | TP-Link SG3428XPP-M2 (25) |
 | MusePi Pro 01 | 10.0.50.14 | local | 1 GbE | Netgear S3300 (10) |
 | NanoPC T6 Plus 01 | 10.0.50.36 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (18) |
-| NanoPi Fire3 02 | 10.0.50.186 | local | 100 MbE | — |
+| NanoPi Fire3 01 | 10.0.50.16 | local | 100 MbE | Aruba 2540 (33) |
 | NanoPi K2 01 | 10.0.50.34 | local | 1 GbE | Netgear S3300 (7) |
 | NanoPi M4 03 | 10.0.50.71 | local | 1 GbE | Aruba 2540 (24) |
 | NanoPi M4V2 01 | 10.0.50.49 | local | 1 GbE | Aruba 2540 (10) |
@@ -97,9 +97,8 @@ Reconcile made: 2026-12-29 07:50 UTC
 | Board | IP address | Boot | Link | Switch |
 |:--|:--|:--|--:|:--|
 | Cubie A5E 01 | 10.0.50.23 | local | 1 GbE | Netgear S3300 (4) |
-| Cubieboard 4 01 | 10.0.50.72 | local | 1 GbE | TP-Link SG3428X (7) |
+| Cubieboard 4 01 | 10.0.50.58 | local | 1 GbE | TP-Link SG3428X (7) |
 | Dragon Q8B 01 | 10.0.50.32 | local | 2.5 GbE | TP-Link SG3428XPP-M2 (7) |
-| NanoPi Fire3 01 | 10.0.50.16 | local | 100 MbE | Aruba 2540 (33) |
 | NanoPi M5 01 | 10.0.50.59 | local | 1 GbE | TP-Link SG3428X (9) |
 | Nanopi M6 01 | 10.0.50.68 | local | 1 GbE | Aruba 2540 (8) |
 | Odroid XU4 01 | 10.0.50.20 | local | 1 GbE | Netgear S3300 (40) |
