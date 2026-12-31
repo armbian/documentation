@@ -16,34 +16,41 @@ video.
 
 ## Download images report
 
-_Source: `https://github.armbian.com/armbian-images.json` — 2495 image assets across 452 boards, generated 2026-12-28 17:49 UTC._
+_Source: `https://github.armbian.com/armbian-images.json` — 2385 image assets across 453 boards, generated 2026-12-31 18:50 UTC._
 
 ## Overview
 
 | channel | images | boards | version(s) |
 | --- | --- | --- | --- |
-| Download (dl.armbian.com, per-board releases) | 981 | 184 | 5 versions (…26.11.10) |
 | Community nightly | 965 | 267 | 26.11.0-trunk.181 |
-| CI nightly | 407 | 182 | 27.2.0-trunk.2 |
+| Download (dl.armbian.com, per-board releases) | 847 | 199 | 26.11.3, 26.11.11, 26.11.12 |
+| CI nightly | 431 | 194 | 27.2.0-trunk.6 |
 | Appliance images (kali/omv/homeassistant) | 141 | 116 | 26.11.10 |
-| (orphaned — no repo) | 1 | 1 | 26.11.11 |
+| (orphaned — no repo) | 1 | 1 | 26.11.13 |
 
-Current download release line: **26.11.10/26.11.7/26.11.3**.
+Current download release line: **26.11.12/26.11.11/26.11.3**.
 
 ## Non-standard boards
 
-_**1** `csc`/`wip`/`tvb` boards with images on `dl.armbian.com` (the main per-board download)._
+_**2** `csc`/`wip`/`tvb` boards with images on `dl.armbian.com` (the main per-board download)._
 
 | board | support | newest version | name |
 | --- | --- | --- | --- |
+| radxa-dragonstation | `wip` | 26.11.11 | DragonStation |
 | ztl-a568 | `csc` | 26.11.3 | A568 |
 
-## Missing download images
+## Desktop images without video
 
-_**1** `conf` (standard-support) boards absent from `dl.armbian.com` — only nightly/appliance, or nowhere._
+_**7** boards whose inventory reports no video output yet have a desktop-variant image._
 
-| board | name | present in |
+| board | name | desktop images (variant·branch·channel) |
 | --- | --- | --- |
-| bananapim1plus | Banana Pi M1+ | CI |
+| easepi-r1 | EasePi-R1 | gnome·current·community, kde-plasma·current·community |
+| hinlink-h68k | H68K | gnome·current·community, kde-plasma·current·community |
+| hinlink-hnas | HNAS | gnome·current·community, kde-plasma·current·community |
+| nanopi-r5c | NanoPi R5C | gnome·current·community, kde-plasma·current·community |
+| nanopi-r5s | NanoPi R5S | gnome·current·community, kde-plasma·current·community |
+| photonicat2 | Photonicat2 | gnome·current·community, kde-plasma·current·community |
+| xiaobao-nas | xiaobao-nas | xfce·current·community |
 
 <!-- download-images:end -->
