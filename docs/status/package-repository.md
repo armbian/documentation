@@ -13,17 +13,17 @@ which families have **drifted** behind the release, and where a
 <!-- apt-status:start -->
 ## Armbian apt repository status
 
-_Generated 2026-12-31 13:40 UTC from [`https://apt.armbian.com`](https://apt.armbian.com) — component `main`, architecture `arm64`._
+_Generated 2027-01-01 14:10 UTC from [`https://apt.armbian.com`](https://apt.armbian.com) — component `main`, architecture `arm64`._
 
 ### Suites
 
 | Suite | Codename | Updated | Packages | Latest Armbian version |
 |:------|:---------|:--------|--------:|----------------------:|
-| `bookworm` | bookworm | Sat, 26 Dec 2026 | 2643 | `26.11.10` |
-| `trixie` | trixie | Sat, 26 Dec 2026 | 2643 | `26.11.10` |
-| `sid` | sid | Sat, 26 Dec 2026 | 2643 | `26.11.10` |
-| `jammy` | jammy | Sat, 26 Dec 2026 | 2631 | `26.11.6` |
-| `noble` | noble | Sat, 26 Dec 2026 | 2643 | `26.11.10` |
+| `bookworm` | bookworm | Fri, 1 Jan 2027  | 2687 | `26.11.13` |
+| `trixie` | trixie | Fri, 1 Jan 2027  | 2687 | `26.11.13` |
+| `sid` | sid | Fri, 1 Jan 2027  | 2687 | `26.11.13` |
+| `jammy` | jammy | Fri, 1 Jan 2027  | 2631 | `26.11.6` |
+| `noble` | noble | Fri, 1 Jan 2027  | 2687 | `26.11.13` |
 
 ### Core package versions
 
@@ -34,68 +34,71 @@ Armbian's own base packages (component `main`) — identical across all suites.
 | `armbian-firmware` | `26.11.6` |
 | `armbian-firmware-full` | `26.11.6` |
 | `armbian-zsh` | `26.8.1` |
-| `armbian-plymouth-theme` | `26.11.10` |
+| `armbian-plymouth-theme` | `26.11.13` |
 
 > ⚠️ **Header mismatch:** 2 kernel families have `linux-headers` missing or at a different version than `linux-image` — see the Kernel families table below.
 
 ### Kernel families
 
-Newest kernel published per family, with its Linux kernel version. The current release line is `26.11.10`; families below it were not rebuilt for it.
+Newest kernel published per family, with its Linux kernel version. The current release line is `26.11.13`; families below it were not rebuilt for it.
 
-**54 of 100 families behind `26.11.10`.** **2 with header mismatches.**
+**56 of 105 families behind `26.11.13`.** **2 with header mismatches.**
 
 #### Current
 
 | Kernel package | Kernel | Armbian version | Headers |
 |:---------------|:-------|----------------:|:-------:|
-| `linux-image-current-agilex5` | `6.18.2` | `26.11.10` | ✅ |
-| `linux-image-cloud-arm64` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-current-arm64` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-arm64` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-bcm2711` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-bcm2711` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-cix-p1` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-cix-p1` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-filogic` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-filogic` | `7.2.3` | `26.11.10` | ✅ |
-| `linux-image-edge-genio` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-imx8m` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-imx8m` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-imx93` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-imx93` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-edge-k3-beagle` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-edge-k3` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-edge-k3-tq` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-ls1046a-ask` | `6.12.120` | `26.11.10` | ✅ |
-| `linux-image-edge-meson-s4t7` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-meson64` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-meson64` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-mvebu64` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-mvebu64` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-edge-qcs6490` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-edge-qrb2210` | `7.3.9` | `26.11.10` | ✅ |
-| `linux-image-current-realtek-rtd129x` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-realtek-rtd129x` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-rockchip64` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-rockchip64` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-edge-s5p6818` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-edge-sc8280xp` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-sm8250` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-sm8250` | `6.19.14` | `26.11.10` | ✅ |
-| `linux-image-edge-sm8450-negroni` | `7.3.0` | `26.11.10` | ✅ |
-| `linux-image-current-sm8550` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-sm8550` | `7.2.3` | `26.11.10` | ✅ |
-| `linux-image-edge-sm8550-sheng` | `7.1.8` | `26.11.10` | ✅ |
-| `linux-image-edge-sm8750` | `7.3.9` | `26.11.10` | ✅ |
-| `linux-image-edge-sophgo-sg200x-arm64` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-edge-sprd-ums512` | `7.3.0` | `26.11.10` | ✅ |
-| `linux-image-edge-sun60iw2` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-sunxi64` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-sunxi64` | `7.3.10` | `26.11.10` | ✅ |
-| `linux-image-current-uefi-arm64-dt` | `6.18.70` | `26.11.10` | ✅ |
-| `linux-image-edge-uefi-arm64-dt` | `7.3.10` | `26.11.10` | ✅ |
+| `linux-image-current-agilex5` | `6.18.2` | `26.11.13` | ✅ |
+| `linux-image-cloud-arm64` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-current-arm64` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-arm64` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-bcm2711` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-bcm2711` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-cix-p1` | `6.18.71` | `26.11.13` | ✅ |
+| `linux-image-edge-cix-p1` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-current-filogic` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-filogic` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-edge-genio` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-current-imx8m` | `6.18.71` | `26.11.13` | ✅ |
+| `linux-image-edge-imx8m` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-current-imx93` | `6.18.71` | `26.11.13` | ✅ |
+| `linux-image-edge-imx93` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-k3-beagle` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-k3` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-k3-tq` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-current-ls1046a-ask` | `6.12.120` | `26.11.13` | ✅ |
+| `linux-image-current-meson-s4t7` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-meson-s4t7` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-meson64` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-meson64` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-mvebu64` | `6.18.71` | `26.11.13` | ✅ |
+| `linux-image-edge-mvebu64` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-qcs6490` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-current-qrb2210` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-qrb2210` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-realtek-rtd129x` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-realtek-rtd129x` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-rockchip64` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-rockchip64` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-s5p6818` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-s5p6818` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-sc8280xp` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-sc8280xp` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-sm8250` | `6.18.71` | `26.11.13` | ✅ |
+| `linux-image-edge-sm8250` | `6.19.14` | `26.11.13` | ✅ |
+| `linux-image-edge-sm8450` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-current-sm8550` | `6.18.71` | `26.11.13` | ✅ |
+| `linux-image-edge-sm8550` | `7.2.3` | `26.11.13` | ✅ |
+| `linux-image-edge-sm8550-sheng` | `7.1.8` | `26.11.13` | ✅ |
+| `linux-image-edge-sm8750` | `7.3.9` | `26.11.13` | ✅ |
+| `linux-image-edge-sophgo-sg200x-arm64` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-sprd-ums512` | `7.3.0` | `26.11.13` | ✅ |
+| `linux-image-edge-sun60iw2` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-current-sunxi64` | `7.3.11` | `26.11.13` | ✅ |
+| `linux-image-edge-sunxi64` | `7.4.0` | `26.11.13` | ✅ |
+| `linux-image-current-uefi-arm64-dt` | `7.3.11` | `26.11.13` | ✅ |
 
-#### Behind `26.11.10`
+#### Behind `26.11.13`
 
 | Kernel package | Kernel | Armbian version | Headers |
 |:---------------|:-------|----------------:|:-------:|
@@ -142,6 +145,7 @@ Newest kernel published per family, with its Linux kernel version. The current r
 | `linux-image-vendor-sc8280xp` | `7.0.11` | `26.11.6` | ✅ |
 | `linux-image-vendor-seeed-rk3576` | `6.1.115` | `26.8.3` | ✅ |
 | `linux-image-vendor-seeed-rk3588` | `6.1.115` | `26.8.3` | ✅ |
+| `linux-image-edge-sm8450-negroni` | `7.3.0` | `26.11.10` | ✅ |
 | `linux-image-bleedingedge-sm8550-sheng` | `7.2.2` | `26.8.8` | ✅ |
 | `linux-image-legacy-sun50iw9-btt` | `6.1.79` | `24.5.1` | ✅ |
 | `linux-image-legacy-sun50iw9` | `4.9.318` | `24.5.1` | ❌ missing |
@@ -150,6 +154,7 @@ Newest kernel published per family, with its Linux kernel version. The current r
 | `linux-image-legacy-sun55iw3-syterkit` | `5.15.154` | `26.11.6` | ✅ |
 | `linux-image-vendor-sun60iw2` | `6.6.98` | `26.11.6` | ✅ |
 | `linux-image-legacy-sunxi64` | `6.12.121` | `26.11.6` | ✅ |
+| `linux-image-edge-uefi-arm64-dt` | `7.3.10` | `26.11.10` | ✅ |
 | `linux-image-edge-uefidt` | `7.2.8` | `26.8.8` | ✅ |
 | `linux-image-current-wsl2-arm64` | `6.1.158` | `25.11.2` | ✅ |
 | `linux-image-edge-wsl2-arm64` | `6.6.116` | `25.11.2` | ✅ |
