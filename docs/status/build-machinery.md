@@ -21,7 +21,7 @@ runner processes each server hosts (from the
 <!-- build-machinery:start -->
 ## Build servers
 
-**20** servers · **802** threads · **2497** GB RAM · **359** runners (**255** online).
+**20** servers · **802** threads · **2497** GB RAM · **359** runners (**240** online).
 
 | Server | Location | Threads | RAM | Runners | Status |
 |:-------|:---------|--------:|----:|--------:|:------:|
