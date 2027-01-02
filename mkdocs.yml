@@ -244,6 +244,7 @@ nav:
             - 'If something goes wrong' : 'getting-started/troubleshooting.md'
         - 'Advanced Usage' :
             - 'Advanced Configuration': 'user-guide/advanced-configuration.md'
+            - 'Radxa Cubie A5E hardware': 'user-guide/radxa-cubie-a5e.md'
             - 'Networking' : 'user-guide/networking.md'
             - 'Firstboot config': 'user-guide/autoconfig.md'
         - 'Troubleshooting and Recovery' : 'user-guide/troubleshooting.md'
